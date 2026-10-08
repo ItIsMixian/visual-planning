@@ -21,7 +21,7 @@ Local Git is the source of truth. HPC root: `/scratch/yw9299/visual_planning_202
 
 ## Next
 
-1. Static checkpoint inspection and synthetic CPU load/encode/predict completed; see `provenance/legacy_checkpoint.md`. Real-data preprocessing and planning rollout still need validation.
+1. Static checkpoint inspection, synthetic forward and four-context real-data preprocessing/rollout contract checks completed. See `provenance/legacy_checkpoint.md` and `docs/real_data_validation.md`.
 2. Reproduce the historical LeWM evaluation with pinned CEM 256/16/64, not current defaults.
 3. Integrate DINO-WM using an explicit adapter; verify normalization, proprioception, horizons and data split equivalence.
 4. Extend replay coverage and investigate the Gymnasium observation-space warning before treating this as a full simulator compatibility certification.
@@ -41,4 +41,5 @@ No GPU evaluation, new method training, or baseline success-rate reproduction ha
 - `checkpoint-smoke-001` failed at missing ViT configuration field; retained.
 - `checkpoint-smoke-002` passed encode/predict with 14 logged instance-only compatibility repairs, code `f1e2d4d`. Both outputs have shape [1, 1, 192] with finite predictions.
 - Historical source remains unchanged in releases/889331b/vendor; the probe does not alter the active research symlink.
-- Next: real PushT preprocessing and multi-candidate rollout checks, then freeze the full evaluation protocol before a GPU performance run.
+- Real PushT preprocessing and multi-candidate rollout checks subsequently passed in `runs/real-data-probe-001`, code `f30e678`. Batch/single maximum cost difference 7.6294e-05; manual cost difference 0. Four fixed contexts only, no CEM optimization or simulator performance measurement.
+- Next: freeze exact historical row selection and validate the actual policy/CEM/simulator path before a GPU performance run.
