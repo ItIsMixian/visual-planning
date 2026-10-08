@@ -35,6 +35,7 @@ Office Hour 总结：https://my.feishu.cn/docx/S8mQdpp9fo1Q9exrmUncDgnZn4d
 ## 验证入口与证据
 
 - 当前状态：[docs/status.md](docs/status.md)
+- 完整 CPU 基线结果（45/50）：[docs/baseline_cpu_result.md](docs/baseline_cpu_result.md)
 - 权重来源与兼容适配：[provenance/legacy_checkpoint.md](provenance/legacy_checkpoint.md)
 - 真实数据预处理与 rollout：[docs/real_data_validation.md](docs/real_data_validation.md)
 - 原生 CEM/模拟器闭环及观测警告诊断：[docs/closed_loop_validation.md](docs/closed_loop_validation.md)

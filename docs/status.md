@@ -1,5 +1,7 @@
 # Status — 2026-10-07
 
+Current result: full CPU LeWM evaluation completed with **45/50 successes (90%)**, CEM 256/16/64, approximately 496 seconds, no GPU. See `docs/baseline_cpu_result.md`. Complete evidence has been downloaded and checksum-verified locally.
+
 ## Verified
 
 - HPC CPU session 5678, node b-10-186; no GPU allocated.
@@ -22,11 +24,11 @@ Local Git is the source of truth. HPC root: `/scratch/yw9299/visual_planning_202
 ## Next
 
 1. Static checkpoint inspection, synthetic forward and four-context real-data preprocessing/rollout contract checks completed. See `provenance/legacy_checkpoint.md` and `docs/real_data_validation.md`.
-2. Reproduce the historical LeWM evaluation with pinned CEM 256/16/64, not current defaults.
+2. Full pinned LeWM CPU evaluation is complete. Exact historical equivalence is not established; retain this run as the new environment baseline.
 3. Integrate DINO-WM using an explicit adapter; verify normalization, proprioception, horizons and data split equivalence.
-4. Extend replay coverage and investigate the Gymnasium observation-space warning before treating this as a full simulator compatibility certification.
+4. Extend replay coverage. The observed Gymnasium warning is traced to signed velocities versus a nonnegative declared bound; all 50 evaluated trajectories had in-range positions and angles.
 
-No GPU evaluation, new method training, or baseline success-rate reproduction has been performed in this setup.
+No GPU evaluation or new method training has been performed. Historical 88% and current CPU 90% are separate measurements.
 
 ## Session close and checkpoint inspection
 
@@ -43,4 +45,6 @@ No GPU evaluation, new method training, or baseline success-rate reproduction ha
 - Historical source remains unchanged in releases/889331b/vendor; the probe does not alter the active research symlink.
 - Real PushT preprocessing and multi-candidate rollout checks subsequently passed in `runs/real-data-probe-001`, code `f30e678`. Batch/single maximum cost difference 7.6294e-05; manual cost difference 0. Four fixed contexts only, no CEM optimization or simulator performance measurement.
 - Native policy/CEM/simulator integration subsequently passed in `runs/closed-loop-001`, code `345fa33`: two contexts, 50 steps each, two replans, reduced CEM 32/3/8. Success flags [true, false] are smoke results only. The complete 50-row sample selection is saved. See `docs/closed_loop_validation.md`.
-- Next: diagnose Gymnasium observation-space warning, then freeze a compute budget for full baseline performance evaluation. No GPU work has been started.
+- Observation warning diagnosed by `closed-loop-002`; auditing leaves action trajectories unchanged (max difference 0).
+- Full protocol completed in `baseline-full-cpu-001`, code `65c907d`, within its 20-minute CPU limit. Local evidence: `runs/hpc-evidence-20261007/` (Git-ignored).
+- Next: connect DINO-WM through an explicit data adapter and instrument the three diagnostic metrics. No GPU work has been started.
