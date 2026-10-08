@@ -28,11 +28,12 @@ def main():
     p.add_argument('--checkpoint', type=Path, required=True)
     p.add_argument('--source', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--compat-vit440', action='store_true', help='Apply logged instance-only ViT 4.40 configuration/dropout repairs')
     args = p.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     def save(name, value):
         (args.output / name).write_text(json.dumps(value, indent=2), encoding='utf-8')
-    save('config.json', {k: str(v.resolve()) for k, v in vars(args).items()})
+    save('config.json', {k: str(v.resolve()) if isinstance(v, Path) else v for k, v in vars(args).items()})
     save('environment.json', {d.metadata['Name']: d.version for d in importlib.metadata.distributions()})
     save('code.json', {'script_sha256': sha(Path(__file__)), 'source': json.loads((args.source / 'source.json').read_text())})
     try:
@@ -51,6 +52,27 @@ def main():
         torch.set_num_threads(4)
         torch.manual_seed(42)
         model = torch.load(args.checkpoint, map_location='cpu', weights_only=False).eval()
+        repairs = []
+        if args.compat_vit440:
+            if importlib.metadata.version('transformers') != '4.40.2':
+                raise ValueError('This compatibility adapter requires transformers 4.40.2')
+            from transformers import ViTConfig
+            from transformers.models.vit.modeling_vit import ViTSelfAttention
+            config = model.encoder.config
+            defaults = ViTConfig()
+            for key in ('output_attentions', 'output_hidden_states', 'torchscript'):
+                if not hasattr(config, key):
+                    value = vars(config).get('_' + key, getattr(defaults, key))
+                    setattr(config, key, value)
+                    repairs.append({'field': 'encoder.config.' + key, 'value': value})
+            for name, layer in model.named_modules():
+                if isinstance(layer, ViTSelfAttention) and not hasattr(layer, 'dropout'):
+                    rate = config.attention_probs_dropout_prob
+                    if rate != 0:
+                        raise ValueError('Refusing dropout repair for nonzero saved probability')
+                    layer.dropout = torch.nn.Identity()
+                    repairs.append({'field': name + '.dropout', 'value': 'Identity (saved probability 0, eval only)'})
+        save('compatibility.json', repairs)
         action_dim = model.action_encoder.patch_embed.in_channels
         image_size = model.encoder.config.image_size
         inputs = {'pixels': torch.zeros(1, 1, 3, image_size, image_size),
