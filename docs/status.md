@@ -42,4 +42,5 @@ No GPU evaluation, new method training, or baseline success-rate reproduction ha
 - `checkpoint-smoke-002` passed encode/predict with 14 logged instance-only compatibility repairs, code `f1e2d4d`. Both outputs have shape [1, 1, 192] with finite predictions.
 - Historical source remains unchanged in releases/889331b/vendor; the probe does not alter the active research symlink.
 - Real PushT preprocessing and multi-candidate rollout checks subsequently passed in `runs/real-data-probe-001`, code `f30e678`. Batch/single maximum cost difference 7.6294e-05; manual cost difference 0. Four fixed contexts only, no CEM optimization or simulator performance measurement.
-- Next: freeze exact historical row selection and validate the actual policy/CEM/simulator path before a GPU performance run.
+- Native policy/CEM/simulator integration subsequently passed in `runs/closed-loop-001`, code `345fa33`: two contexts, 50 steps each, two replans, reduced CEM 32/3/8. Success flags [true, false] are smoke results only. The complete 50-row sample selection is saved. See `docs/closed_loop_validation.md`.
+- Next: diagnose Gymnasium observation-space warning, then freeze a compute budget for full baseline performance evaluation. No GPU work has been started.
