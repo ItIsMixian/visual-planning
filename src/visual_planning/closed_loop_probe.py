@@ -64,11 +64,35 @@ def check_closed_loop(model, data_path, save):
          'sha256': hashlib.sha256(Path(inspect.getfile(cls)).read_bytes()).hexdigest()}
          for cls in [swm.World, swm.solver.CEMSolver, swm.policy.WorldModelPolicy, swm.data.HDF5Dataset]})
     world = None
+    observation_audit = {}
     with warnings.catch_warnings(record=True) as captured:
         warnings.simplefilter('always')
         try:
             world = swm.World('swm/PushT-v1', num_envs=2, image_shape=(224, 224),
                               max_episode_steps=100, history_size=1, frame_skip=1)
+            # Observe native results without changing physics, bounds, or observations.
+            for env_index, wrapped in enumerate(world.envs.unwrapped.envs):
+                raw_env = wrapped.unwrapped
+                native_step = raw_env.step
+                def audited_step(action, native_step=native_step, raw_env=raw_env, env_index=env_index):
+                    output = native_step(action)
+                    for key, value in output[0].items():
+                        value = np.asarray(value)
+                        space = raw_env.observation_space[key]
+                        if not np.isfinite(value).all():
+                            raise ValueError('Nonfinite native observation: ' + key)
+                        entry = observation_audit.setdefault(f'{env_index}:{key}', {
+                            'low': space.low.tolist(), 'high': space.high.tolist(),
+                            'dtype': str(value.dtype), 'space_dtype': str(space.dtype),
+                            'min': value.tolist(), 'max': value.tolist(),
+                            'out_of_bounds_counts': [0] * value.size, 'steps': 0})
+                        entry['min'] = np.minimum(entry['min'], value).tolist()
+                        entry['max'] = np.maximum(entry['max'], value).tolist()
+                        entry['steps'] += 1
+                        entry['out_of_bounds_counts'] = (np.asarray(entry['out_of_bounds_counts']) +
+                            ((value < space.low) | (value > space.high))).tolist()
+                    return output
+                raw_env.step = audited_step
             world.set_policy(policy)
             metrics = world.evaluate_from_dataset(dataset, episodes_idx=ep[selected_small].tolist(),
                 start_steps=steps[selected_small].tolist(), goal_offset_steps=25, eval_budget=50,
@@ -84,6 +108,7 @@ def check_closed_loop(model, data_path, save):
             return result
         finally:
             save('closed_loop_trace.json', {'solves': solves, 'actions': actions})
+            save('observation_audit.json', observation_audit)
             save('warnings.json', sorted(set(str(w.message) for w in captured)))
             if world is not None:
                 world.envs.close()
