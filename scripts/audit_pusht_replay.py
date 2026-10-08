@@ -13,7 +13,7 @@ import traceback
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import numpy as np
-from visual_planning.pusht_replay import canonical_reset_seed, canonicalize_unrecorded_dynamics
+from visual_planning.pusht_replay import canonical_reset_seed, canonicalize_unrecorded_dynamics, episode_end_for_row
 
 
 def main():
@@ -57,6 +57,7 @@ def audit(path, rows):
     try:
         with h5py.File(path, "r") as source:
             assert all(k in source for k in ["state", "action", "pixels", "ep_offset", "ep_len"])
+            offsets, lengths = source["ep_offset"][:], source["ep_len"][:]
             def reset(row, goal):
                 stored_seed = int(source["seed"][row]) if "seed" in source else None
                 seed, _ = canonical_reset_seed(stored_seed, protocol_seed=3072, source_row=row)
@@ -83,8 +84,8 @@ def audit(path, rows):
             for row in rows:
                 if not 0 <= row < len(source["state"]):
                     skipped.append(dict(row=row, reason="out of range")); continue
-                offset, length = int(source["ep_offset"][row]), int(source["ep_len"][row])
-                if row + 25 >= offset + length:
+                end = episode_end_for_row(row, offsets, lengths)
+                if row + 25 >= end:
                     skipped.append(dict(row=row, reason="goal crosses episode")); continue
                 actions = np.asarray(source["action"][row:row + 5], dtype=np.float32)
                 a, pixels_a, initial = branch(row, actions)

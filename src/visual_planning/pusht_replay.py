@@ -7,6 +7,22 @@ from dataclasses import dataclass
 import numpy as np
 
 
+def episode_end_for_row(row, offsets, lengths):
+    """Locate a frame in episode-level or repeated per-frame metadata."""
+    offsets = np.asarray(offsets, dtype=np.int64).reshape(-1)
+    lengths = np.asarray(lengths, dtype=np.int64).reshape(-1)
+    if offsets.size == 0 or offsets.shape != lengths.shape:
+        raise ValueError("invalid episode metadata")
+    starts, first = np.unique(offsets, return_index=True)
+    index = np.searchsorted(starts, row, side="right") - 1
+    if index < 0:
+        raise ValueError("row outside episodes")
+    end = int(starts[index] + lengths[first[index]])
+    if row >= end:
+        raise ValueError("row outside episodes")
+    return end
+
+
 @dataclass(frozen=True)
 class PushTPlannerContexts:
     """Deterministic unique physical contexts and source-dataset clip IDs."""
