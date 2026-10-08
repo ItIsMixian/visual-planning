@@ -1,0 +1,9 @@
+# Historical simulator versions; full resolved environment saved per run.
+stable-worldmodel==0.0.6
+gymnasium==1.3.0
+pygame==2.6.1
+pymunk==7.2.0
+h5py
+hdf5plugin
+shapely
+opencv-python-headless

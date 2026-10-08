@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv*/
+.cache/
+data/
+checkpoints/
+runs/
+outputs/
+vendor/
+.env
+*.ckpt
+*.h5
+*.zst

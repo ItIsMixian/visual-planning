@@ -1,0 +1,79 @@
+{
+  "purpose": "CPU preparation for visual planning research; historical baseline audit",
+  "remote_root": "/scratch/yw9299/visual_planning_2026fa",
+  "historical_protocol": {
+    "action_block": 5,
+    "eval_budget": 50,
+    "num_eval": 50,
+    "num_samples": 256,
+    "topk": 64,
+    "cem_steps": 16,
+    "seed": 42,
+    "horizon": 5,
+    "img_size": 224,
+    "historical_success_rate": 88.0,
+    "goal_offset_steps": 25,
+    "receding_horizon": 5,
+    "action_noise_std": 0.0
+  },
+  "warnings": [
+    "Current CEM defaults 300/30/30 differ from historical 256/16/64; pin all three.",
+    "Seven-value PushT state omits block velocities; zero completion is controlled replay, not exact historical trajectory reconstruction.",
+    "Legacy eval.py imports PI-LTC; do not overwrite official baseline eval.",
+    "Object checkpoints require dependency/class compatibility review before load."
+  ],
+  "files": [
+    {
+      "path": "pusht_counterfactual.py",
+      "bytes": 7617,
+      "sha256": "6f7c93808a00624459bf91e88e7cd69eff3d1c52df1844affd937b8209facd28"
+    },
+    {
+      "path": "pi_ltc_cem_probe.py",
+      "bytes": 7667,
+      "sha256": "7de2b335f33000ee69640d3ebacd83592057672d817f0d7190301d1cbb7ed5ef"
+    },
+    {
+      "path": "pi_ltc_mechanism.py",
+      "bytes": 11663,
+      "sha256": "dc12a275daff80994d9d3366ba3f75b6f3aeb73077cacc23ee11a90b5ca1dbf0"
+    },
+    {
+      "path": "config/eval/pusht.yaml",
+      "bytes": 1025,
+      "sha256": "2988db791e26562dc0e0af6dd8c7828d841bc92a47960b935f0f87fa5d4b97e4"
+    },
+    {
+      "path": "config/eval/solver/cem.yaml",
+      "bytes": 161,
+      "sha256": "6966f733b0f57fd0528815fc1e1837daf5169e4ad8d504ae26529284fa34934a"
+    },
+    {
+      "path": "requirements_frozen_v30.txt",
+      "bytes": 3317,
+      "sha256": "f2e9228681d20414d06b87eb4de3b6fcb886ff4d2f1d0fad0a5e115c9bf07567"
+    },
+    {
+      "path": "experiments/pusht/eval_logs/lewm_baseline_seed3072/pusht_eval_lewm_baseline_n0.0_cem16.txt",
+      "bytes": 1539,
+      "sha256": "aa4f8c5758c7566ab9efaa407215c3cfc857df7fc6c4a0af5163320b01bf263f"
+    }
+  ],
+  "cpu_checks": {
+    "passed": [
+      "test_push_planner_contexts_preserve_source_clip_index_space",
+      "test_push_planner_contexts_deduplicate_rowwise_episode_metadata",
+      "test_push_context_selection_is_seeded_unique_and_sorted",
+      "test_push_state_errors_wrap_block_angle",
+      "test_push_hidden_state_completion_reapplies_pose_and_zeros_velocity",
+      "test_push_missing_source_seed_gets_stable_row_specific_completion"
+    ],
+    "scope": "Existing pure helper tests only; simulator, GPU, and checkpoints not loaded"
+  },
+  "local_pusht_archive": {
+    "path": "D:/lewm_data/pusht_expert_train.h5.zst",
+    "bytes": 13136247974,
+    "sha256": "adeeaf72cffaca4d629abb11654b06d1bbcbcccc5527a1fcad5b3e74e9927251",
+    "status": "does not match official LFS sha256; do not migrate as verified data"
+  }
+}

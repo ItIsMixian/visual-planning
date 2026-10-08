@@ -1,0 +1,17 @@
+{
+  "status": "historical reference; not a new measurement",
+  "seed": 42,
+  "num_eval": 50,
+  "num_samples": 256,
+  "cem_steps": 16,
+  "topk": 64,
+  "horizon": 5,
+  "receding_horizon": 5,
+  "action_block": 5,
+  "goal_offset_steps": 25,
+  "eval_budget": 50,
+  "img_size": 224,
+  "action_noise_std": 0.0,
+  "historical_success_rate": 88.0,
+  "checkpoint": "lewm_baseline_seed3072/lewm_baseline_frozen"
+}
