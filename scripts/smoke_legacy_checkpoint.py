@@ -30,7 +30,10 @@ def main():
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--compat-vit440', action='store_true', help='Apply logged instance-only ViT 4.40 configuration/dropout repairs')
     p.add_argument('--data', type=Path, help='Also verify real-data preprocessing and batched planning costs')
+    p.add_argument('--closed-loop', action='store_true', help='Run the reduced CPU policy/CEM/simulator integration probe')
     args = p.parse_args()
+    if args.closed_loop and not args.data:
+        p.error('--closed-loop requires --data')
     args.output.mkdir(parents=True, exist_ok=False)
     def save(name, value):
         (args.output / name).write_text(json.dumps(value, indent=2), encoding='utf-8')
@@ -48,6 +51,8 @@ def main():
             if sha(args.source / filename) != expected:
                 raise ValueError('Source hash mismatch: ' + filename)
         os.environ['CUDA_VISIBLE_DEVICES'] = ''
+        os.environ.setdefault('SDL_VIDEODRIVER', 'dummy')
+        os.environ.setdefault('PYGAME_HIDE_SUPPORT_PROMPT', '1')
         sys.path.insert(0, str(args.source.resolve()))
         import torch
         torch.set_num_threads(4)
@@ -91,10 +96,14 @@ def main():
                   'scope': 'Synthetic zero-input CPU load/encode/predict only; no task performance or historical equivalence claim.'}
         if args.data:
             sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-            from visual_planning.baseline_probe import check_real_data
             save('real_data_code.json', {name: sha(Path(__file__).resolve().parents[1] / 'src' / 'visual_planning' / name)
-                                       for name in ('baseline_probe.py', 'pusht_replay.py')})
-            result['real_data'] = check_real_data(model, args.data, save)
+                                       for name in ('baseline_probe.py', 'pusht_replay.py', 'closed_loop_probe.py')})
+            if args.closed_loop:
+                from visual_planning.closed_loop_probe import check_closed_loop
+                result['closed_loop'] = check_closed_loop(model, args.data, save)
+            else:
+                from visual_planning.baseline_probe import check_real_data
+                result['real_data'] = check_real_data(model, args.data, save)
         save('result.json', result)
         print(json.dumps(result, indent=2))
     except Exception:
