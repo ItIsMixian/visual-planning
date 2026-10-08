@@ -31,3 +31,12 @@ python scripts/audit_pusht_replay.py --data /scratch/yw9299/visual_planning_2026
 先验证官方/历史基线，再接入候选方法。模型预测距离、真实终态的 latent 距离与真实任务指标分别记录。同一比较必须共享状态、目标、候选动作和时间跨度。历史 PushT 的七维状态缺少方块速度；统一置零是受控补全，不代表精确恢复原轨迹。不能以排序失败直接认定 encoder 丢失信息。
 
 Office Hour 总结：https://my.feishu.cn/docx/S8mQdpp9fo1Q9exrmUncDgnZn4d
+
+## 验证入口与证据
+
+- 当前状态：[docs/status.md](docs/status.md)
+- 权重来源与兼容适配：[provenance/legacy_checkpoint.md](provenance/legacy_checkpoint.md)
+- 真实数据预处理与 rollout：[docs/real_data_validation.md](docs/real_data_validation.md)
+- 原生 CEM/模拟器闭环及观测警告诊断：[docs/closed_loop_validation.md](docs/closed_loop_validation.md)
+
+`scripts/smoke_legacy_checkpoint.py` 共享权重加载入口：默认检查前向，`--data` 检查真实数据，`--closed-loop` 检查原生闭环。完整 CPU 评估另传 `--closed-loop-config configs/baseline_full_cpu.json`。权重、历史源码路径和新输出目录均须显式指定；完整依赖版本随每次运行保存，不能把当前环境称为原始训练环境。

@@ -22,11 +22,13 @@ The installed stable-worldmodel 0.0.6 WorldModelPolicy, CEMSolver and World.eval
 
 ## Remaining limits
 
-Warnings were preserved: Gymnasium reported an observation outside its declared space and an input-array cast; pkg_resources emitted a deprecation warning. The observation-space mismatch has not yet been diagnosed. Passing this integration check is not a full simulator compatibility certification.
+Warnings were preserved: Gymnasium reported an observation outside its declared space and an input-array cast; pkg_resources emitted a deprecation warning.
+
+The observation-space warning was diagnosed in `runs/closed-loop-002`, code `dc8275f`, by observing native step outputs without modifying them. Both environments' position and angle coordinates remained in bounds over 50 steps each. Only signed agent velocities violated the declared lower bound of zero: env 0 had 26/14 violations on x/y velocity; env 1 had 16/30. Observation dtype matched float64. These velocities occur in proprio coordinates 2/3 and state coordinates 5/6. Native source declares [0,512] for those coordinates despite returning signed physical velocity. No clipping, physics edits or space changes were applied. All executed actions matched run 001 exactly (maximum absolute difference 0). This diagnoses the warning in these trajectories, not all possible simulator behavior.
 
 The old result log contains configuration and success flags but no sampled rows. The newly saved rows reproduce the inspected sampler on the verified current dataset; they cannot establish the exact rows or data bytes used for the historical result. Original checkpoint-saving dependencies also remain unknown.
 
-Before interpreting performance, investigate the observation-space mismatch, then run the full pinned protocol (50 contexts, CEM 256/16/64) with a separately recorded compute budget. Track predicted latent goal distance, actual terminal latent distance and physical task quality separately; the CEM elite mean is not the final plan's predicted cost.
+Full CPU protocol is configured in `configs/baseline_full_cpu.json` (50 contexts, CEM 256/16/64); a 1,200-second wall limit bounds the run. Track predicted latent goal distance, actual terminal latent distance and physical task quality separately in subsequent research diagnostics; the CEM elite mean is not the final plan's predicted cost.
 
 ## Re-run
 
