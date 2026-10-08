@@ -21,7 +21,7 @@ Local Git is the source of truth. HPC root: `/scratch/yw9299/visual_planning_202
 
 ## Next
 
-1. Static checkpoint inspection completed; see `provenance/legacy_checkpoint.md`. Runtime load/forward compatibility is still unverified.
+1. Static checkpoint inspection and synthetic CPU load/encode/predict completed; see `provenance/legacy_checkpoint.md`. Real-data preprocessing and planning rollout still need validation.
 2. Reproduce the historical LeWM evaluation with pinned CEM 256/16/64, not current defaults.
 3. Integrate DINO-WM using an explicit adapter; verify normalization, proprioception, horizons and data split equivalence.
 4. Extend replay coverage and investigate the Gymnasium observation-space warning before treating this as a full simulator compatibility certification.
@@ -33,3 +33,12 @@ No GPU evaluation, new method training, or baseline success-rate reproduction ha
 - OOD login was restored through the existing NYU account. The dashboard now reports CPU job 5678 Completed; its one-hour allocation ended.
 - Local `runs/checkpoint-inspect-001` records a non-executing inspection of the frozen baseline checkpoint. The hash and dependency inventory are documented in provenance.
 - Resume remote work by launching another CPU-only Jupyter session. Existing scratch artifacts should be checked from that session before reuse. No checkpoint upload or runtime forward test was completed in this inspection step.
+
+## Resumed CPU checkpoint check
+
+- New CPU Jupyter job 5683 on b-10-180, requested one hour, 0 GPUs. Scratch project directory remains available.
+- Uploaded frozen checkpoint; SHA-256 validated before full-object load.
+- `checkpoint-smoke-001` failed at missing ViT configuration field; retained.
+- `checkpoint-smoke-002` passed encode/predict with 14 logged instance-only compatibility repairs, code `f1e2d4d`. Both outputs have shape [1, 1, 192] with finite predictions.
+- Historical source remains unchanged in releases/889331b/vendor; the probe does not alter the active research symlink.
+- Next: real PushT preprocessing and multi-candidate rollout checks, then freeze the full evaluation protocol before a GPU performance run.

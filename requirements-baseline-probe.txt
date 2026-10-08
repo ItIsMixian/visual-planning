@@ -1,0 +1,4 @@
+# Add to the existing CPU replay environment. This is a tested compatibility
+# environment, not a reconstruction of the unknown checkpoint-saving environment.
+transformers==4.40.2
+einops==0.8.1
