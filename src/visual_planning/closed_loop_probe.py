@@ -5,7 +5,7 @@ import warnings
 from pathlib import Path
 
 
-def check_closed_loop(model, data_path, save):
+def check_closed_loop(model, data_path, save, overrides=None):
     import numpy as np
     import torch
     import stable_worldmodel as swm
@@ -16,6 +16,14 @@ def check_closed_loop(model, data_path, save):
                num_samples=32, cem_steps=3, topk=8, horizon=5,
                receding_horizon=5, action_block=5, goal_offset_steps=25,
                eval_budget=50, device='cpu', reset='native dataset evaluator; no hidden-velocity completion')
+    if overrides:
+        allowed = {'num_eval', 'num_samples', 'cem_steps', 'topk'}
+        if set(overrides) - allowed:
+            raise ValueError('Unsupported evaluation overrides')
+        cfg.update(overrides)
+    n = cfg['num_eval']
+    if not (1 <= n <= 50 and 2 <= cfg['topk'] <= cfg['num_samples'] and cfg['cem_steps'] >= 1):
+        raise ValueError('Invalid evaluation budget')
     save('closed_loop_config.json', cfg)
     dataset = swm.data.HDF5Dataset(data_path.stem, cache_dir=data_path.parent,
                                   keys_to_cache=['action', 'proprio', 'state'])
@@ -27,8 +35,8 @@ def check_closed_loop(model, data_path, save):
     np.maximum.at(max_step, inverse, steps.astype(np.int64))
     valid = np.flatnonzero(steps <= max_step[inverse] - cfg['goal_offset_steps'])
     selected = np.sort(valid[np.random.default_rng(42).choice(len(valid) - 1, size=50, replace=False)])
-    selected_small = selected[:2]
-    save('selection.json', {'rule': 'legacy rng.choice(len(valid)-1), sort rows; first 2 of full 50 for smoke',
+    selected_small = selected[:n]
+    save('selection.json', {'rule': 'legacy rng.choice(len(valid)-1), sort rows; take configured prefix of full 50',
          'valid_count': len(valid), 'rows': selected.tolist(), 'episodes': ep[selected].tolist(),
          'start_steps': steps[selected].tolist(), 'smoke_rows': selected_small.tolist()})
     processors = {}
@@ -52,11 +60,11 @@ def check_closed_loop(model, data_path, save):
     class CheckedPolicy(swm.policy.WorldModelPolicy):
         def get_action(self, info_dict, **kwargs):
             result = super().get_action(info_dict, **kwargs)
-            if result.shape != (2, 2) or not np.isfinite(result).all():
+            if result.shape != (n, 2) or not np.isfinite(result).all():
                 raise ValueError('Invalid executed action')
             actions.append(result.tolist())
             return result
-    solver = CheckedCEM(model=model, batch_size=1, num_samples=32, n_steps=3, topk=8,
+    solver = CheckedCEM(model=model, batch_size=1, num_samples=cfg['num_samples'], n_steps=cfg['cem_steps'], topk=cfg['topk'],
                         var_scale=1., seed=42, device='cpu')
     policy = CheckedPolicy(solver=solver, config=swm.PlanConfig(horizon=5, receding_horizon=5, action_block=5),
                            process=processors, transform={'pixels': transform, 'goal': transform})
@@ -68,7 +76,7 @@ def check_closed_loop(model, data_path, save):
     with warnings.catch_warnings(record=True) as captured:
         warnings.simplefilter('always')
         try:
-            world = swm.World('swm/PushT-v1', num_envs=2, image_shape=(224, 224),
+            world = swm.World('swm/PushT-v1', num_envs=n, image_shape=(224, 224),
                               max_episode_steps=100, history_size=1, frame_skip=1)
             # Observe native results without changing physics, bounds, or observations.
             for env_index, wrapped in enumerate(world.envs.unwrapped.envs):
@@ -102,9 +110,9 @@ def check_closed_loop(model, data_path, save):
             if len(actions) != 50 or len(solves) != 2:
                 raise ValueError(f'Unexpected loop counts: actions={len(actions)}, replans={len(solves)}')
             result = {'passed': True, 'steps_per_env': len(actions), 'replans': len(solves),
-                      'smoke_success_rate': float(metrics['success_rate']),
+                      'success_rate': float(metrics['success_rate']),
                       'episode_successes': np.asarray(metrics['episode_successes']).tolist(),
-                      'scope': 'Two-context reduced-CEM integration smoke only; not historical 88% reproduction.'}
+                      'scope': 'CPU evaluation under saved config; historical equivalence not established.'}
             return result
         finally:
             save('closed_loop_trace.json', {'solves': solves, 'actions': actions})

@@ -31,6 +31,7 @@ def main():
     p.add_argument('--compat-vit440', action='store_true', help='Apply logged instance-only ViT 4.40 configuration/dropout repairs')
     p.add_argument('--data', type=Path, help='Also verify real-data preprocessing and batched planning costs')
     p.add_argument('--closed-loop', action='store_true', help='Run the reduced CPU policy/CEM/simulator integration probe')
+    p.add_argument('--closed-loop-config', type=Path, help='Explicit CPU evaluation budget overrides')
     args = p.parse_args()
     if args.closed_loop and not args.data:
         p.error('--closed-loop requires --data')
@@ -100,13 +101,14 @@ def main():
                                        for name in ('baseline_probe.py', 'pusht_replay.py', 'closed_loop_probe.py')})
             if args.closed_loop:
                 from visual_planning.closed_loop_probe import check_closed_loop
-                result['closed_loop'] = check_closed_loop(model, args.data, save)
+                overrides = json.loads(args.closed_loop_config.read_text()) if args.closed_loop_config else None
+                result['closed_loop'] = check_closed_loop(model, args.data, save, overrides)
             else:
                 from visual_planning.baseline_probe import check_real_data
                 result['real_data'] = check_real_data(model, args.data, save)
         save('result.json', result)
         print(json.dumps(result, indent=2))
-    except Exception:
+    except BaseException:
         save('failure.json', {'traceback': traceback.format_exc()})
         raise
 
