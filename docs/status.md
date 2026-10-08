@@ -21,9 +21,15 @@ Local Git is the source of truth. HPC root: `/scratch/yw9299/visual_planning_202
 
 ## Next
 
-1. Inspect and record historical checkpoint class/dependency provenance before loading.
+1. Static checkpoint inspection completed; see `provenance/legacy_checkpoint.md`. Runtime load/forward compatibility is still unverified.
 2. Reproduce the historical LeWM evaluation with pinned CEM 256/16/64, not current defaults.
 3. Integrate DINO-WM using an explicit adapter; verify normalization, proprioception, horizons and data split equivalence.
 4. Extend replay coverage and investigate the Gymnasium observation-space warning before treating this as a full simulator compatibility certification.
 
 No GPU evaluation, new method training, or baseline success-rate reproduction has been performed in this setup.
+
+## Session close and checkpoint inspection
+
+- OOD login was restored through the existing NYU account. The dashboard now reports CPU job 5678 Completed; its one-hour allocation ended.
+- Local `runs/checkpoint-inspect-001` records a non-executing inspection of the frozen baseline checkpoint. The hash and dependency inventory are documented in provenance.
+- Resume remote work by launching another CPU-only Jupyter session. Existing scratch artifacts should be checked from that session before reuse. No checkpoint upload or runtime forward test was completed in this inspection step.
