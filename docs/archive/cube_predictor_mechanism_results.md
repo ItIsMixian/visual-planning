@@ -60,7 +60,7 @@
 
 ## 后续验证与边界
 
-当前结果限定于这一个LeWM–Cube checkpoint与当前候选库，不能证明训练覆盖不足、接触建模错误或encoder信息缺失。原计划第6步已进入权重审计：官方Drive入口返回404，但找到后续Point-LeWM论文发布的第三方DINO-WM Cube复现权重，88.8MB已下载并通过HF LFS SHA256核验。它不是原作者基线，predictor已通过CPU受限加载与1/2/3帧历史前向检查；encoder预处理及完整rollout对齐尚未验收，因此跨模型数值仍未产生。详见[cube_dino_checkpoint_audit.md](cube_dino_checkpoint_audit.md)。
+当前结果限定于这一个LeWM–Cube checkpoint与当前候选库，不能证明训练覆盖不足、接触建模错误或encoder信息缺失。原计划第6步已进入权重审计：官方Drive入口返回404，但找到后续Point-LeWM论文发布的第三方DINO-WM Cube复现权重，88.8MB已下载并通过HF LFS SHA256核验。它不是原作者基线，predictor已通过CPU受限加载与1/2/3帧历史前向检查；encoder预处理及完整rollout对齐尚未验收，因此跨模型数值仍未产生。详见[cube_dino_checkpoint_audit.md](../cube_dino_checkpoint_audit.md)。
 
 数据：`runs/cube193-selection-mechanism-001/analysis.json`。脚本：`scripts/analyze_cube_selection_mechanism.py`。输入逐文件SHA256、脚本哈希、Git状态、包版本、全部193例候选对和五时点结果均已记录。统计以episode为单位，bootstrap 10,000次；区间未做多重比较校正。
 

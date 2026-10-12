@@ -66,7 +66,7 @@
 
 前三个场景的方块在回放中完全未移动。模型预测的特征却越来越接近目标。这是**长时预测虚假进展**的直接证据；不能仅靠最终成功率看出来，也不能推断预测图像具体“画出了”什么——本实验没有图像解码器。
 
-![预测与实际目标代价](../runs/cube-candidates-001/prediction_vs_actual.png)
+![预测与实际目标代价](../../runs/cube-candidates-001/prediction_vs_actual.png)
 
 蓝线为连续预测，红线为实际观察到的特征代价。绿线为下面的真实历史对照；它不是新控制策略的执行结果。
 
@@ -98,7 +98,7 @@
 
 - `cube-candidates-001`：11 场景 × 5 候选 × 5 时间点，275 条测量；55 条 25 步真实回放。
 - `cube-teacher-force-001`：275 条匹配历史窗口的预测对照。
-- [完整测量](../runs/cube-candidates-001/measurements.json)、[逐场排序](../runs/cube-candidates-001/ranking_summary.json)、[teacher forcing 数据](../runs/cube-teacher-force-001/measurements.json)。原始特征向量、采样图像、动作及物理状态均已归档。
+- [完整测量](../../runs/cube-candidates-001/measurements.json)、[逐场排序](../../runs/cube-candidates-001/ranking_summary.json)、[teacher forcing 数据](../../runs/cube-teacher-force-001/measurements.json)。原始特征向量、采样图像、动作及物理状态均已归档。
 - 严格权重加载、初始特征对齐、原动作逐步成功标记复现、连续预测复现、首块一致性均通过；下载后由保存的向量独立重算了全部 275 条主要代价。所有候选动作合法。
 - 模型加载器抽到 `scripts/cube_model_adapter.py`，与旧实际执行代码的加载逻辑 AST 完全一致，由评测和诊断共享；官方源码未修改。旧运行保留原执行脚本和哈希。
 - 诊断、汇总、绘图脚本分别为 `diagnose_cube_candidates.py`、`probe_cube_prediction.py`、`summarize_cube_candidates.py`、`plot_cube_prediction.py`。

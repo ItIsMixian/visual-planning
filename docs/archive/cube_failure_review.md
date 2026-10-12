@@ -28,7 +28,7 @@
 
 上述疑问不是已确认的因果标签。尤其“落下”“抓取失败”等需要方块高度、夹爪状态与接触记录才能严格判定。
 
-关键帧：[0、3、5](../runs/cube-failure-review-002/review_0.jpg) · [7、13、16](../runs/cube-failure-review-002/review_1.jpg) · [17、19、27](../runs/cube-failure-review-002/review_2.jpg)。每行最右为目标，左侧六幅为真实执行画面。
+关键帧：[0、3、5](../../runs/cube-failure-review-002/review_0.jpg) · [7、13、16](../../runs/cube-failure-review-002/review_1.jpg) · [17、19、27](../../runs/cube-failure-review-002/review_2.jpg)。每行最右为目标，左侧六幅为真实执行画面。
 
 ## 动作与记录检查
 
@@ -55,4 +55,4 @@
 python scripts/review_cube_failures.py runs/cube-pilot-30-bounded-001 runs/<fresh-review> --ffmpeg <ffmpeg-executable>
 ```
 
-使用 imageio-ffmpeg 0.6.0 官方 PyPI wheel 中的解码器；本轮仅下载并解压到忽略的运行目录，没有改系统 Python 依赖。输出记录输入、脚本、解码器 SHA-256；动作统计见 [action_summary.json](../runs/cube-failure-review-002/action_summary.json)。
+使用 imageio-ffmpeg 0.6.0 官方 PyPI wheel 中的解码器；本轮仅下载并解压到忽略的运行目录，没有改系统 Python 依赖。输出记录输入、脚本、解码器 SHA-256；动作统计见 [action_summary.json](../../runs/cube-failure-review-002/action_summary.json)。

@@ -53,11 +53,11 @@
 
 ## 直接查看
 
-- [逐场景结果 CSV](../runs/cube-pilot-30-001/scenes.csv)
-- [成功案例：场景 3](../runs/cube-pilot-30-001/videos/rollout_3.mp4)：初始距目标 26.8 cm，第 10 步首次成功。
-- [失败案例：场景 19](../runs/cube-pilot-30-001/videos/rollout_19.mp4)：50 步内未达到位置阈值。
-- [起点接近目标：场景 8](../runs/cube-pilot-30-001/videos/rollout_8.mp4)：第 1 步成功，说明必须区分初始难度。
-- [代表场景关键帧](../runs/cube-pilot-30-001/representative_frames.jpg)
+- [逐场景结果 CSV](../../runs/cube-pilot-30-001/scenes.csv)
+- [成功案例：场景 3](../../runs/cube-pilot-30-001/videos/rollout_3.mp4)：初始距目标 26.8 cm，第 10 步首次成功。
+- [失败案例：场景 19](../../runs/cube-pilot-30-001/videos/rollout_19.mp4)：50 步内未达到位置阈值。
+- [起点接近目标：场景 8](../../runs/cube-pilot-30-001/videos/rollout_8.mp4)：第 1 步成功，说明必须区分初始难度。
+- [代表场景关键帧](../../runs/cube-pilot-30-001/representative_frames.jpg)
 
 三段代表视频按“每组初始目标距离最大”选取，规则写入打包脚本；不以单个案例解释全部失败。
 

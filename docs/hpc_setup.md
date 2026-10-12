@@ -99,7 +99,7 @@ cd $VP_ROOT
 
 ## 6. 提交 CPU 批量任务的注意事项
 
-以下来自原作者在 Cube 实验中遇到的问题（`docs/cube193_execution.md`）：
+以下来自原作者在 Cube 实验中遇到的问题（`docs/archive/cube193_execution.md`）：
 
 - 从 Jupyter 会话里直接 `sbatch` 时，会话继承的 `SLURM_GET_USER_ENV=1`、`SLURM_EXPORT_ENV=NONE` 会让任务在进入 Python 前被挂起（`user_env_retrieval_failed_requeued_held`）。提交前清掉继承的 `SLURM_*`、`SBATCH_*`、`SRUN_*` 变量，并显式加 `--export=ALL`。
 - 长任务加 `--requeue`，脚本按已保存的批次断点续跑；`run_cube_*.py` 会检查 `SLURM_RESTART_COUNT`，重排超过 3 次即停止。

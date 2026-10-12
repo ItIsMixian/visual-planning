@@ -20,9 +20,9 @@
 
 ## 结果与复现证据
 
-- [逐场配对 CSV](../runs/cube-pilot-30-bounded-001/paired_scenes.csv)
-- [结构化汇总](../runs/cube-pilot-30-bounded-001/summary.json)与[配对检查](../runs/cube-pilot-30-bounded-001/paired_comparison.json)
-- [前后关键帧](../runs/cube-pilot-30-bounded-001/paired_frames.jpg)：每个场景先 before 后 after；各小图左上是真实执行、左下是数据轨迹、右侧是目标参考。
+- [逐场配对 CSV](../../runs/cube-pilot-30-bounded-001/paired_scenes.csv)
+- [结构化汇总](../../runs/cube-pilot-30-bounded-001/summary.json)与[配对检查](../../runs/cube-pilot-30-bounded-001/paired_comparison.json)
+- [前后关键帧](../../runs/cube-pilot-30-bounded-001/paired_frames.jpg)：每个场景先 before 后 after；各小图左上是真实执行、左下是数据轨迹、右侧是目标参考。
 - HPC 与本地运行目录：`runs/cube-pilot-30-bounded-001`，包含全部录像、日志、动作轨迹、配置及来源。
 - 证据包：`cube-pilot-30-bounded-001-evidence.zip`，2,980,039 字节；SHA-256 `92255ce338864226b6c70302025b005648909a21c6a84a7c3c59d965e38b152c`。
 - 执行脚本 SHA-256：`50cfae1e96f8acff725997622fe810dc133328dafce8e9002cd5d6571ee4c587`。

@@ -1,6 +1,6 @@
 # 与 stable-worldmodel 标准 Cube 评测的对齐
 
-2026-10-11。状态：版本源码对比、官方配置核对和适用性分析已完成；**标准基准评测尚未运行**（命令见文末）。本文区分三类内容：来源事实（带出处）、我们的测量、我们的推断。
+2026-10-11。状态：版本源码对比、官方配置核对和适用性分析已完成；**标准基准评测已提交并确认启动，尚未验收结果**（S1：6638_0；S2：6638_1；命令见文末）。本文区分三类内容：来源事实（带出处）、我们的测量、我们的推断。
 
 ## 1. 我们实际用的是什么
 
@@ -61,7 +61,7 @@
 
 **结论（推断）**：标准评测适合作为**基准锚点**，用来确认我们的流程能复现官方成功率，并给出与文献可比的数字；不适合作为诊断协议。诊断协议（开环、单次规划、第 25 步终点、排除起点已成功、固定候选）是有意偏离，两者都要报告，并在文中写明差异。第 3 点是新的可检验问题：用“只看方块位置”的打分与“整幅画面特征”的打分对照，可以直接测量这种不一致有多大。
 
-## 6. 待运行：标准基准评测（CPU，HPC）
+## 6. 已启动：标准基准评测（CPU，HPC）
 
 目的：在官方设置下锚定成功率，并量化目标帧 +24 / +25 的影响。两组用同一批 50 个官方场景（seed 42 抽样）和同一 CEM 种子，**不投影动作**（与官方一致），只改目标帧：
 
@@ -71,8 +71,8 @@
 | S2 | start+25（`--goal-endpoint inclusive`） | SWM 0.1.x 行为 |
 
 ```bash
-.venv-replay/bin/python eval_cube_cpu.py --root . --output runs/cube-swm-standard-s1-001 --num-eval 50 --profile pilot --action-bounds native --goal-endpoint native
-.venv-replay/bin/python eval_cube_cpu.py --root . --output runs/cube-swm-standard-s2-001 --num-eval 50 --profile pilot --action-bounds native --goal-endpoint inclusive
+.venv-replay/bin/python research/scripts/eval_cube_cpu.py --root . --output runs/cube-swm-standard-s1-001 --num-eval 50 --profile pilot --action-bounds native --goal-endpoint native
+.venv-replay/bin/python research/scripts/eval_cube_cpu.py --root . --output runs/cube-swm-standard-s2-001 --num-eval 50 --profile pilot --action-bounds native --goal-endpoint inclusive
 ```
 
 预计每组约 25 分钟（30 场景的同配置运行耗时 13–16 分钟）。报告：总体成功率；按“起点已成功 / 未成功”分层的成功率；首次成功步数；S1 与 S2 的配对差。与先前 30 场景结果（原生动作 20/30、投影动作 21/30）不做未配对比较。

@@ -48,9 +48,9 @@
 
 ## 证据与复现
 
-- [逐步状态 CSV](../runs/cube-action-replay-001/physical_trace.csv)
-- [原始状态和接触体](../runs/cube-action-replay-001/states.json)
-- [运行校验](../runs/cube-action-replay-001/result.json)、[距离汇总](../runs/cube-action-replay-001/summary.json)、[接触汇总](../runs/cube-action-replay-001/contact_summary.json)
+- [逐步状态 CSV](../../runs/cube-action-replay-001/physical_trace.csv)
+- [原始状态和接触体](../../runs/cube-action-replay-001/states.json)
+- [运行校验](../../runs/cube-action-replay-001/result.json)、[距离汇总](../../runs/cube-action-replay-001/summary.json)、[接触汇总](../../runs/cube-action-replay-001/contact_summary.json)
 - 脚本：`scripts/replay_cube_actions.py`；不修改官方源码。
 - 包 `cube-action-replay-001.zip`：81,418 字节，SHA-256 `93b23718a91229195b12022e95376a8775ac6ec9eb673f4931cde347f836fa02`。CSV、接触汇总和本地仓库状态是下载后派生产物，不属于原 ZIP。
 

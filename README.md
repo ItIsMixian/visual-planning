@@ -1,6 +1,6 @@
 # Visual Planning Research
 
-利用交互数据改善视觉表征对动作后果预测与规划的支持。当前阶段是 PushT 基线复现与诊断，尚未确定新的模型方法。
+研究视觉世界模型为何选错动作：区分候选不足、预测误差与表征／评分问题。当前已完成 LeWM–Cube 开发集诊断，正在补标准基准，下一步优先验证全新 episode。
 
 ## 目录约定
 
@@ -32,12 +32,11 @@ python scripts/audit_pusht_replay.py --data $VP_ROOT/data/lewm/pusht_expert_trai
 
 Office Hour 总结：https://my.feishu.cn/docx/S8mQdpp9fo1Q9exrmUncDgnZn4d
 
-## 验证入口与证据
+## 当前入口
 
-- 当前状态：[docs/status.md](docs/status.md)
-- 完整 CPU 基线结果（45/50）：[docs/baseline_cpu_result.md](docs/baseline_cpu_result.md)
-- 权重来源与兼容适配：[provenance/legacy_checkpoint.md](provenance/legacy_checkpoint.md)
-- 真实数据预处理与 rollout：[docs/real_data_validation.md](docs/real_data_validation.md)
-- 原生 CEM/模拟器闭环及观测警告诊断：[docs/closed_loop_validation.md](docs/closed_loop_validation.md)
+- [执行状态与下一步](docs/status.md)
+- [HPC 搭建指南](docs/hpc_setup.md)
+- [SWM 标准评测协议](docs/swm_standard_alignment.md)
+- [研究主文档（飞书）](https://my.feishu.cn/docx/F6Hbdy6X3orr0Ax5tBpc55EDnJb)
 
-`scripts/smoke_legacy_checkpoint.py` 共享权重加载入口：默认检查前向，`--data` 检查真实数据，`--closed-loop` 检查原生闭环。完整 CPU 评估另传 `--closed-loop-config configs/baseline_full_cpu.json`。权重、历史源码路径和新输出目录均须显式指定；完整依赖版本随每次运行保存，不能把当前环境称为原始训练环境。
+历史诊断报告集中在 [docs/archive/](docs/archive/)，不作为当前结论入口。数据、权重和运行证据仍在 Git 之外保存。
