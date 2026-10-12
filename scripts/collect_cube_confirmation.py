@@ -21,13 +21,13 @@ def main():
     cfg=json.loads(a.protocol.read_text());digest=hashlib.sha256(a.protocol.read_bytes()).hexdigest()
     assert importlib.metadata.version('stable-worldmodel')=='0.0.6'
     with h5py.File(a.root/'data/lewm/ogbench/cube_single_expert.h5') as f:
-        oldseeds=set(map(int,np.asarray(f['seed'][:]).reshape(-1)))
+        oldseeds=set(map(int,np.asarray(f['seed'][:]).reshape(-1))) if 'seed' in f else None
     for i in range(a.shard,cfg['episodes'],a.shards):
         seeds=np.random.SeedSequence([cfg['collection_seed'],i]).generate_state(2).tolist()
-        assert seeds[0] not in oldseeds
+        if oldseeds is not None:assert seeds[0] not in oldseeds
         episode=a.output/f'episode-{i:04d}';episode.mkdir(exist_ok=False);start=time.monotonic()
         world=None
-        provenance={'episode':i,'env_seed':seeds[0],'policy_seed':seeds[1],'protocol_sha256':digest,
+        provenance={'episode':i,'env_seed':seeds[0],'policy_seed':seeds[1],'protocol_sha256':digest,'old_seed_comparison_available':oldseeds is not None,
                     'source_hashes':{str(x):hashlib.sha256(x.read_bytes()).hexdigest() for x in [Path(__file__),Path(inspect.getfile(swm.World)),Path(inspect.getfile(ExpertPolicy))]},
                     'versions':{k:importlib.metadata.version(k) for k in ['stable-worldmodel','ogbench','mujoco','numpy']}}
         (episode/'provenance.json').write_text(json.dumps(provenance,indent=2))

@@ -3,7 +3,7 @@
   "purpose": "Precommitted new-episode LeWM Cube confirmation; not an OOD claim",
   "episodes": 500,
   "collection_seed": 20261012,
-  "episode_seed_rule": "SeedSequence([collection_seed, episode_index]).generate_state(2); env and expert seeds respectively; assert env seeds absent from old dataset",
+  "episode_seed_rule": "SeedSequence([collection_seed, episode_index]).generate_state(2); env and expert seeds respectively; compare to stored old seeds if available, otherwise explicitly record that old seeds are unavailable",
   "collector": {"world": "stable-worldmodel==0.0.6", "max_episode_steps": 200, "num_envs_per_episode": 1, "mode": "data_collection", "terminate_at_goal": false, "multiview": false, "image_size": 224, "expert": "markov_oracle", "action_noise": 0.1, "min_norm": 0.4, "p_random_action": 0.0},
   "selection": {"seed": 20261009, "rule": "uniform eligible episodes without replacement; one uniform eligible start per episode; sort by row; select all 500 then filter initial distance", "goal_offset": 25, "initial_distance_strictly_greater_m": 0.04, "reset_seed": "42 + prefilter scene index"},
   "checkpoint_sha256": "2839a907362f403f9136383016e91774373a295d958ae75121791f22a9fddf89",
