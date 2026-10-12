@@ -144,3 +144,20 @@ def test_push_missing_source_seed_gets_stable_row_specific_completion():
     ) == (42, "source_h5")
 
 
+def test_push_pose_restore_with_real_offset_center_of_gravity():
+    import pytest
+    from types import SimpleNamespace
+    pymunk = pytest.importorskip('pymunk')
+    agent = pymunk.Body(1, 10)
+    block = pymunk.Body(1, 10)
+    block.center_of_gravity = (0, 10)
+    block.position = (99, 99)
+    block.angle = 2.0
+    space = pymunk.Space()
+    space.add(agent, block)
+    env = SimpleNamespace(agent=agent, block=block, space=space)
+    canonicalize_unrecorded_dynamics(env, [1, 2, 3, 4, .5, 6, 7])
+    np.testing.assert_allclose(tuple(block.position), (3, 4), rtol=0, atol=1e-12)
+    assert block.angle == .5
+
+

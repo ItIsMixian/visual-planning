@@ -12,16 +12,27 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+WEIGHT_HASHES = {
+    'cube': '2839a907362f403f9136383016e91774373a295d958ae75121791f22a9fddf89',
+    'pusht': '48938400ae3464c9680731287f583a9cb516f55a8ec64ea13a91be47fb15b607',
+    'tworooms': '566f223624ea4bfb39dbfe6ae731198dd6ea73b7b8919fed6b1ecafca810f7dd',
+}
+
+
 def load_cube_model(root, save):
+    return load_lewm_model(root, save, 'cube')
+
+
+def load_lewm_model(root, save, task):
     import torch
     from transformers import ViTConfig, ViTModel
     repos = {k: root / 'repos' / k for k in ['le-wm', 'stable-worldmodel', 'stable-pretraining']}
     save('sources.json', {k: {'commit': subprocess.check_output(['git', '-C', str(p), 'rev-parse', 'HEAD'], text=True).strip(),
                              'status': subprocess.check_output(['git', '-C', str(p), 'status', '--porcelain'], text=True)} for k, p in repos.items()})
-    checkpoint = root / 'checkpoints/lewm/hf_cube'
+    checkpoint = root / 'checkpoints/lewm' / ('hf_' + task)
     cfg = json.loads((checkpoint / 'config.json').read_text())
     save('model_config.json', cfg)
-    assert digest(checkpoint / 'weights.pt') == '2839a907362f403f9136383016e91774373a295d958ae75121791f22a9fddf89'
+    assert digest(checkpoint / 'weights.pt') == WEIGHT_HASHES[task]
     factory = repos['stable-pretraining'] / 'stable_pretraining/backbone/utils.py'
     fn = next(x for x in ast.parse(factory.read_text()).body if isinstance(x, ast.FunctionDef) and x.name == 'vit_hf')
     ns = dict(ViTConfig=ViTConfig, ViTModel=ViTModel, logging=logging, nn=torch.nn,

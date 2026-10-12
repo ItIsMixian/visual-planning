@@ -208,8 +208,10 @@ def canonicalize_unrecorded_dynamics(env, recorded_state) -> dict[str, object]:
     agent.position = tuple(state[:2])
     agent.velocity = tuple(state[5:7])
     agent.angular_velocity = 0.0
-    block.position = tuple(state[2:4])
     block.angle = float(state[4])
+    # Pymunk rotates the origin around the body's nonzero centre of gravity
+    # when changing angle. Set position LAST to restore the recorded origin.
+    block.position = tuple(state[2:4])
     block.velocity = (0.0, 0.0)
     block.angular_velocity = 0.0
 

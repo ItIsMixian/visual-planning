@@ -2,17 +2,18 @@
 
 研究结论集中维护于[原版飞书主文档](https://my.feishu.cn/docx/F6Hbdy6X3orr0Ax5tBpc55EDnJb)。本页只保留执行入口。
 
-- **本轮 LeWM–Cube A/B/C 已完成**：标准基准、全新 episode 对照和姿态评分关联分析均已验收。
-- **S1／S2**：36/50 与 35/50；起点未成功组 20/34 与 19/34。证据：`runs/cube-swm-standard-evidence-001`。
-- **新 episode**：500 条采集完成，筛选后 136 场景 × 62 候选。P/T/E 成功数为 46/55/54，候选覆盖 58；四类数量为 46/78/10/2。
-- **限制**：新旧行为分布明显不同，不能把比例变化仅归因训练隔离。193 例仍标为“未保证训练隔离的开发集”。整帧评分与机械臂姿态的关联不构成因果证明。
-- **证据与复算**：`runs/cube-fresh-confirmation-evidence-001`；`runs/lewm-overnight-001/final-independent-qa.json`；执行状态 `runs/lewm-overnight-001/state.json`。12,576 文件哈希及 42,160 个候选时点特征代价已独立核验。
-- **下一步尚未启动**：先核实原数据采集版本与策略，再决定新旧数据对照的解释；跨任务/跨模型按团队分工推进。不自动训练新模型。
+- **本轮已完成**：官方 LeWM 的 Cube、PushT、TwoRoom，以及官方 C-JEPA PushT（mask=1）。全程 CPU、冻结权重；Cube 复用已验收的标准基准、193 例开发诊断及 136 例新 episode 对照。
+- **结果与证据入口**：`runs/four-cell-diagnostics-001/results.json`、`final-independent-qa.json`、`evidence.zip`；执行状态为同目录的 `state.json`。这些生成文件不进入 Git。
+- **HPC 正式库**：`runs/lewm-pusht-diagnostic-002`、`runs/lewm-tworooms-diagnostic-001`、`runs/cjepa-pusht-diagnostic-001`。PushT 的两个模型使用完全相同的 300×62 动作与真实回放。
+- **PushT 修复记录**：方块角度必须先于位置恢复。旧 `lewm-pusht-diagnostic-001` 只保留排查证据；正式结果用修正后的002。动作及 P 特征保持一致，全部成功标签未变化。
+- **后续范围**：自训 JEPA-WMs 与队友负责的模型尚未在本轮完成；实际 P 规划器的评分改进及闭环收益也未验证。无效的 top-down、temporal PointMaze 继续排除。
 
 ## 执行入口
 
 - [HPC 环境搭建](hpc_setup.md)
 - [SWM 标准评测协议](swm_standard_alignment.md)
 - [Cube DINO-WM 权重审计](cube_dino_checkpoint_audit.md)
+- [LeWM 两任务诊断](../scripts/diagnose_lewm_planar.py)、[C-JEPA 共享库诊断](../scripts/diagnose_cjepa_shared_bank.py)
+- [独立结果复算](../scripts/summarize_planar_diagnostics.py)、[C-JEPA 评分分解](../scripts/analyze_cjepa_proprio_score.py)、[LeWM 评分对照](../scripts/analyze_lewm_score_control.py)
 
 旧试跑、分阶段诊断与排查材料在 [archive/](archive/)，仅供追溯；原始数据、权重、日志和运行证据保留在原位置。
