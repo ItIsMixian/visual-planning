@@ -117,6 +117,7 @@ def main():
                         e=w.unwrapped;ob=e.compute_ob_info();pos=ob['privileged/block_0_pos']
                         per_step.append({'scene':ids[j],'step':len(successes),'candidate':name,'cube_pos':pos.tolist(),
                             'distance_m':float(np.linalg.norm(pos-goal_pos[j])),'effector_pos':ob['proprio/effector_pos'].tolist(),
+                            'effector_yaw':np.asarray(ob['proprio/effector_yaw']).tolist() if 'proprio/effector_yaw' in ob else None,
                             'gripper_joint_normalized':ob['proprio/gripper_opening'].tolist()})
                         if args.record_first_success and stop_info[j] is None and (per_step[-1]['distance_m']<=.04 or len(successes)==25):
                             stop_pixels[j]=self.infos['pixels'][j,-1].copy()
