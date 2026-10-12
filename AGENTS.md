@@ -8,4 +8,5 @@
 - Preserve separation between historical results, hypotheses, new measurements, and conclusions.
 - Reused code requires provenance and focused correctness tests. Do not migrate the entire legacy tree.
 - Smoke tests use CPU. GPU work requires a specific experiment and budget.
+- HPC access uses JupyterLab by default. Prefer relaunching a previous CPU-only interactive session with the portal's refresh/relaunch button; enable JupyterLab when creating a new session. Submit independent CPU batch jobs from that session when needed.
 - Keep methods independent of plotting and infrastructure. Add dependencies only for the active workflow.

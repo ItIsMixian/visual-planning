@@ -1,4 +1,4 @@
-# Frozen LeWM baseline: full CPU evaluation
+# Local legacy LeWM checkpoint: full CPU evaluation
 
 **45/50 successes (90%)**, measured on 2026-10-07 in the prepared NYU HPC CPU environment. Run `baseline-full-cpu-001`, code `65c907d`. This is a new baseline measurement; the historical result was 44/50 (88%), and the two-point difference is not evidence of improvement.
 
@@ -37,6 +37,10 @@ The 90-file evidence archive was verified after download:
 `SHA-256 2d1835997148356489d8cfed554051bd2535d1a30b2344a7e5d389f11193d19d`
 
 The original training environment and exact old evaluation rows/data bytes remain unknown. CPU and historical GPU numerical paths may differ. Therefore 90% should be cited as this run's result, not exact reproduction or improved performance. New research still needs separate predicted latent distance, actual terminal latent distance and physical task-quality measurements.
+
+Success here is the native evaluator's accumulated success: a context counts if it reaches the success condition at any point within the 50-step budget. It is not a terminal-step-only success rate. Contexts were sampled from `pusht_expert_train.h5`; their separation from the checkpoint's training episodes has not been established. This result must not be described as a verified held-out score or an official-checkpoint reproduction.
+
+For comparison only, the [LeWorldModel paper, v3, Appendix G Table 5](https://arxiv.org/html/2603.19312v3) reports 96.0 ± 2.83 for LeWM over three training seeds on the same 50 PushT trajectories, with a 25-step goal and 50-step planning budget. Matching these headline settings does not establish equivalence of checkpoints, selected contexts, or implementation. The local historical 88%, this run's 90%, and the paper's result are distinct measurements.
 
 ## Re-run
 

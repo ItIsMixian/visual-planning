@@ -11,7 +11,7 @@
 - `provenance/`：旧代码来源与官方版本清单。
 - `docs/`：研究决策与当前状态。
 
-数据、权重、环境、官方仓库和运行产物不进 Git。HPC 工作根目录为 `/scratch/yw9299/visual_planning_2026fa`，其中 `repos/` 保存官方代码，`data/` 保存数据，`runs/` 保存每次运行。此研究仓库部署在该根目录下的 `research/`。
+数据、权重、环境、官方仓库和运行产物不进 Git。HPC 工作根目录记作 `$VP_ROOT`（例如 `/scratch/<NetID>/visual_planning_2026fa`），其中 `repos/` 保存官方代码，`data/` 保存数据，`runs/` 保存每次运行。此研究仓库部署在该根目录下的 `research/`。从零搭建 HPC 环境见 [docs/hpc_setup.md](docs/hpc_setup.md)。
 
 ## 第一条流程
 
@@ -21,7 +21,7 @@
 python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements-replay.txt
 python -m pip install -e . --no-deps
-python scripts/audit_pusht_replay.py --data /scratch/yw9299/visual_planning_2026fa/data/lewm/pusht_expert_train.h5 --output /scratch/yw9299/visual_planning_2026fa/runs/replay-audit-001
+python scripts/audit_pusht_replay.py --data $VP_ROOT/data/lewm/pusht_expert_train.h5 --output $VP_ROOT/runs/replay-audit-001
 ```
 
 输出目录必须不存在，防止覆盖旧证据。每次运行保存输入哈希标识、参数、环境版本、代码 Git 状态、结果或失败信息。一次运行只支持它实际检查过的结论。

@@ -1,0 +1,46 @@
+{
+  "protocol_version": 1,
+  "status": "cohort preparation; evaluation pending",
+  "claim_scope": "in-dataset diagnostic, checkpoint training membership unverified",
+  "selection": {
+    "scenes": 300,
+    "seed": 20261009,
+    "sampling": "episode uniform, one legal start per episode",
+    "exclude_pilot_episodes": true,
+    "diagnostic_nontrivial_scenes": 90,
+    "diagnostic_selection_seed": 20261010
+  },
+  "checkpoint": {
+    "hf_id": "quentinll/lewm-cube",
+    "revision": "b0747c5002e86d2ce8f3cd8178004b97524c587d",
+    "weights_sha256": "2839a907362f403f9136383016e91774373a295d958ae75121791f22a9fddf89"
+  },
+  "evaluation": {
+    "cem_seeds": [42, 43, 44],
+    "goal_offset_raw_steps": 25,
+    "eval_budget_raw_steps": 50,
+    "planning_horizon_blocks": 5,
+    "action_block": 5,
+    "success_distance_m": 0.04,
+    "success_aggregation": "any executed step",
+    "initial_success_reported_separately": true,
+    "action_bounds": "projected",
+    "history_size_observed": 1,
+    "cem_samples": 300,
+    "cem_topk": 30,
+    "cem_var_scale": 1.0
+  },
+  "arms": [
+    {"id": "A", "receding_horizon_blocks": 5, "cem_iterations": 30, "priority": "primary"},
+    {"id": "B", "receding_horizon_blocks": 1, "cem_iterations": 6, "priority": "primary"},
+    {"id": "C", "receding_horizon_blocks": 1, "cem_iterations": 30, "priority": "supplementary higher compute"}
+  ],
+  "statistics": {
+    "independent_unit": "episode",
+    "primary": "paired success-rate difference on initially unsuccessful scenarios",
+    "bootstrap_unit": "episode, keeping arms and seeds together",
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261011,
+    "confidence_level": 0.95
+  }
+}

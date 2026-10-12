@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "proposed_not_executable_until_model_contracts_are_verified",
+  "research_question": "Separate prediction error from representation-distance misalignment on shared action consequences",
+  "primary_model": "dino_wm",
+  "reference_model": "legacy_lewm",
+  "development": {"contexts": 30, "candidates_per_context": 64},
+  "evaluation": {"contexts": 150, "candidates_per_context": 128},
+  "physical_action_horizons": [5, 15, 25],
+  "goal_offset_physical_steps": 25,
+  "seed": 42,
+  "split_unit": "physical_episode",
+  "candidate_sources": ["fixed_random_bank", "frozen_baseline_cem_bank"],
+  "candidate_source_counts": null,
+  "physical_primary_cost": null,
+  "required_identity_fields": ["dataset_hash", "episode_id", "start_row", "goal_row", "candidate_id", "action_hash", "reset_policy", "physical_horizon"],
+  "gates": [
+    "Verify DINO-WM checkpoint hash, training split and input modalities",
+    "Map both model frame skips and action units to identical physical steps",
+    "Freeze episode split and candidate source counts before evaluating outcomes",
+    "Define physical primary cost independently of encoder; retain position and angle separately",
+    "Verify repeated A-B-A reset and replay over pilot coverage",
+    "Use re-rendered canonical initial observations for zero-completed states; do not mix recorded history with a different simulated state",
+    "Mark unknown pretrained-checkpoint training overlap; episode split alone does not prove held-out evaluation"
+  ],
+  "metric_direction": "all_costs_lower_is_better",
+  "compute_stage": "cpu_preparation_only"
+}
