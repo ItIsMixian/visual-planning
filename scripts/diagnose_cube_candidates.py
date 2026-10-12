@@ -12,6 +12,7 @@ import traceback
 def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument('--bank-dir', type=Path)
+    parser.add_argument('--dataset', type=Path)
     parser.add_argument('--prediction-batch-size',type=int,default=0)
     parser.add_argument('--record-first-success',action='store_true',help='Also encode first physical success endpoint; keep original25-step replay unchanged')
     for name in ['root', 'reference', 'output']:
@@ -44,7 +45,7 @@ def main():
             selected=frozen['scenes'];ids=frozen['scene_ids'];names=frozen['candidates']
             bank=np.load(args.bank_dir/'candidate_actions.npy',allow_pickle=False)
             scaler=frozen['scaler'];mean=np.array(scaler['mean']);scale=np.array(scaler['scale'])
-            with h5py.File(root/'data/lewm/ogbench/cube_single_expert.h5') as f:
+            with h5py.File(args.dataset or root/'data/lewm/ogbench/cube_single_expert.h5') as f:
                 initial_pixels=np.stack([f['pixels'][s['row']] for s in selected])
                 goal_pixels=np.stack([f['pixels'][s['row']+25] for s in selected])
                 goal_pos=np.stack([f['privileged_block_0_pos'][s['row']+25] for s in selected])
@@ -98,7 +99,8 @@ def main():
         np.savez_compressed(out/'predicted_features.npz',predicted=predicted.numpy(),initial=init_emb.numpy(),goal=goal_emb.numpy())
         class InclusiveDataset(swm.data.HDF5Dataset):
             def load_chunk(self,episodes_idx,start,end):return super().load_chunk(episodes_idx,start,np.asarray(end)+1)
-        dataset=InclusiveDataset('ogbench/cube_single_expert',cache_dir=root/'data/lewm')
+        dataset=(InclusiveDataset(args.dataset.stem,cache_dir=args.dataset.resolve().parent) if args.dataset
+                 else InclusiveDataset('ogbench/cube_single_expert',cache_dir=root/'data/lewm'))
         all_records=[]; all_states=[];stop_records=[]
         for k,name in enumerate(names):
             trace=[]; successes=[]; sampled_pixels=[];stop_pixels=[None]*n;stop_info=[None]*n

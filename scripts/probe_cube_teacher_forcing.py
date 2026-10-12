@@ -66,7 +66,10 @@ def main():
                 return matches[0]
             replay,capture=complete('replay'),complete('capture')
             bankcfg=json.loads((capture/'config.json').read_text());names=bankcfg['candidates']
-            assert bankcfg['scene_ids']==[scene] and len(names)==(63 if args.bank_mode=='mixed' else 300)
+            assert bankcfg['scene_ids']==[scene] and len(names) in ([62,63] if args.bank_mode=='mixed' else [300])
+            if args.bank_mode=='mixed':
+                expected=[f'cem_{t:02d}_{j}' for t in range(30) for j in range(2)]+['cem_final','zero']
+                assert names in [expected,expected+['expert']]
             if args.bank_mode=='final':assert names==[f'final_{i:03d}' for i in range(300)]
             with np.load(replay/'predicted_features.npz',allow_pickle=False) as f:
                 initial=torch.from_numpy(f['initial']).expand(len(names),-1).clone()
@@ -109,7 +112,7 @@ def main():
                 inputs={p.name:sha(p) for p in [capture/'config.json',replay/'candidate_actions.npy',
                         replay/'predicted_features.npz',replay/'measurements.json']},seconds=time.monotonic()-start))
             print(json.dumps(dict(scene=scene,completed=True,seconds=round(time.monotonic()-start,2))),flush=True)
-        save('result.json',dict(completed=True,scenes=len(ids),rows=len(ids)*(63 if args.bank_mode=='mixed' else 300)*5))
+        save('result.json',dict(completed=True,scenes=len(ids),rows=sum(len(json.loads((out/f'scene-{i:03d}.json').read_text())['rows']) for i in ids)))
     except Exception:
         save('failure.json',dict(traceback=traceback.format_exc()));raise
 

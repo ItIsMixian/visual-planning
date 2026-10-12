@@ -18,7 +18,7 @@ class ValidationTests(unittest.TestCase):
             put=lambda f,x:f.write_text(json.dumps(x))
             digest=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
             put(release/'release.json',{'files':{'one.py':'abc'}})
-            protocol=p/'protocol.json';put(protocol,{'dev_scene_ids':[1],'all_scene_ids':[1]})
+            protocol=p/'protocol.json';put(protocol,{'dev_scene_ids':[1],'all_scene_ids':[1],'candidates_per_scene':63})
             names=[f'cem_{i:02d}_{j}' for i in range(30) for j in range(2)]+['cem_final','zero','expert']
             cfg=dict(scene_ids=[1],scenes=[{'episode':12}],candidates=names,captured_costs=[[1.]*63],sampling_indices=[[0,1]]*30)
             put(cap/'config.json',cfg)
