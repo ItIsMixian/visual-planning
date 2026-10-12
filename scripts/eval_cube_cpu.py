@@ -224,7 +224,7 @@ def main():
         row = int(small[0])
         import h5py
         with h5py.File(root / 'data/lewm/ogbench/cube_single_expert.h5', 'r') as f:
-            images = [transform(torch.from_numpy(f['pixels'][i]).permute(2, 0, 1)) for i in [row, row + 25]]
+            images = [transform(torch.from_numpy(f['pixels'][i]).permute(2, 0, 1)) for i in [row, row + goal_offset]]
         norm = scaler.transform(actions[row:row + 25])
         np.testing.assert_allclose(scaler.inverse_transform(norm), actions[row:row + 25], atol=1e-6)
         bank = torch.from_numpy(np.stack([norm.reshape(5, 25), norm[::-1].copy().reshape(5, 25), np.zeros((5, 25)), norm.reshape(5, 25)])).float()[None]

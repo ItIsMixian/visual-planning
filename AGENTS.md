@@ -1,5 +1,7 @@
 # Research repository rules
 
+- Do not add AI author or co-author credits to commits, including Co-Authored-By trailers for AI tools.
+
 - Keep one implementation per operation; represent experimental variants with configuration.
 - Do not edit vendored/official baseline code in place. Record its commit and implement explicit adapters.
 - Do not add machine-specific absolute paths, credentials, datasets, checkpoints, environments, or generated figures to Git.
