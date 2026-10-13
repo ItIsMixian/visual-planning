@@ -3,7 +3,7 @@
 The frozen replayer is invoked unchanged. Valid old arrays are linked into the
 new bank; old outputs, including incomplete/corrupt files, are never altered.
 """
-import argparse,datetime,hashlib,json,os,subprocess,sys,zipfile
+import argparse,datetime,hashlib,json,os,subprocess,sys,zipfile,uuid
 from pathlib import Path
 import numpy as np
 
@@ -28,17 +28,58 @@ def valid_candidate(path,action):
     except (OSError,ValueError,KeyError,zipfile.BadZipFile,EOFError):return False
 
 
+def available_candidates(roots,sid,actions,protocol_hash,source_hashes,action_hash):
+    """Find final and interrupted arrays, rejecting conflicting valid copies."""
+    found={}
+    for root in roots:
+        dirs=list(root.glob(f'worker-*/scene-{sid:03d}'))
+        dirs+=list(root.glob(f'partials/scene-{sid:03d}/scene-{sid:03d}'))
+        dirs+=list(root.glob(f'attempts/worker-*/*/scene-{sid:03d}/scene-{sid:03d}'))
+        for folder in dirs:
+            identity=folder.parent/'identity.json'
+            meta=folder/'result.json'
+            recorded={}
+            if identity.exists():
+                record=json.loads(identity.read_text())
+                assert record['protocol_sha256']==protocol_hash and record['source_hashes']==source_hashes
+            elif meta.exists():
+                record=json.loads(meta.read_text())
+                assert record['completed'] and record['scene']==sid and record['action_sha256']==action_hash
+                recorded={x['index']:x['sha256'] for x in record['candidates']}
+            else:
+                # A crashed materialization is not trusted; its original raw
+                # arrays remain in the identity-bearing partial directory.
+                continue
+            for k in range(62):
+                path=folder/f'candidate-{k:03d}.npz'
+                if not valid_candidate(path,actions[k]):continue
+                if recorded:assert sha(path)==recorded[k]
+                if k in found:
+                    with np.load(found[k]) as left,np.load(path) as right:
+                        assert set(left.files)==set(right.files)
+                        for key in left.files:
+                            x,y=left[key],right[key]
+                            assert x.shape==y.shape and x.dtype==y.dtype and x.tobytes()==y.tobytes(),(sid,k,key,'Conflicting v2 copies')
+                else:found[k]=path
+    return found
+
+
 def main():
     p=argparse.ArgumentParser(__doc__)
-    for key in ('old','output','bank','dataset','selection','release'):
+    p.add_argument('--old',type=Path,nargs='+',required=True)
+    p.add_argument('--merge-only',action='store_true')
+    for key in ('output','bank','dataset','selection','release'):
         p.add_argument('--'+key,type=Path,required=True)
     p.add_argument('--shard',type=int,required=True);p.add_argument('--shards',type=int,required=True)
     a=p.parse_args();protocol=a.output/'protocol.json'
-    assert protocol.read_bytes()==(a.old/'protocol.json').read_bytes()
+    for old in a.old:assert protocol.read_bytes()==(old/'protocol.json').read_bytes()
     cfg=json.loads(protocol.read_text())
     for name,digest in cfg['source_hashes'].items():assert sha(a.release/name)==digest
     assert sha(a.selection)==cfg['selection_sha256']
-    dest=a.output/f'worker-{a.shard:02d}';dest.mkdir(exist_ok=False)
+    dest=a.output/f'worker-{a.shard:02d}';dest.mkdir(exist_ok=True)
+    attempt=a.output/'attempts'/dest.name/uuid.uuid4().hex;attempt.mkdir(parents=True,exist_ok=False)
+    (attempt/'recovery-identity.json').write_text(json.dumps(dict(protocol_sha256=sha(protocol),
+        recovery_script_sha256=sha(Path(__file__)),old_roots=list(map(str,a.old)),shard=a.shard,shards=a.shards),indent=2))
     ids=json.loads(a.selection.read_text())['all_scene_ids'][a.shard::a.shards]
     deadline=datetime.datetime(2026,10,14,11,tzinfo=datetime.timezone.utc)
     reused_total=0;replayed_total=0
@@ -50,14 +91,10 @@ def main():
         assert sha(capture/'config.json')==origin['config_sha256']
         actions=np.load(capture/'candidate_actions.npy',allow_pickle=False)[0]
         bankcfg=json.loads((capture/'config.json').read_text())
-        old_matches=list(a.old.glob(f'worker-*/scene-{sid:03d}'));assert len(old_matches)<=1
-        old=old_matches[0] if old_matches else None
-        if old:
-            identity=json.loads((old.parent/'identity.json').read_text())
-            assert identity['protocol_sha256']==sha(protocol) and identity['source_hashes']==cfg['source_hashes']
-        valid={k:old/f'candidate-{k:03d}.npz' for k in range(62) if old and valid_candidate(old/f'candidate-{k:03d}.npz',actions[k])}
+        valid=available_candidates([a.output]+a.old,sid,actions,sha(protocol),cfg['source_hashes'],sha(capture/'candidate_actions.npy'))
         missing=[k for k in range(62) if k not in valid]
-        missing_output=a.output/'partials'/f'scene-{sid:03d}'
+        missing_output=attempt/f'scene-{sid:03d}'
+        if a.merge_only and missing:raise RuntimeError(f'Merge-only cannot replay scene {sid}: missing {missing}')
         if missing:
             seconds=int((deadline-datetime.datetime.now(datetime.timezone.utc)).total_seconds())
             if seconds<=0:raise RuntimeError('Deadline reached; no replay started')
@@ -70,19 +107,30 @@ def main():
             assert json.loads((new/'result.json').read_text())['completed']
             for k in missing:
                 path=new/f'candidate-{k:03d}.npz';assert valid_candidate(path,actions[k]);valid[k]=path
-        folder=dest/f'scene-{sid:03d}';folder.mkdir()
+        folder=dest/f'scene-{sid:03d}'
+        if (folder/'result.json').exists():
+            assert not missing and json.loads((folder/'result.json').read_text())['completed']
+            reused_total+=62
+            continue
+        # Publish a scene only once all 62 complete candidate files and its
+        # manifest exist; interruption cannot expose a half-written scene.
+        staged=attempt/f'ready-scene-{sid:03d}';staged.mkdir()
         rows=[]
         for k in range(62):
-            source=valid[k];target=folder/source.name;os.link(source,target)
+            source=valid[k];target=staged/source.name;os.link(source,target)
             with np.load(target,allow_pickle=False) as z:
                 rows.append(dict(index=k,name=bankcfg['candidates'][k],sha256=sha(target),
                     terminal_success=bool(z['success'][-1]),terminal_distance_m=float(z['distance_m'][-1]),
                     recovery_source=str(source),reused=k not in missing))
-        (folder/'result.json').write_text(json.dumps(dict(completed=True,scene=sid,row=bankcfg['scenes'][0]['row'],
+        (staged/'result.json').write_text(json.dumps(dict(completed=True,scene=sid,row=bankcfg['scenes'][0]['row'],
             action_sha256=sha(capture/'candidate_actions.npy'),candidates=rows),indent=2))
+        staged.rename(folder)
         reused_total+=62-len(missing);replayed_total+=len(missing)
         print('COMPLETE',sid,'reused',62-len(missing),'replayed',len(missing),flush=True)
-    (dest/'result.json').write_text(json.dumps(dict(completed=True,scenes=ids,reused=reused_total,replayed=replayed_total)))
+    result=dict(completed=True,scenes=ids,reused=reused_total,replayed=replayed_total)
+    (attempt/'result.json').write_text(json.dumps(result))
+    if not (dest/'result.json').exists():
+        (dest/'result.json').write_text(json.dumps(result))
 
 
 if __name__=='__main__':main()
