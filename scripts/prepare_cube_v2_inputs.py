@@ -28,7 +28,12 @@ def main():
         if 'captured_costs' in cfg:
             cfg['captured_costs']=np.asarray(cfg['captured_costs']).reshape(1,-1)[:,:62].tolist()
         cfg['v2_input_provenance']=original
-        scenes.extend(cfg['scenes'])
+        assert cfg['scene_ids']==[sid] and len(cfg['scenes'])==1
+        record=cfg['scenes'][0]
+        assert record.get('cohort_scene',record['scene'])==sid
+        # Legacy193 captures store a local subset index as `scene`; the
+        # immutable cohort ID is explicitly in `cohort_scene` and scene_ids.
+        scenes.append(dict(record,scene=sid,capture_local_scene=record['scene']))
         (dest/'config.json').write_text(json.dumps(cfg,indent=2))
         np.save(dest/'candidate_actions.npy',acts[:,:62])
         np.testing.assert_array_equal(np.load(dest/'candidate_actions.npy'),acts[:,:62])
