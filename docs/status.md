@@ -9,9 +9,9 @@
 - **Cube v2 共享库**：HPC `runs/cube-v2-heldout-003`（351×62）与 `runs/cube-v2-development-002`（193×62）。协议冻结、预检逐位一致；旧库保留，PushT不变。下列旧结果仅供追溯，新的Cube模型接入统一使用v2。
 
 - **已核验**：官方 LeWM 的 Cube351、TwoRoom300、PushT干净105及加噪210；C-JEPA PushT干净105及加噪210。PushT两组都只有21条独立示范，按示范聚类统计。
-- **JEPA-WMs Cube**：自训vanilla、2个pass，351场景P/E已完成并核验：P130、E163，四类130/147/41/33，反向8；E−P +9.40个百分点［5.70,13.11］。T缺失，不标成完整三评分。结果与边界已写入主文档（revision149）。
+- **JEPA-WMs Cube**：自训vanilla、2个pass。旧回放上只能做P/E（T因旧回放缺完整状态而缺失）；改用Cube v2后三评分已补齐：留出351为P/T/E 130/154/163，四类130/147/41/33，E−P +9.40个百分点［5.70,13.11］，T−P +6.84［3.70,10.26］；开发193为72/85/91。
 - **JEPA-WMs PushT**：加噪210已核验，P/T/E为156/166/173，四类156/24/25/5；E−P +8.10个百分点［2.86,13.33］，按21条示范聚类。干净105也已核验：P/T/E为90/96/92，四类90/5/7/3；按21示范聚类，E−P +1.90［−4.76,9.52］、T−P +5.71［0,12.38］。初版105起点级区间已作废，正确汇总为003，评分与点估计不变。最新作业编号、输出、失败和补片回执统一见 `runs/heldout-three-task-001/state.json`，提交前必须读远端回执，避免重复。
-- All strictly paired results and evidence archive 002 are verified; Cube T remains unavailable because the original full state was not saved. The deadline (2026-10-13 07:00 New York / 11:00 UTC) has passed. Automation `automation-2` is **PAUSED**. Compute resources are released and AutoDL is off. No new experiments were started after the deadline; old cube/lewm-7 automations remain paused.
+- 所有严格配对的结果和证据包已核验。所有自动推进任务均已暂停，计算资源已释放，AutoDL 已关机。用户负责的诊断（LeWM 三任务、C-JEPA PushT、JEPA-WMs Cube/PushT）全部完成；队友的 DINO-WM、Delta-JEPA 尚未开始，入口见 [teammate_guide.md](teammate_guide.md)。TwoRoom 长目标与 C-JEPA 去速度项的实际规划验证暂缓。
 
 ## 不可忽略的边界
 

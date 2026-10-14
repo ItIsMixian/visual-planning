@@ -61,13 +61,22 @@ python3.10 -m venv .venv-replay
 
 ## 4. 数据与权重
 
-都来自 Hugging Face，下载后核对 SHA256。
+本项目用到两类数据：
+
+1. **原始训练数据与官方权重**（本节下表）：公开发布在 Hugging Face。诊断开发集的场景就是从这些数据里抽的，起点和目标画面、LeWM 的动作归一化统计也来自这里，复现 LeWM 结果时需要。
+2. **我们自己生成的诊断数据**（见本节最后的“诊断用的共享场景库”）：每个场景的 62 条候选、全部真实回放，以及三个任务的留出集。这些没有上传到 Hugging Face，只在 HPC 上。
+
+接入新模型做诊断时，场景、候选和回放一律使用第 2 类，不要从原始数据重新抽场景或重新生成候选。
+
+原始数据和官方权重都来自 Hugging Face，下载后核对 SHA256。
 
 | 文件 | 来源（固定版本） | SHA256 |
 |-|-|-|
 | `cube_single_expert.tar.zst`（约 46 GB，解压后 HDF5 约 102 GB） | 数据集 `quentinll/lewm-cube`，revision `02a19a67a0dc8c9d6215f89c19e0a597691e152a` | `3725d6a01abd492164441ef0a27e588f52b94a118fab56b96987b1a34a6c2600` |
 | `weights.pt`、`config.json` | 模型 `quentinll/lewm-cube`，revision `b0747c5002e86d2ce8f3cd8178004b97524c587d` | `weights.pt`：`2839a907362f403f9136383016e91774373a295d958ae75121791f22a9fddf89` |
 | `pusht_expert_train.h5.zst`（PushT 才需要） | 数据集 `quentinll/lewm-pusht` | 下载后与 HF 页面的 LFS SHA256 核对 |
+| `tworoom.tar.zst`（TwoRoom 才需要） | 数据集 `quentinll/lewm-tworooms` | 下载后与 HF 页面的 LFS SHA256 核对 |
+| PushT、TwoRoom 的 LeWM 官方权重 | 模型 `quentinll/lewm-pusht`、`quentinll/lewm-tworooms` | 下载后与 HF 页面的 LFS SHA256 核对 |
 
 ```bash
 cd $VP_ROOT
@@ -81,7 +90,23 @@ sha256sum checkpoints/lewm/hf_cube/weights.pt
 
 解压后确认路径是 `data/lewm/ogbench/cube_single_expert.h5`；如果压缩包内带了子目录，移动到这个位置。`scripts/cube_model_adapter.py` 加载权重前会检查上面的 SHA256，不一致会直接报错。读取 HDF5 需要 `import hdf5plugin`（锁定文件已包含）。
 
-历史 PushT 基线用的旧 checkpoint 不在公开渠道，见 `provenance/legacy_checkpoint.md`；没有这份文件时只做 Cube 即可。
+历史 PushT 基线用的旧 checkpoint 不在公开渠道，见 `provenance/legacy_checkpoint.md`；诊断统一使用官方权重，不需要这份文件。
+
+### 诊断用的共享场景库
+
+以下目录都在用户的 HPC 工作根目录 `runs/` 下（目录名取自运行记录，以 HPC 上的实际内容为准）。**读取方式（组权限共享或拷贝）尚待用户确认。**
+
+| 任务 / 集合 | 场景数 | 目录 |
+|-|-|-|
+| Cube 开发集（v2 回放） | 193 | `runs/cube-v2-development-002` |
+| Cube 留出集（v2 回放） | 351 | `runs/cube-v2-heldout-003` |
+| PushT 开发集（修正重置后的回放） | 300 | `runs/lewm-pusht-diagnostic-002` |
+| PushT 留出集，干净 val | 105（21 条示范） | 数据 `runs/pusht-val-preparation-001`，候选与回放 `runs/lewm-pusht-val-diagnostic-003` |
+| PushT 留出集，加噪 val | 210（21 条示范） | `runs/pusht-val-noise-bank-001` |
+| TwoRoom 开发集 | 274 | `runs/lewm-tworooms-diagnostic-001` |
+| TwoRoom 留出集 | 300 | `runs/lewm-tworoom-heldout-diagnostic-001` |
+
+Cube 旧回放（非 v2）、作废的 136 个新场景、PushT 对训练起点重新加噪的数据都不再使用。
 
 ## 5. 自检
 
