@@ -1,0 +1,77 @@
+{
+  "release": "2026-10-14-v1",
+  "repo_id": "mixianxian112/visual-planning-diagnostics",
+  "scenes_per_shard": 20,
+  "cohorts": [
+    {
+      "name": "cube_development_v2",
+      "scenes": 193,
+      "bank": "runs/cube-v2-development-002",
+      "protocol": "runs/cube-v2-development-002/protocol.json",
+      "dataset": "data/lewm/ogbench/cube_single_expert.h5",
+      "selection": "runs/cube-v2-development-inputs-002/selection.json",
+      "capture": "runs/cube-v2-development-inputs-002",
+      "kind": "cube_v2"
+    },
+    {
+      "name": "cube_heldout_v2",
+      "scenes": 351,
+      "bank": "runs/cube-v2-heldout-003",
+      "protocol": "runs/cube-v2-heldout-003/protocol.json",
+      "dataset": "runs/heldout-cube-bank-001/fresh.h5",
+      "selection": "runs/heldout-cube-bank-001/selection.json",
+      "capture": "runs/lewm-cube-heldout-diagnostic-001",
+      "kind": "cube_v2"
+    },
+    {
+      "name": "pusht_development",
+      "scenes": 300,
+      "bank": "runs/lewm-pusht-diagnostic-002",
+      "protocol": "runs/pusht-lewm-protocol-001/protocol.json",
+      "dataset": null,
+      "selection": null,
+      "capture": null,
+      "kind": "planar"
+    },
+    {
+      "name": "pusht_clean_val",
+      "scenes": 105,
+      "bank": "runs/lewm-pusht-val-diagnostic-003",
+      "protocol": "runs/pusht-val-preparation-001/protocol.json",
+      "dataset": null,
+      "selection": null,
+      "capture": null,
+      "kind": "planar"
+    },
+    {
+      "name": "pusht_noisy_val",
+      "scenes": 210,
+      "bank": "runs/lewm-pusht-val-noise-001",
+      "protocol": "runs/pusht-val-noise-bank-001/protocol.json",
+      "dataset": null,
+      "selection": null,
+      "capture": null,
+      "kind": "planar"
+    },
+    {
+      "name": "tworoom_development",
+      "scenes": 274,
+      "bank": "runs/lewm-tworooms-diagnostic-001",
+      "protocol": "runs/tworooms-lewm-protocol-001/protocol.json",
+      "dataset": null,
+      "selection": null,
+      "capture": null,
+      "kind": "planar"
+    },
+    {
+      "name": "tworoom_heldout",
+      "scenes": 300,
+      "bank": "runs/lewm-tworoom-heldout-diagnostic-001",
+      "protocol": "runs/heldout-tworoom-bank-001/protocol.json",
+      "dataset": null,
+      "selection": null,
+      "capture": null,
+      "kind": "planar"
+    }
+  ]
+}

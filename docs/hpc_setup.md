@@ -64,7 +64,7 @@ python3.10 -m venv .venv-replay
 本项目用到两类数据：
 
 1. **原始训练数据与官方权重**（本节下表）：公开发布在 Hugging Face。诊断开发集的场景就是从这些数据里抽的，起点和目标画面、LeWM 的动作归一化统计也来自这里，复现 LeWM 结果时需要。
-2. **我们自己生成的诊断数据**（见本节最后的“诊断用的共享场景库”）：每个场景的 62 条候选、全部真实回放，以及三个任务的留出集。这些没有上传到 Hugging Face，只在 HPC 上。
+2. **我们自己生成的诊断数据**（见本节最后的“诊断用的共享场景库”）：每个场景的 62 条候选、全部真实回放，以及三个任务的留出集。私有 HF Dataset 发布目标为 `mixianxian112/visual-planning-diagnostics`。当前正在核验和分片上传，尚未发布可用的固定版本；完整性验收通过后会补上下载版本。
 
 接入新模型做诊断时，场景、候选和回放一律使用第 2 类，不要从原始数据重新抽场景或重新生成候选。
 
@@ -114,7 +114,7 @@ cd $VP_ROOT
 | Cube 留出集（v2 回放） | 351 | `runs/cube-v2-heldout-003` |
 | PushT 开发集（修正重置后的回放） | 300 | `runs/lewm-pusht-diagnostic-002` |
 | PushT 留出集，干净 val | 105（21 条示范） | 数据 `runs/pusht-val-preparation-001`，候选与回放 `runs/lewm-pusht-val-diagnostic-003` |
-| PushT 留出集，加噪 val | 210（21 条示范） | `runs/pusht-val-noise-bank-001` |
+| PushT 留出集，加噪 val | 210（21 条示范） | 数据与协议 `runs/pusht-val-noise-bank-001`；候选与回放 `runs/lewm-pusht-val-noise-001` |
 | TwoRoom 开发集 | 274 | `runs/lewm-tworooms-diagnostic-001` |
 | TwoRoom 留出集 | 300 | `runs/lewm-tworoom-heldout-diagnostic-001` |
 
