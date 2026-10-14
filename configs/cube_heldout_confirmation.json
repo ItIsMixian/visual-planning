@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "purpose": "Independent source-supported plan-oracle Cube confirmation; no OOD claim",
+  "episodes": 600,
+  "collection_seed": 2026101302,
+  "episode_seed_rule": "SeedSequence([collection_seed,episode_index]).generate_state(3): environment, policy, global NumPy; explicit Cube seeded values adapter",
+  "collector": {
+    "world": "stable-worldmodel==0.0.6",
+    "max_episode_steps": 200,
+    "num_envs_per_episode": 1,
+    "mode": "data_collection",
+    "terminate_at_goal": false,
+    "multiview": false,
+    "image_size": 224,
+    "expert": "plan_oracle",
+    "action_noise": 0.1,
+    "min_norm": 0.4,
+    "p_random_action": 0.0,
+    "noise_smoothing": 0.5
+  },
+  "selection": {
+    "seed": 20261009,
+    "rule": "uniform eligible episodes without replacement; one uniform eligible start per episode; sort by row; select all generated episodes then filter initial distance",
+    "goal_offset": 25,
+    "initial_distance_strictly_greater_m": 0.04,
+    "reset_seed": "42 + prefilter scene index"
+  },
+  "checkpoint_sha256": "2839a907362f403f9136383016e91774373a295d958ae75121791f22a9fddf89",
+  "normalization": "Reuse frozen original dataset action scaler, never fit on new data",
+  "cem": {
+    "seed": 42,
+    "samples": 300,
+    "iterations": 30,
+    "topk": 30,
+    "horizon_blocks": 5,
+    "action_block": 5,
+    "project_actions": true,
+    "candidate_sampling_seed": "20261015 + prefilter scene index",
+    "candidate_bank": "2 uniform samples from each of 30 iterations + final mean + zero",
+    "candidate_count": 62,
+    "expert_candidate": false
+  },
+  "evaluation": {
+    "execution_steps": 25,
+    "early_stop": false,
+    "success": "terminal cube XYZ Euclidean distance <= 0.04 metres",
+    "record_steps": [
+      5,
+      10,
+      15,
+      20,
+      25
+    ],
+    "primary_step": 25,
+    "goal_feature": "native projector(CLS)",
+    "metric": "squared L2",
+    "scores": [
+      "autoregressive prediction",
+      "prediction with actual history",
+      "actual future features"
+    ],
+    "initial_history_frames": 1,
+    "predictor_history_max": 3
+  },
+  "statistics": {
+    "unit": "episode/scene, never individual candidates",
+    "bootstrap_resamples": 10000,
+    "p_e_bootstrap_seed": 20261013,
+    "teacher_bootstrap_seed": 20261010,
+    "ci": [
+      0.025,
+      0.975
+    ],
+    "ties": "average success and physical regret across exact cost minima; report fractional ties separately",
+    "groups": [
+      "P succeeds",
+      "no successful candidate",
+      "P fails E succeeds",
+      "P and E fail despite coverage"
+    ],
+    "reverse_cases": "report P succeeds E fails separately, within first group",
+    "comparison": "side by side with the original mixed62 development cohort; no cross-cohort pairing",
+    "old_cohort_label": "development set without guaranteed training isolation"
+  },
+  "distribution_check": [
+    "episode lengths",
+    "initial cube XYZ distribution",
+    "action norm distribution",
+    "initial-success proportion under the same sampled +25 goal rule"
+  ],
+  "constraints": [
+    "CPU only",
+    "no training",
+    "no outcome-dependent protocol changes",
+    "new output per attempt",
+    "preserve failed evidence"
+  ],
+  "distribution_acceptance_sha256": "40ddf98fa369ea67d91b931f69f815c76745b3588f970a635c40d8ec2bfadb0c"
+}

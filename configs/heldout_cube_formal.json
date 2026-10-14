@@ -1,0 +1,22 @@
+{
+  "task": "cube",
+  "phase": "formal",
+  "episodes": 600,
+  "seed": 2026101302,
+  "threads": 2,
+  "max_episode_steps": 200,
+  "policy": {
+    "policy_type": "plan_oracle",
+    "action_noise": 0.1,
+    "noise_smoothing": 0.5,
+    "min_norm": 0.4,
+    "p_random_action": 0.0
+  },
+  "source_recipe": "SWM 5223ba5966b3 scripts/data/collect_cube.py and config/ogb.yaml: cube_single_expert, single view, plan_oracle, 200 steps",
+  "runtime": "SWM 0.0.6 / OGBench1.2.1; explicit seeded reset options adapter, serialized per-episode RNG",
+  "repeatability_gate": "runs/heldout-cube-formal-repeatability-001/repeatability.json",
+  "acceptance_sha256": "40ddf98fa369ea67d91b931f69f815c76745b3588f970a635c40d8ec2bfadb0c",
+  "not_yet_formal": false,
+  "distribution_gate": "runs/heldout-cube-distribution-001/result.json",
+  "source_pilot_config": "runs/heldout-pilot-release-002/heldout_cube_plan_pilot.json"
+}

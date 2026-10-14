@@ -16,13 +16,22 @@ def describe(x):
 def main():
     p=argparse.ArgumentParser(__doc__)
     for key in ['root','collection','protocol','output']:p.add_argument('--'+key,type=Path,required=True)
+    p.add_argument('--generation-config',type=Path)
+    p.add_argument('--acceptance-result',type=Path)
+    p.add_argument('--materialize',action='store_true')
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=False)
     import h5py,hdf5plugin
     cfg=json.loads(a.protocol.read_text());sha=hashlib.sha256(a.protocol.read_bytes()).hexdigest()
+    generation=json.loads(a.generation_config.read_text()) if a.generation_config else None
+    if generation is not None:
+        assert a.acceptance_result and json.loads(a.acceptance_result.read_text())['passed']
+        assert generation['phase']=='formal' and generation['episodes']==cfg['episodes']
     sources=[];lengths=[];initial=[];qposes=[];actionnorm=[];manifest=[]
     for i in range(cfg['episodes']):
         folder=a.collection/f'episode-{i:04d}';result=json.loads((folder/'result.json').read_text())
-        assert result['completed'] and result['protocol_sha256']==sha
+        assert result['completed']
+        if generation is None:assert result['protocol_sha256']==sha
+        else:assert json.loads((folder/'provenance.json').read_text())['config']==generation
         source=(folder/'trajectory.h5').resolve();sources.append(source)
         with h5py.File(source) as f:
             assert len(f['ep_len'])==1;lengths.append(int(f['ep_len'][0]));assert lengths[-1]==201
@@ -35,11 +44,17 @@ def main():
         for key,ds in first.items():
             if key in ['ep_idx','ep_len','ep_offset']:continue
             assert ds.shape[0]==201,(key,ds.shape)
-            layout=h5py.VirtualLayout(shape=(total,)+ds.shape[1:],dtype=ds.dtype)
-            for src,offset,n in zip(sources,offsets,lengths):
-                virtual=h5py.VirtualSource(str(src),key,shape=(n,)+ds.shape[1:])
-                layout[int(offset):int(offset)+n]=virtual
-            dst.create_virtual_dataset(key,layout)
+            if a.materialize:
+                chunks=(1,)+ds.shape[1:] if key=='pixels' else True
+                target=dst.create_dataset(key,shape=(total,)+ds.shape[1:],dtype=ds.dtype,chunks=chunks,compression='gzip',compression_opts=1)
+                for src,offset,n in zip(sources,offsets,lengths):
+                    with h5py.File(src) as f:target[int(offset):int(offset)+n]=f[key][:]
+            else:
+                layout=h5py.VirtualLayout(shape=(total,)+ds.shape[1:],dtype=ds.dtype)
+                for src,offset,n in zip(sources,offsets,lengths):
+                    virtual=h5py.VirtualSource(str(src),key,shape=(n,)+ds.shape[1:])
+                    layout[int(offset):int(offset)+n]=virtual
+                dst.create_virtual_dataset(key,layout)
         dst['ep_idx']=np.repeat(np.arange(len(lengths)),lengths).astype(np.int32)
         dst['ep_len']=np.array(lengths,np.int32);dst['ep_offset']=offsets.astype(np.int64)
     with h5py.File(merged) as f:
@@ -51,6 +66,7 @@ def main():
             scenes.append(dict(scene=i,cohort_scene=i,row=int(row),episode=int(ep[row]),start_step=int(steps[row]),
                 goal_step=int(steps[row])+25,goal_row=int(row)+25,reset_seed=42+i,initial_goal_distance_m=dist))
     selected=[s for s in scenes if s['initial_goal_distance_m']>.04]
+    if generation is not None:assert len(selected)>=300,('Insufficient eligible scenes',len(selected))
     with h5py.File(a.root/'data/lewm/ogbench/cube_single_expert.h5') as old:
         oldlengths=old['ep_len'][:];oldoffset=old['ep_offset'][:].astype(int)
         oldinitial=np.stack([old['privileged_block_0_pos'][i] for i in oldoffset])

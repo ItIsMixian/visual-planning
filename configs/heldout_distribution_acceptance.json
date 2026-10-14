@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "purpose": "Predeclared distribution acceptance for generated Cube, PushT and TwoRoom episodes; no model outcome is used",
+  "minimum_pilot_episodes": 500,
+  "minimum_formal_retained_scenes": 300,
+  "pilot_seed": 2026101301,
+  "formal_seed": 2026101302,
+  "scene_sample_seed": 20261012,
+  "scene_rule": "one uniform eligible start per episode; goal start+25; exclude native initial success; never count multiple starts as independent episodes",
+  "reference": "entire published task dataset; deterministic episode-balanced samples may be used for expensive distribution calculations, indices recorded",
+  "metrics": {
+    "episode_length": {"relative_mean_difference_max": 0.05, "ks_max": 0.10},
+    "initial_continuous_state_each_coordinate": {"absolute_standardized_mean_difference_max": 0.15, "normalized_wasserstein_max": 0.15, "ks_max": 0.10},
+    "action_norm": {"relative_mean_difference_max": 0.10, "normalized_wasserstein_max": 0.15, "ks_max": 0.10, "histogram_total_variation_max": 0.15},
+    "per_step_task_displacement": {"relative_mean_difference_max": 0.10, "normalized_wasserstein_max": 0.15, "ks_max": 0.10},
+    "initial_success": {"absolute_rate_difference_max": 0.05, "episode_bootstrap_95_difference_interval_must_be_within": [-0.08, 0.08]},
+    "categorical_environment_parameters": {"support_must_match": true, "total_variation_max": 0.10}
+  },
+  "normalization": "Wasserstein uses reference standard deviation; deterministic/zero-variance coordinates must match to numeric tolerance; raw actions in simulator units, never per-dataset renormalize to force acceptance",
+  "histogram": "20 equal-mass reference quantile bins with repeated edges collapsed; include underflow and overflow; bin edges fixed from reference",
+  "uncertainty": "episode-cluster bootstrap 10000 replicates seed42; frames are not independent observations; report effect sizes and intervals, not merely nonsignificant p-values",
+  "overlap": {
+    "full_trajectory_and_26frame_state_hashes": "float32 canonicalization plus recorded rounding precision; exact full or 26-frame overlap fails fresh-heldout claim",
+    "nearest_initial_state": "report raw and reference-standardized nearest distances and compare with disjoint reference/reference splits; never reject close starts selectively to force novelty",
+    "reused_demonstration_starts": "label partially unseen, not a fresh-independent-episode confirmation, even if new action noise removes trajectory hash matches"
+  },
+  "reproduction_tolerances": {"state_atol": 0.000001, "action_atol": 0.000001, "pixels_max_abs": 0, "rtol": 0},
+  "no_posthoc_relaxation": true,
+  "failure_policy": "retain failed pilots; trace source/version/implementation cause; only source-supported generator changes in new directories; do not label a statistically unmatched generator as same-distribution",
+  "limits": "Passing these observable checks does not mathematically prove identical distributions or checkpoint-level training exclusion"
+}

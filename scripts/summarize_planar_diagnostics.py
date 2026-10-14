@@ -89,18 +89,45 @@ def summarize(protocol, runs, output):
                 descriptive_spearman={n:float(spearmanr(scores['E'][:,-1],[m[-1][n] for m in r['physical']]).statistic) for n in names},
                 caveat='Exploratory association, not a causal decomposition of latent distance'))
     n=len(rows);rng=np.random.default_rng(42);draws=rng.integers(0,n,size=(10000,n))
+    resampling_unit=cfg.get('resampling_unit','scene');weights=None
+    if resampling_unit=='episode':
+        from visual_planning.cluster_statistics import cluster_bootstrap_weights
+        cluster_ids=[expected[r['scene']][cfg.get('cluster_key','episode')] for r in rows]
+        weights=cluster_bootstrap_weights(cluster_ids)
+    elif resampling_unit!='scene':raise ValueError(resampling_unit)
     def estimate(values):
-        v=np.asarray(values,float);return dict(count=int(v.sum()),fraction=float(v.mean()),ci95=np.quantile(v[draws].mean(1),[.025,.975]).tolist())
+        v=np.asarray(values,float);sample_means=v[draws].mean(1) if weights is None else weights@v
+        return dict(count=int(v.sum()),fraction=float(v.mean()),ci95=np.quantile(sample_means,[.025,.975]).tolist())
     groups={k:estimate([r['group']==k for r in rows]) for k in ['P_success','no_success_candidate','P_fail_E_success','both_fail_with_coverage']}
     paired={a+'-'+b:estimate([int(r[a])-int(r[b]) for r in rows]) for a,b in [('E','P'),('T','P'),('T','E')]}
     topk={k:{str(t):estimate([r['topk'][k][str(t)] for r in rows]) for t in [1,3,5,10]} for k in ['P','T','E']}
     regret={k:dict(mean=float(np.mean([r['regret'][k] for r in rows])),median=float(np.median([r['regret'][k] for r in rows])),
                    p90=float(np.quantile([r['regret'][k] for r in rows],.9))) for k in ['P','T','E']}
+    per_demo=[]; influence={}
+    if weights is not None:
+        ids=np.asarray(cluster_ids)
+        for demo in sorted(set(cluster_ids)):
+            rr=[r for r,c in zip(rows,cluster_ids) if c==demo]
+            per_demo.append(dict(demonstration=int(demo),scenes=len(rr),
+                success={k:float(np.mean([r[k] for r in rr])) for k in ['P','T','E']},
+                groups={k:float(np.mean([r['group']==k for r in rr])) for k in groups},
+                paired={a+'-'+b:float(np.mean([int(r[a])-int(r[b]) for r in rr])) for a,b in [('E','P'),('T','P')]}))
+        for a,b in [('E','P'),('T','P')]:
+            key=a+'-'+b;v=np.array([int(r[a])-int(r[b]) for r in rows])
+            leave=[float(v[ids!=demo].mean()) for demo in sorted(set(cluster_ids))]
+            influence[key]=dict(leave_one_demo_out_range=[min(leave),max(leave)],
+                positive_demos=sum(x['paired'][key]>0 for x in per_demo),
+                negative_demos=sum(x['paired'][key]<0 for x in per_demo),
+                zero_demos=sum(x['paired'][key]==0 for x in per_demo),
+                note='Descriptive influence audit; not an additional significance test')
     output.mkdir(parents=True,exist_ok=False)
     write(output/'result.json',dict(completed=True,task=cfg['task'],scenes=n,candidates=n*62,groups=groups,
+        resampling_unit=resampling_unit,independent_clusters=len(set(cluster_ids)) if weights is not None else n,
+        cluster_key=cfg.get('cluster_key','episode'),train_isolation=cfg.get('train_isolation','not documented'),
         success={k:estimate([r[k] for r in rows]) for k in ['P','T','E']},paired=paired,topk=topk,physical_regret=regret,
         reverse_cases=[r['scene'] for r in rows if r['reverse']],coverage=estimate([r['coverage'] for r in rows]),
-        rows=rows,residual_cases=residual,protocol_sha256=hashlib.sha256(protocol.read_bytes()).hexdigest(),
+        rows=rows,residual_cases=residual,per_demonstration=per_demo,demonstration_influence=influence,
+        protocol_sha256=hashlib.sha256(protocol.read_bytes()).hexdigest(),
         conclusion_boundary=cfg['train_isolation']))
     print(json.dumps(dict(task=cfg['task'],scenes=n,groups=groups,paired=paired)),flush=True)
 

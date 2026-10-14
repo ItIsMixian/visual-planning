@@ -1,0 +1,36 @@
+{
+  "task": "pusht",
+  "phase": "pilot",
+  "episodes": 500,
+  "seed": 2026101301,
+  "novelty": "partially_unseen_seen_starts",
+  "noise_sigmas": [
+    0.001,
+    0.003,
+    0.005,
+    0.01,
+    0.015,
+    0.02,
+    0.025,
+    0.03,
+    0.07,
+    0.15
+  ],
+  "noise_selection": "uniform positive levels; original zero-noise baseline1/101 omitted to avoid deliberately reproducing a training trajectory",
+  "base_selection": "uniform185original training demonstrations with replacement; preserve original episode length; original-demo cluster IDs retained",
+  "action_units": "normalized relative action, scale100; no collection clipping, matching published actions and original simulator",
+  "physical_rate_hz": 10,
+  "video": {
+    "codec": "libx264",
+    "fps": 30,
+    "bit_rate": 1024000,
+    "pixel_format": "yuv420p",
+    "threads": 1,
+    "thread_type": "SLICE",
+    "determinism_note": "Three-thread H264 gave different decoded pixels for identical raw-frame SHA256 in two repeats. Single-thread codec selected before pilot collection; same codec/bitrate/pixel format and acceptance thresholds. No model outcome used."
+  },
+  "source_status": "Noise levels and process reconstructed from all published action residuals, not recovered author generator code. Public DINO-WM simulator and pinned pymunk6.8.0/gym0.23.1 used.",
+  "repeatability_gate": "runs/pusht-reconstructed-repeatability-002/repeatability.json",
+  "acceptance_sha256": "40ddf98fa369ea67d91b931f69f815c76745b3588f970a635c40d8ec2bfadb0c",
+  "claim_limit": "Not a new-start heldout set. Episode-initial overlap and diagnostic-start similarity must be reported; resample original-demo clusters."
+}

@@ -153,7 +153,8 @@ def diagnose(args, f, out):
     from eval_cube_cpu import ProjectedActionCost, check_boundary_contract
     from probe_cube_teacher_forcing import forecast
     cfg=json.loads(args.protocol.read_text())
-    assert sha(args.protocol)==json.loads(args.protocol.with_name('freeze.json').read_text())['sha256']
+    from visual_planning.protocol_integrity import verify_protocol_file
+    verify_protocol_file(args.protocol)
     assert cfg['task']==args.task and args.dataset.stat().st_size==cfg['dataset_bytes']
     write(out/'protocol_identity.json',dict(sha256=sha(args.protocol),shard=args.shard,shards=args.shards))
     write(out/'boundary_contract.json',check_boundary_contract(swm))

@@ -1,0 +1,30 @@
+{
+  "task": "pusht",
+  "phase": "val_noise",
+  "source_split": "val",
+  "seed": 2026101303,
+  "scene_seed": 2026101304,
+  "episodes": 210,
+  "independent_demonstrations": 21,
+  "noise_sigmas": [
+    0.001,
+    0.003,
+    0.005,
+    0.01,
+    0.015,
+    0.02,
+    0.025,
+    0.03,
+    0.07,
+    0.15
+  ],
+  "novelty": "noisy validation demonstrations;21 original-demo clusters, not210 independent samples",
+  "frame_storage": "lossless_npz",
+  "max_attempts_per_cell": 100,
+  "action_units": "relative displacement x100, no clipping, inferred Gaussian scheme not author generator",
+  "scene_rule": "21demo x10noise balanced; seed index cell+210*attempt; one uniform start in[0,length-25) per attempted trajectory; reject if native initial success; next seed in same cell, all attempts retained; maximum100 then stop",
+  "horizon": 25,
+  "success": "joint position norm<20 and wrapped block angle<pi/9",
+  "statistics": "cluster bootstrap21 original demonstrations,10000 draws seed42; per-demo means; clean105 separate",
+  "frozen_utc": "2026-10-13T01:42:19.595029+00:00"
+}

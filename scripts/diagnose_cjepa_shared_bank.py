@@ -72,8 +72,10 @@ def main():
     if a.limit:scenes=scenes[:a.limit]
     assert all(s['scene'] in sources for s in scenes)
     with h5py.File(cfg['dataset']) as f,torch.inference_mode():
-        prop=StandardScaler().fit(f['proprio'][:])
-        write(a.output/'normalization.json',dict(action_mean=mean.tolist(),action_scale=scale.tolist(),proprio_mean=prop.mean_.tolist(),proprio_scale=prop.scale_.tolist(),source_dataset=cfg['dataset']))
+        normalization_dataset=cfg.get('normalization_dataset',cfg['dataset'])
+        with h5py.File(normalization_dataset) as training_source:
+            prop=StandardScaler().fit(training_source['proprio'][:])
+        write(a.output/'normalization.json',dict(action_mean=mean.tolist(),action_scale=scale.tolist(),proprio_mean=prop.mean_.tolist(),proprio_scale=prop.scale_.tolist(),source_dataset=normalization_dataset))
         write(a.output/'protocol_identity.json',dict(shared_protocol_sha256=hashlib.sha256(a.protocol.read_bytes()).hexdigest(),cjepa_protocol_sha256=hashlib.sha256(a.cjepa_protocol.read_bytes()).hexdigest()))
         for scene in scenes:
             started=time.monotonic();sid=scene['scene'];row=scene['row'];bank=sources[sid];out=a.output/f'scene-{sid:03d}';out.mkdir()

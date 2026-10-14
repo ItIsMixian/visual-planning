@@ -19,9 +19,12 @@ def association(y,x,controls):
 def main():
     p=argparse.ArgumentParser(__doc__)
     for k in ['summary','prepared','run','output']:p.add_argument('--'+k,type=Path,required=True)
+    p.add_argument('--scores-bank',type=Path,help='Optional paired JEPA-WMs score archive; original physical replay remains unchanged')
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=False)
     import h5py,hdf5plugin
-    main=json.loads(a.summary.read_text());assert main['complete']
+    main=json.loads(a.summary.read_text());assert main.get('complete',main.get('completed'))
+    if a.scores_bank:
+        main={'records':[{'scene':r['scene'],'coverage':r['coverage'],'scores':{'E':{'success':r['E']}}} for r in main['rows']]}
     selected=json.loads((a.prepared/'selection.json').read_text());scenes={s['scene']:s for s in selected['scenes']}
     records=[]
     with h5py.File(a.prepared/'fresh.h5') as f:
@@ -30,6 +33,14 @@ def main():
             complete=[x for x in folder.glob('replay-*') if (x/'result.json').exists() and json.loads((x/'result.json').read_text()).get('completed')]
             assert len(complete)==1;replay=complete[0]
             rows=[r for r in json.loads((replay/'measurements.json').read_text()) if r['step']==25]
+            if a.scores_bank:
+                import hashlib
+                paths=list(a.scores_bank.glob(f'worker-*/scene-{i:03d}'));assert len(paths)==1
+                meta=json.loads((paths[0]/'result.json').read_text());assert meta['completed']
+                assert meta['action_sha256']==hashlib.sha256((replay/'candidate_actions.npy').read_bytes()).hexdigest()
+                with np.load(paths[0]/'scores.npz') as z:costs=dict(zip(meta['candidates'],z['E'][:,-1]))
+                assert set(costs)=={r['candidate'] for r in rows}
+                for row in rows:row['actual_goal_cost']=float(costs[row['candidate']])
             states={r['candidate']:r for group in json.loads((replay/'physical_states.json').read_text()) for r in group if r['step']==25}
             goalrow=scenes[i]['goal_row'];cube=np.asarray(f['privileged_block_0_pos'][goalrow]);arm=np.asarray(f['proprio_effector_pos'][goalrow]);grip=np.asarray(f['proprio_gripper_opening'][goalrow]);yaw=np.asarray(f['proprio_effector_yaw'][goalrow])
             table=[]
@@ -52,6 +63,7 @@ def main():
             records.append(dict(scene=i,coverage=result['coverage'],e_success=result['scores']['E']['success'],conditional_correlations=correlations,failure_pairs=pairs))
     residual=[r for r in records if r['coverage'] and r['e_success']<1]
     out={'complete':True,'scope':'Exploratory associations only; regress out signed cube XYZ error, norm and squared norm. No causal decomposition; no metric fitted for evaluation.',
+         'score_source':str(a.scores_bank) if a.scores_bank else 'original replay',
          'eligible_residual_scenes':len(residual),'residual_scenes':[r['scene'] for r in residual],
          'residual_with_failure_closer_arm':sum(any(p['failed_has_closer_arm'] for p in r['failure_pairs']) for r in residual),
          'residual_with_5mm_matched_pairs':sum(any(p['within_5mm_cube_error'] for p in r['failure_pairs']) for r in residual),
