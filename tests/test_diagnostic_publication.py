@@ -26,3 +26,15 @@ def test_download_rejects_unsafe_paths(tmp_path,name):
 
 def test_download_keeps_cohort_path(tmp_path):
  assert safe_path(tmp_path,"cube/scenes/000001/actions.npy")==tmp_path/"cube/scenes/000001/actions.npy"
+
+import numpy as np
+from publish_diagnostic_dataset import portable_array
+
+def test_variable_length_bytes_are_lossless_without_pickle(tmp_path):
+ a=np.array([b"block",b"goal"],dtype=object);b=portable_array(a)
+ assert not b.dtype.hasobject and a.tolist()==b.tolist()
+ np.savez(tmp_path/"text.npz",text=b)
+ with np.load(tmp_path/"text.npz",allow_pickle=False) as z:assert z["text"].tolist()==a.tolist()
+
+def test_unknown_objects_rejected():
+ with pytest.raises(ValueError):portable_array(np.array([{"x":1}],dtype=object))

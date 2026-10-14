@@ -23,6 +23,22 @@ def sha(path):
     return h.hexdigest()
 
 
+def portable_array(value):
+    """Represent HDF variable-length text without pickle, preserving every value."""
+    a=np.asarray(value)
+    if not a.dtype.hasobject:
+        return a
+    items=list(a.flat)
+    if all(isinstance(x,bytes) for x in items):
+        result=np.asarray(items,dtype=f'S{max(1,max(map(len,items),default=0))}').reshape(a.shape)
+    elif all(isinstance(x,str) for x in items):
+        result=np.asarray(items,dtype=f'U{max(1,max(map(len,items),default=0))}').reshape(a.shape)
+    else:
+        raise ValueError('Unsupported non-text object field; refusing pickle export')
+    assert result.tolist()==a.tolist(), 'Text conversion must be lossless'
+    return result
+
+
 def write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_suffix(path.suffix + '.tmp')
@@ -99,7 +115,7 @@ def export(root, config, output):
                 snapshots = dest / 'source_window.npz'
                 if not snapshots.exists():
                     tmp = dest / 'source_window.tmp.npz'
-                    np.savez_compressed(tmp, **{k: f[k][row:row+26] for k in fields})
+                    np.savez_compressed(tmp, **{k: portable_array(f[k][row:row+26]) for k in fields})
                     os.replace(tmp, snapshots)
                 with np.load(snapshots, allow_pickle=False) as z:
                     assert set(z.files) == set(fields)
@@ -108,6 +124,8 @@ def export(root, config, output):
                 write(dest / 'source.json', {'scene': sid, 'original_row': row,
                       'selection_record': expected[sid], 'window_offsets': list(range(26)),
                       'initial_index': 0, 'goal_index': 25, 'source_fields': fields,
+                      'source_dtypes': {k:str(f[k].dtype) for k in fields},
+                      'text_storage': 'HDF variable-length text converted losslessly to fixed-width NumPy text; no pickle',
                       'source_dataset_basename': source.name})
                 if spec['kind'] == 'cube_v2':
                     captures = [p for p in (root / spec['capture'] / f'scene-{sid:03d}').glob('capture-*')
