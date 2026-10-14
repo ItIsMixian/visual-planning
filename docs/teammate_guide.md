@@ -18,7 +18,7 @@
 
 - 按 [hpc_setup.md](hpc_setup.md) 搭好 HPC 环境（JupyterLab CPU 会话、依赖锁定、官方代码固定 commit、数据与权重核对 SHA256）。
 - 提交批量任务时清除继承的 `SLURM_*`、`SBATCH_*`、`SRUN_*` 变量并加 `--export=ALL`（见 hpc_setup 第 6 节）。
-- **待定**：共享场景库和真实回放存放在用户的 HPC scratch 目录下，读取方式（组权限共享或拷贝）开工前与用户确认。
+- 共享场景库和真实回放将通过私有 Hugging Face 数据集仓库分发：注册 Hugging Face 账号并告诉用户用户名，等用户把你加为成员后，按 [hpc_setup.md](hpc_setup.md) 第 4 节“诊断用的共享场景库”下载并核对哈希。用自己的 token 登录，不要使用别人的 token。
 
 ## 第 1 步：先复现 LeWM（验收自己的环境）
 

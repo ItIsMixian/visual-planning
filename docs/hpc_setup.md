@@ -94,7 +94,19 @@ sha256sum checkpoints/lewm/hf_cube/weights.pt
 
 ### 诊断用的共享场景库
 
-以下目录都在用户的 HPC 工作根目录 `runs/` 下（目录名取自运行记录，以 HPC 上的实际内容为准）。**读取方式（组权限共享或拷贝）尚待用户确认。**
+以下目录都在用户的 HPC 工作根目录 `runs/` 下（目录名取自运行记录，以 HPC 上的实际内容为准）。
+
+**共享方式（计划）**：由用户上传到私有 Hugging Face 数据集仓库，并把队友加为成员；仓库名创建后填入此处。队友用自己的 token 下载，不使用用户的 token：
+
+```bash
+cd $VP_ROOT
+.venv-replay/bin/hf auth login        # 粘贴自己的 token（读权限即可）
+.venv-replay/bin/hf download <私有数据集仓库名> --repo-type dataset --local-dir runs/shared-banks
+```
+
+下载后按仓库里附带的哈希清单逐个核对，目录结构保持与下表一致。
+
+关于登录提示：`hf auth login` 询问 “Add token as git credential?” 时选 `n` 即可。我们只用 `hf` 命令和 `huggingface_hub` 上传、下载，用不到 git 凭据。如果选了 `y`，会出现 “Cannot authenticate through git-credential as no helper is defined” 的红字，可以忽略，登录本身已经成功；不要按提示运行 `git config --global credential.helper store`，它会把所有网站（包括 GitHub）的凭据以明文存在共享集群的家目录里。
 
 | 任务 / 集合 | 场景数 | 目录 |
 |-|-|-|
