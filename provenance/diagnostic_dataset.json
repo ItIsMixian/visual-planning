@@ -1,0 +1,488 @@
+{
+  "repo_id": "ctrl-see-lab/visual-planning-diagnostics",
+  "repo_type": "dataset",
+  "private": true,
+  "gated": "manual",
+  "revision": "51c1deffebda015a735011e9f76a74c8641ac927",
+  "release": "2026-10-14-v1",
+  "total_bytes": 20064235435,
+  "file_count": 106,
+  "verified": "Remote sizes and LFS SHA256; small files downloaded and hashed",
+  "cohorts": [
+    {
+      "name": "cube_development_v2",
+      "scenes": 193,
+      "candidates": 11966,
+      "shards": 10,
+      "shard_bytes": 6175723520
+    },
+    {
+      "name": "cube_heldout_v2",
+      "scenes": 351,
+      "candidates": 21762,
+      "shards": 18,
+      "shard_bytes": 11133593600
+    },
+    {
+      "name": "pusht_development",
+      "scenes": 300,
+      "candidates": 18600,
+      "shards": 15,
+      "shard_bytes": 697477120
+    },
+    {
+      "name": "pusht_clean_val",
+      "scenes": 105,
+      "candidates": 6510,
+      "shards": 6,
+      "shard_bytes": 224481280
+    },
+    {
+      "name": "pusht_noisy_val",
+      "scenes": 210,
+      "candidates": 13020,
+      "shards": 11,
+      "shard_bytes": 437114880
+    },
+    {
+      "name": "tworoom_development",
+      "scenes": 274,
+      "candidates": 16988,
+      "shards": 14,
+      "shard_bytes": 657694720
+    },
+    {
+      "name": "tworoom_heldout",
+      "scenes": 300,
+      "candidates": 18600,
+      "shards": 15,
+      "shard_bytes": 720650240
+    }
+  ],
+  "files": {
+    "2026-10-14-v1/cube_development_v2/manifest.json": {
+      "bytes": 2301538,
+      "sha256": "ed6a82a81ebc21e94da3f9bbbc801193ad90d9611fd7efd1ad3701af3a264340"
+    },
+    "2026-10-14-v1/cube_development_v2/part-0000.tar": {
+      "bytes": 624158720,
+      "sha256": "d7a86dd0cc9aa49c3e38b199a1cb9ac691dbebc6480023844b7bccddf4056fd4"
+    },
+    "2026-10-14-v1/cube_development_v2/part-0001.tar": {
+      "bytes": 652984320,
+      "sha256": "e9404ff12c2aadc2614de50691ab32895208b56494f34d55056975d7d7ea1e6a"
+    },
+    "2026-10-14-v1/cube_development_v2/part-0002.tar": {
+      "bytes": 659148800,
+      "sha256": "268bd4f5eddedc323aa65a3c8fe62abd76654200737bae31a5d226adf18bb5fb"
+    },
+    "2026-10-14-v1/cube_development_v2/part-0003.tar": {
+      "bytes": 636989440,
+      "sha256": "f77fe03c173d9c13aadf1bce7ce265a2eb855feb49bf01c3662125e4943d46aa"
+    },
+    "2026-10-14-v1/cube_development_v2/part-0004.tar": {
+      "bytes": 654766080,
+      "sha256": "593e058c060e5473865061bf0841052db8ec9b06253af96ec682f5e68ecafc7a"
+    },
+    "2026-10-14-v1/cube_development_v2/part-0005.tar": {
+      "bytes": 642867200,
+      "sha256": "940678c0592537df9fc3caf8d2780e5ee35ae13ddb63b30cb37a7042eb757f25"
+    },
+    "2026-10-14-v1/cube_development_v2/part-0006.tar": {
+      "bytes": 615536640,
+      "sha256": "a91165e671cdc78b4f25dc78414da4a8c4b1876828a118f806ac96a2d3051ec6"
+    },
+    "2026-10-14-v1/cube_development_v2/part-0007.tar": {
+      "bytes": 616069120,
+      "sha256": "047a11e69d4079654692443da6653931385ae8cec86558dad96c540673e7e93f"
+    },
+    "2026-10-14-v1/cube_development_v2/part-0008.tar": {
+      "bytes": 662937600,
+      "sha256": "f740cadca8b682ce49cbe1da1da645593ef710a06357faf1caae3a0892073c72"
+    },
+    "2026-10-14-v1/cube_development_v2/part-0009.tar": {
+      "bytes": 410265600,
+      "sha256": "69979e97846398c8a2d838aec3b48470780fa6f894b3840043acfecb1342cedf"
+    },
+    "2026-10-14-v1/cube_development_v2/protocol.json": {
+      "bytes": 68003,
+      "sha256": "370a198d4c33aed8f078b92179e8bb287ac3d16d4d25b6c307d71e6d973fb561"
+    },
+    "2026-10-14-v1/cube_development_v2/selection.json": {
+      "bytes": 59762,
+      "sha256": "fd4c9cff41ac59606fd3423fc3bdd75f2523505c8ef29162ab93376555a842e8"
+    },
+    "2026-10-14-v1/cube_heldout_v2/manifest.json": {
+      "bytes": 4184678,
+      "sha256": "abbbff4822800505d1df478bb31e0844cc1d964e4ceb7b4de0048c39bcf7432a"
+    },
+    "2026-10-14-v1/cube_heldout_v2/part-0000.tar": {
+      "bytes": 603105280,
+      "sha256": "7dba3d8d645a7917baa613beeaaec80db2f014a521a65f130471d292fb2d8e6c"
+    },
+    "2026-10-14-v1/cube_heldout_v2/part-0001.tar": {
+      "bytes": 623708160,
+      "sha256": "6204d4780d9b40743d85ed4ed4cb3fdc7c189caad382d886afbe6983f31cbb7e"
+    },
+    "2026-10-14-v1/cube_heldout_v2/part-0002.tar": {
+      "bytes": 657633280,
+      "sha256": "44c8d95b6f996242f6f21321f1e2cdab4d49d61c4446ea11e797a68af23863d8"
+    },
+    "2026-10-14-v1/cube_heldout_v2/part-0003.tar": {
+      "bytes": 652871680,
+      "sha256": "a1997b6e6583206b97cf79c20e099733fb9b913af048c2cd8dd17732725cd5ac"
+    },
+    "2026-10-14-v1/cube_heldout_v2/part-0004.tar": {
+      "bytes": 617236480,
+      "sha256": "d580a503dd7d83c1d385dc497ab3b6b20132b656576aa94ae7568dddf41788f5"
+    },
+    "2026-10-14-v1/cube_heldout_v2/part-0005.tar": {
+      "bytes": 653721600,
+      "sha256": "8f367b445ba4f97fcd246388d597b3d20dab91f11a6cbc25cc78ea8d00728060"
+    },
+    "2026-10-14-v1/cube_heldout_v2/part-0006.tar": {
+      "bytes": 635791360,
+      "sha256": "2f9bf329dfaf3e422a6c789d3838119d09f4acb617700411b7e203e554866f88"
+    },
+    "2026-10-14-v1/cube_heldout_v2/part-0007.tar": {
+      "bytes": 629319680,
+      "sha256": "88069897432ecade214a73a97dbe9167de249fb73fcd377c3312faa5003fe676"
+    },
+    "2026-10-14-v1/cube_heldout_v2/part-0008.tar": {
+      "bytes": 633702400,
+      "sha256": "33a4e559a29853a3461ea5d76ad54e863585046f0d3d2c7a27c190341c5b4083"
+    },
+    "2026-10-14-v1/cube_heldout_v2/part-0009.tar": {
+      "bytes": 612096000,
+      "sha256": "259f4cdde436cc623a036a00023394dba5f4653fdf3dce7da7fee151bc6b3647"
+    },
+    "2026-10-14-v1/cube_heldout_v2/part-0010.tar": {
+      "bytes": 654602240,
+      "sha256": "dcdf54a39f86a251de76fd470ccc42cdf18a46e50295e44d469114f1b644a84e"
+    },
+    "2026-10-14-v1/cube_heldout_v2/part-0011.tar": {
+      "bytes": 636211200,
+      "sha256": "d59e61d822dc42ffc6cb46649471aabca2cd2463b2c984c7081087143be77a14"
+    },
+    "2026-10-14-v1/cube_heldout_v2/part-0012.tar": {
+      "bytes": 628715520,
+      "sha256": "3a46fc213c08ccb00e095b9ea27346cbc956d17d02ba8c9d63911272f703ef8b"
+    },
+    "2026-10-14-v1/cube_heldout_v2/part-0013.tar": {
+      "bytes": 640573440,
+      "sha256": "1cffb8d6966d1c2c03a4dd535e3d11757a1cb0edb18e482a01ce2ecaf6ccdd88"
+    },
+    "2026-10-14-v1/cube_heldout_v2/part-0014.tar": {
+      "bytes": 613488640,
+      "sha256": "325d29ba98383e285cdb1411d71b5c0d74fcef4e93eb4b45be8ac241246c8d40"
+    },
+    "2026-10-14-v1/cube_heldout_v2/part-0015.tar": {
+      "bytes": 642355200,
+      "sha256": "df793f2ed46897bc3a94e09ba4c937aee7b6d646b81ec618d9da146f65508c5e"
+    },
+    "2026-10-14-v1/cube_heldout_v2/part-0016.tar": {
+      "bytes": 647669760,
+      "sha256": "4c0c21718e182a68b5afefe6fb65db0002c6907452ac05d74edbe71220182019"
+    },
+    "2026-10-14-v1/cube_heldout_v2/part-0017.tar": {
+      "bytes": 350791680,
+      "sha256": "d15816d9e17e39882d9bb244326d36c9af4e89f4265af0ef8e3aef67b31d083e"
+    },
+    "2026-10-14-v1/cube_heldout_v2/protocol.json": {
+      "bytes": 121958,
+      "sha256": "e1259c9b7e6fd0de40321c7a12cfda6608b0c5114847218d76209313c6a15428"
+    },
+    "2026-10-14-v1/cube_heldout_v2/selection.json": {
+      "bytes": 153847,
+      "sha256": "b9992de7a64629aef64755dc9d35f55f07e5527d4e2f7863c3b7f36791c3c501"
+    },
+    "2026-10-14-v1/pusht_clean_val/manifest.json": {
+      "bytes": 132900,
+      "sha256": "8f0e55c79f593376a48d823d4612134b9a3bc98561a5b1cd5ee225cfb726c4fa"
+    },
+    "2026-10-14-v1/pusht_clean_val/part-0000.tar": {
+      "bytes": 42311680,
+      "sha256": "7ec0b54303c05ec2096d6f5317d5cd9cf82893cfb6a0333fd79ead5acd21b9ff"
+    },
+    "2026-10-14-v1/pusht_clean_val/part-0001.tar": {
+      "bytes": 42598400,
+      "sha256": "5c08bdae370466c41c61088c138e3ac6077af156b0bc306d343cdf6fc4e7f35b"
+    },
+    "2026-10-14-v1/pusht_clean_val/part-0002.tar": {
+      "bytes": 43315200,
+      "sha256": "f2fb736821b376fc50d46d932ed6b509ff8ac605a3742bc8951ff4754f1a53bc"
+    },
+    "2026-10-14-v1/pusht_clean_val/part-0003.tar": {
+      "bytes": 43130880,
+      "sha256": "f9c4e3b7d02a333c56ec3d1282fa720683271486ee41b7692b6b43ef795a93a7"
+    },
+    "2026-10-14-v1/pusht_clean_val/part-0004.tar": {
+      "bytes": 42700800,
+      "sha256": "a4672b83048abdaf61d3c5b573a4b889d9e0347b80a28dd7135758e57e346b25"
+    },
+    "2026-10-14-v1/pusht_clean_val/part-0005.tar": {
+      "bytes": 10424320,
+      "sha256": "548b88390d3f8d36f1be7983397780d37f2388b2e3d710a0797db4fb4f8ae9bf"
+    },
+    "2026-10-14-v1/pusht_clean_val/protocol.json": {
+      "bytes": 25228,
+      "sha256": "5d96584fba3af2f99126c6757d1a730c92fd76f3e5b073d7c85e8ddd09f1969c"
+    },
+    "2026-10-14-v1/pusht_development/manifest.json": {
+      "bytes": 379912,
+      "sha256": "08dec135f2491de09968de5ae1bc8f1a6fd564d9742a088b96fef3a7248f85ac"
+    },
+    "2026-10-14-v1/pusht_development/part-0000.tar": {
+      "bytes": 46376960,
+      "sha256": "0dbe20e50a98ef2b87acbf1e52376ee9cf0248bb79a6acdf27ea590872b0d86b"
+    },
+    "2026-10-14-v1/pusht_development/part-0001.tar": {
+      "bytes": 46458880,
+      "sha256": "91b9b4703179392cc3f7b69efed07adee262a78d17307b4cc90952c979cfcb92"
+    },
+    "2026-10-14-v1/pusht_development/part-0002.tar": {
+      "bytes": 46704640,
+      "sha256": "3a8d7453eb2d91ab9d0c86463f34e5fa905fcc9a3f5b6cec0b9db2a7e01dddd2"
+    },
+    "2026-10-14-v1/pusht_development/part-0003.tar": {
+      "bytes": 46622720,
+      "sha256": "686b9b07b065c006da10a9cd23a3b4a90f3d50db5db32bf5fa2911911522e2f9"
+    },
+    "2026-10-14-v1/pusht_development/part-0004.tar": {
+      "bytes": 46120960,
+      "sha256": "13dd4da91c79e9e0c37900b4a2273023b40446cf1306b080f6e92ea882993eb6"
+    },
+    "2026-10-14-v1/pusht_development/part-0005.tar": {
+      "bytes": 46848000,
+      "sha256": "e2047c47c673fbbf2e7b41491f34be1188dbab3dc1bf721bdbc7a3f0ce4bdbf7"
+    },
+    "2026-10-14-v1/pusht_development/part-0006.tar": {
+      "bytes": 46940160,
+      "sha256": "a7a4a64bb3d2c64aba641c5c2f8a1fd08853bacec600723d1f98fee1dccab49d"
+    },
+    "2026-10-14-v1/pusht_development/part-0007.tar": {
+      "bytes": 46622720,
+      "sha256": "efd03732883709e283ccd5234f02d97ebaae4f61cca74e41504be406026cfb2d"
+    },
+    "2026-10-14-v1/pusht_development/part-0008.tar": {
+      "bytes": 46622720,
+      "sha256": "d53bdc40cf1e7cc5dcce074119d0c64d408442919045f3267115fcbe5d0a5c01"
+    },
+    "2026-10-14-v1/pusht_development/part-0009.tar": {
+      "bytes": 46315520,
+      "sha256": "4a210cb1165f635b3ebc82a971ec4d4880ec20c6d3d36d722318b73def1db14f"
+    },
+    "2026-10-14-v1/pusht_development/part-0010.tar": {
+      "bytes": 46376960,
+      "sha256": "ad16c1ad74a365e714617bf2e412626b1a32871ff45abe60f0f09a9f2c115e27"
+    },
+    "2026-10-14-v1/pusht_development/part-0011.tar": {
+      "bytes": 46407680,
+      "sha256": "a29773053683d2cb4590c4c45655a55248eb9558e847fe2aa1b291dda4ee4676"
+    },
+    "2026-10-14-v1/pusht_development/part-0012.tar": {
+      "bytes": 46817280,
+      "sha256": "a8f20b1ff0e55dce9689145efcb7bd2c6c1dc5c5b9140f9e5962289746619719"
+    },
+    "2026-10-14-v1/pusht_development/part-0013.tar": {
+      "bytes": 45957120,
+      "sha256": "728667e102b4744c0d82e3fd93702529f50f77a871997d1aa62ee21991bcd844"
+    },
+    "2026-10-14-v1/pusht_development/part-0014.tar": {
+      "bytes": 46284800,
+      "sha256": "4b6d1703ddc306b3ec279ba63ee5af2e7a9aa85e4cc6c6a5198095d355ee3969"
+    },
+    "2026-10-14-v1/pusht_development/protocol.json": {
+      "bytes": 133567,
+      "sha256": "699874bd81991bb8adb9d02417c56b5e0fe5387f6cd0f379a11e1ef7b32e0c15"
+    },
+    "2026-10-14-v1/pusht_noisy_val/manifest.json": {
+      "bytes": 265482,
+      "sha256": "8b9cb9d5a5f91d54b753c119fe93a5faa1c5d2af1e7a0c5adc6c351a79551e9d"
+    },
+    "2026-10-14-v1/pusht_noisy_val/part-0000.tar": {
+      "bytes": 41472000,
+      "sha256": "54116736389a07df1ab8e6cf8c5fbfd98df7dcb41eb603fc42cc261eafdb8d30"
+    },
+    "2026-10-14-v1/pusht_noisy_val/part-0001.tar": {
+      "bytes": 41113600,
+      "sha256": "648b7eabe85e6e77548be48cd256d059682351eeaf524966e305760fc884c4e8"
+    },
+    "2026-10-14-v1/pusht_noisy_val/part-0002.tar": {
+      "bytes": 41973760,
+      "sha256": "988ba646001791a97d27eaa71a1b0588058ecfaf7313ef7d0be36bd626e242fb"
+    },
+    "2026-10-14-v1/pusht_noisy_val/part-0003.tar": {
+      "bytes": 41175040,
+      "sha256": "351c8a910569fad82817ba0aca2ede791ae3d88c37490e7945cbf46ea69cff8d"
+    },
+    "2026-10-14-v1/pusht_noisy_val/part-0004.tar": {
+      "bytes": 42291200,
+      "sha256": "44efb72e0b8cdb6aefcf18be9c3d13ba7a2c269c28c84046b4f0b46c1df2dd77"
+    },
+    "2026-10-14-v1/pusht_noisy_val/part-0005.tar": {
+      "bytes": 42055680,
+      "sha256": "51ba4bd075492c221158721519db038ae39836c02c4c6d4b0ae5dbc1a9e45d5f"
+    },
+    "2026-10-14-v1/pusht_noisy_val/part-0006.tar": {
+      "bytes": 41861120,
+      "sha256": "b4dbe9f662d3ee015dcd02bfcc321e8db256a6c2a16c53848c3e17a895a78e5e"
+    },
+    "2026-10-14-v1/pusht_noisy_val/part-0007.tar": {
+      "bytes": 41154560,
+      "sha256": "f9f19002449688caf4531ac121ba878c128a0ea6831c45fc767de88072da7c16"
+    },
+    "2026-10-14-v1/pusht_noisy_val/part-0008.tar": {
+      "bytes": 41410560,
+      "sha256": "8e960f72217c17756e4776e05262399ada9755928266b84559f5f9044bf38688"
+    },
+    "2026-10-14-v1/pusht_noisy_val/part-0009.tar": {
+      "bytes": 42076160,
+      "sha256": "24422f92b7357ecd7fa4932d33635e41b50d3db0b50f2216c97c983f5c4dd0cf"
+    },
+    "2026-10-14-v1/pusht_noisy_val/part-0010.tar": {
+      "bytes": 20531200,
+      "sha256": "d33982e60f85f2b113000004e36eb7059161021e2183d6394112f23c877fee78"
+    },
+    "2026-10-14-v1/pusht_noisy_val/protocol.json": {
+      "bytes": 40061,
+      "sha256": "dffac7c2388a252fdf27315986b7e75b746e8600549284d57e69174597f87180"
+    },
+    "2026-10-14-v1/tworoom_development/manifest.json": {
+      "bytes": 347212,
+      "sha256": "01e5da33042815f684a0a1c19d3e7a6ee06e95c85df5bb875a7bc8df5b09d728"
+    },
+    "2026-10-14-v1/tworoom_development/part-0000.tar": {
+      "bytes": 47841280,
+      "sha256": "d177dd5d45380ead49d2c0d630555d4844d4d7f22ed2834dfd79c5a49039233f"
+    },
+    "2026-10-14-v1/tworoom_development/part-0001.tar": {
+      "bytes": 48168960,
+      "sha256": "f39d1a7650589ab60911f11084d4ff13ef361e4ad0ab7e5675447a3f5fdff6cc"
+    },
+    "2026-10-14-v1/tworoom_development/part-0002.tar": {
+      "bytes": 47953920,
+      "sha256": "481e51f7f8334614449a3b044ef69b9734ac0471a2608dd37aa5779b09629017"
+    },
+    "2026-10-14-v1/tworoom_development/part-0003.tar": {
+      "bytes": 48291840,
+      "sha256": "60b89d9c0d7be79b8bc419acf4d65fb3a20f3a7bf389dfe007016f32151cf8ff"
+    },
+    "2026-10-14-v1/tworoom_development/part-0004.tar": {
+      "bytes": 47851520,
+      "sha256": "d39a3d682c5dd9912c716a0525c0db601608d42903d1e88ad7d47768b11a3d94"
+    },
+    "2026-10-14-v1/tworoom_development/part-0005.tar": {
+      "bytes": 48087040,
+      "sha256": "e5fc36c4f3e1d80a4f65c3fd5a10dcd695d8184c7f4ea76fbe0266d96e95535e"
+    },
+    "2026-10-14-v1/tworoom_development/part-0006.tar": {
+      "bytes": 48128000,
+      "sha256": "f93ab501c8072b31577dfb5e5825e8ebdb6c78eeccd54d43d0d3de2a54c3f66b"
+    },
+    "2026-10-14-v1/tworoom_development/part-0007.tar": {
+      "bytes": 47810560,
+      "sha256": "398d9af641bc9ea8a6e4c2f2f1ed00539a286fd1c6526b86f8ad4836bb625408"
+    },
+    "2026-10-14-v1/tworoom_development/part-0008.tar": {
+      "bytes": 47769600,
+      "sha256": "8312492fe5c75453d0bb655faaf10b832df45c687dbc9da8c320eb06c65f0b79"
+    },
+    "2026-10-14-v1/tworoom_development/part-0009.tar": {
+      "bytes": 48035840,
+      "sha256": "f14c92d00d9fda1af29ab92050333a3dae9913d736f5a0a2bc17db45a642b1fc"
+    },
+    "2026-10-14-v1/tworoom_development/part-0010.tar": {
+      "bytes": 48087040,
+      "sha256": "6b872fe92df09b099fc7457e4e52d61dcca6559a719bfcb21863a743b0df6387"
+    },
+    "2026-10-14-v1/tworoom_development/part-0011.tar": {
+      "bytes": 48302080,
+      "sha256": "f1bc3a029d70c44f4a626437d19ad730aa3eeb1f5c6a3fb0f45d9a9f2d6f5fa9"
+    },
+    "2026-10-14-v1/tworoom_development/part-0012.tar": {
+      "bytes": 47523840,
+      "sha256": "55f21eb49f77a810b239c24a87f478acfba22502a2a4a9c0c0ebe4c013a09a8d"
+    },
+    "2026-10-14-v1/tworoom_development/part-0013.tar": {
+      "bytes": 33843200,
+      "sha256": "4757502410948983fee6a9b7e4082c3fc023e470e55e7ed377f7eef2e3e7af9b"
+    },
+    "2026-10-14-v1/tworoom_development/protocol.json": {
+      "bytes": 68015,
+      "sha256": "affd3510df99bba6841990b6bcd98d3ee08983555e66809573450bdbe0f65022"
+    },
+    "2026-10-14-v1/tworoom_heldout/manifest.json": {
+      "bytes": 379664,
+      "sha256": "e83db0742721ec5b10d77e4849ee31ae2f0bf699a5de097fb3bf717d6de09b96"
+    },
+    "2026-10-14-v1/tworoom_heldout/part-0000.tar": {
+      "bytes": 47943680,
+      "sha256": "8a25ead26367466b18d8029eb013fd6de8aa4b508b3140bd1de0987658fa66dc"
+    },
+    "2026-10-14-v1/tworoom_heldout/part-0001.tar": {
+      "bytes": 47831040,
+      "sha256": "934e0bd465e09d714769c1c6f29e2cb640a9d66084ab10e2161e4af79b009a7e"
+    },
+    "2026-10-14-v1/tworoom_heldout/part-0002.tar": {
+      "bytes": 47882240,
+      "sha256": "c17c0bc867485cab79de150bc45623744ebf817c4126c1954eb0551347757ce9"
+    },
+    "2026-10-14-v1/tworoom_heldout/part-0003.tar": {
+      "bytes": 47953920,
+      "sha256": "2c9e9635a3f662a10c4f61a063b78b0e86955dbabbe3fb7a664e21c6463a959e"
+    },
+    "2026-10-14-v1/tworoom_heldout/part-0004.tar": {
+      "bytes": 48158720,
+      "sha256": "31a0b0940c60d295b432bce8e484a013559e51dc0015049a91ccdc3c7114da6d"
+    },
+    "2026-10-14-v1/tworoom_heldout/part-0005.tar": {
+      "bytes": 48107520,
+      "sha256": "b30cc0a70172106ad8c4fcb4f3a8754f385a403e435e5f6c8ce77396913602ba"
+    },
+    "2026-10-14-v1/tworoom_heldout/part-0006.tar": {
+      "bytes": 48281600,
+      "sha256": "d74826809900a10c5b50f7d328ef26816b3708ddf726b3c89680abad48a3af5c"
+    },
+    "2026-10-14-v1/tworoom_heldout/part-0007.tar": {
+      "bytes": 48128000,
+      "sha256": "7068ef0d3af9234afcc7458cd1161b79ccb2af2ac250cd9cd87fbaff5584e0de"
+    },
+    "2026-10-14-v1/tworoom_heldout/part-0008.tar": {
+      "bytes": 48015360,
+      "sha256": "8a3e69bf83b8bc7e1b6692952af37e168cdb129f1588a999f855683aab4a5b75"
+    },
+    "2026-10-14-v1/tworoom_heldout/part-0009.tar": {
+      "bytes": 47779840,
+      "sha256": "25fdf6f5f2a52eb7c018939e385b1073f635d5370e2be319b8fd3989d20b5f16"
+    },
+    "2026-10-14-v1/tworoom_heldout/part-0010.tar": {
+      "bytes": 47912960,
+      "sha256": "2c2caf5134a0fbdad25d1212fc6370645606b143b00ed5a1b11e4db29be219fc"
+    },
+    "2026-10-14-v1/tworoom_heldout/part-0011.tar": {
+      "bytes": 48209920,
+      "sha256": "f2e0e353707c6852203654597ec3f5178e2ca6feead31eadfb5680420d4d60bf"
+    },
+    "2026-10-14-v1/tworoom_heldout/part-0012.tar": {
+      "bytes": 48097280,
+      "sha256": "c099c0bb63aabde66cdcdda09aebf51d158d81df9bebbd69fa34b869ec0b49a8"
+    },
+    "2026-10-14-v1/tworoom_heldout/part-0013.tar": {
+      "bytes": 48189440,
+      "sha256": "ef2c651cfd1d06a8a424ba6619cad75cfa7a844f96fb3e5f936099214454e7d9"
+    },
+    "2026-10-14-v1/tworoom_heldout/part-0014.tar": {
+      "bytes": 48158720,
+      "sha256": "7b31453d3262fdd6858a724213c19505f0c4e7cc22252489950ce6531c792ad4"
+    },
+    "2026-10-14-v1/tworoom_heldout/protocol.json": {
+      "bytes": 78081,
+      "sha256": "3237672d8d52ea7459ae80743bf53087a3d456029e489e7b060562c00dc4291c"
+    },
+    "2026-10-14-v1/catalog.json": {
+      "bytes": 8760167,
+      "sha256": "bbc313f917574d5fa7c2addf196f8b5b16328fba9bd995141015b38d141f524f"
+    }
+  }
+}

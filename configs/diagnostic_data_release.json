@@ -1,6 +1,6 @@
 {
   "release": "2026-10-14-v1",
-  "repo_id": "mixianxian112/visual-planning-diagnostics",
+  "repo_id": "ctrl-see-lab/visual-planning-diagnostics",
   "scenes_per_shard": 20,
   "cohorts": [
     {

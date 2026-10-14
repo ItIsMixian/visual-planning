@@ -46,7 +46,7 @@ def unpack(archive, output, expected):
 def main():
     from huggingface_hub import hf_hub_download
     p=argparse.ArgumentParser(__doc__)
-    p.add_argument('--repo',default='mixianxian112/visual-planning-diagnostics')
+    p.add_argument('--repo',default='ctrl-see-lab/visual-planning-diagnostics')
     p.add_argument('--revision',required=True,help='Immutable HF commit SHA; obtain from the published release manifest')
     p.add_argument('--release',default='2026-10-14-v1')
     p.add_argument('--cohorts',nargs='+',required=True)
