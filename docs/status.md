@@ -4,7 +4,7 @@
 
 ## 当前进度
 
-- **Cube v2 已完成（10月14日）**：351留出与193开发均完成确定化回放、LeWM/JEPA-WMs P/T/E、新旧物理比较和本地独立复算。主文档revision159已更新共享入口。留出LeWM145/182/193、JEPA130/154/163；开发LeWM79/104/108、JEPA72/85/91。完整证据入口 `runs/cube-replay-v2-001/cube-v2-final-evidence-001.zip`；执行及核验记录见同目录state.json与final-status.json。
+- **Cube v2 已完成（10月14日）**：351留出与193开发均完成确定化回放、LeWM/JEPA-WMs P/T/E、新旧物理比较和本地独立复算。主文档revision159已更新共享入口。留出LeWM145/182/193、JEPA130/154/163；开发LeWM79/104/108、JEPA72/85/91。完整证据入口 `runs/cube-replay-v2-001/cube-v2-final-evidence-002.zip`；执行及核验记录见同目录state.json与final-status.json。
 
 - **Cube v2 共享库**：HPC `runs/cube-v2-heldout-003`（351×62）与 `runs/cube-v2-development-002`（193×62）。协议冻结、预检逐位一致；旧库保留，PushT不变。下列旧结果仅供追溯，新的Cube模型接入统一使用v2。
 
