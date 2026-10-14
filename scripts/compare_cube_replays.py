@@ -5,6 +5,14 @@ import numpy as np
 from replay_cube_v2 import completed_stage,sha
 
 
+def shared_state_delta(actual,before):
+    """Compare saved common fields and expose unavailable legacy observations."""
+    missing=sorted(set(actual)-set(before))
+    delta={key:(np.asarray(value).reshape(-1)-np.asarray(before[key]).reshape(-1)).tolist()
+           for key,value in actual.items() if key in before}
+    return delta,missing
+
+
 def main():
     p=argparse.ArgumentParser(__doc__)
     for k in ('old-bank','v2-bank','selection','output'):p.add_argument('--'+k,type=Path,required=True)
@@ -12,6 +20,7 @@ def main():
     ids=json.loads(a.selection.read_text())['all_scene_ids']
     changed_scenes=[];coverage_changes=[];changed_candidates=0;total=0;max_dist=0.
     steps=[5,10,15,20,25]
+    unavailable=set()
     for sid in ids:
         scene=a.old_bank/f'scene-{sid:03d}'
         capture,replay=completed_stage(scene,'capture'),completed_stage(scene,'replay')
@@ -41,8 +50,9 @@ def main():
                     prop=z['proprio'][step-1]
                     actual={'cube_pos':z['cube_pos'][step-1], 'effector_pos':prop[:3],
                             'effector_yaw':prop[3:4], 'gripper_joint_normalized':prop[5:6]}
+                    delta,missing=shared_state_delta(actual,before);unavailable.update(missing)
                     comparisons.append(dict(step=step,distance_delta_m=float(z['distance_m'][step-1])-old[name,step]['actual_distance_m'],
-                        state_delta={key:(np.asarray(value).reshape(-1)-np.asarray(before[key]).reshape(-1)).tolist() for key,value in actual.items()}))
+                        state_delta=delta,unavailable_old_fields=missing))
                 rows.append(dict(index=k,candidate=name,old_success=old_success,v2_success=new_success,
                     label_changed=old_success!=new_success,terminal_distance_delta_m=ds,steps=comparisons))
         if any(x['label_changed'] for x in rows):changed_scenes.append(sid)
@@ -50,7 +60,7 @@ def main():
         (a.output/f'scene-{sid:03d}.json').write_text(json.dumps(dict(scene=sid,candidates=rows),indent=2))
     result=dict(completed=True,scenes=len(ids),candidates=total,label_changed_candidates=changed_candidates,
         label_changed_scenes=changed_scenes,coverage_changes=coverage_changes,max_abs_terminal_distance_delta_m=max_dist,
-        unavailable_old_fields=['qpos','qvel','ctrl','qacc','qacc_warmstart','full_proprio'],
+        unavailable_old_fields=['qpos','qvel','ctrl','qacc','qacc_warmstart','full_proprio']+sorted(unavailable),
         purpose='Descriptive comparison only; no acceptance selection or protocol tuning')
     (a.output/'result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result))
 
