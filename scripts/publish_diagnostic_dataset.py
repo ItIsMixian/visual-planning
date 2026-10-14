@@ -70,7 +70,7 @@ def copy_file(src, dst):
             shutil.copyfile(src, dst)
 
 
-def export(root, config, output):
+def export(root, config, output, reuse=None):
     import hdf5plugin  # noqa: F401: registers source HDF compression filters
     import h5py
     identity = {'config_sha256': sha(config), 'script_sha256': sha(__file__)}
@@ -82,8 +82,28 @@ def export(root, config, output):
         write(marker, identity)
     cfg = json.loads(config.read_text())
     catalog = {'release': cfg['release'], 'complete': False, 'cohorts': [], **identity}
+    prior={}
+    if reuse:
+        previous=json.loads((reuse/'inventory.json').read_text())
+        assert previous['config_sha256']==sha(config)
+        prior={c['name']:c for c in previous['cohorts']}
     for spec in cfg['cohorts']:
         name = spec['name']
+        if name in prior:
+            cohort=prior[name]
+            assert cohort['scene_count']==spec['scenes']
+            assert cohort['protocol_sha256']==sha(root/spec['protocol'])
+            for shard in cohort['shards']:
+                src=reuse/'release'/shard['path']
+                assert src.stat().st_size==shard['bytes'] and sha(src)==shard['sha256']
+                copy_file(src,output/'release'/shard['path'])
+            folder=Path(cfg['release'])/name
+            for filename in ['protocol.json','manifest.json']+(['selection.json'] if spec['selection'] else []):
+                copy_file(reuse/'release'/folder/filename,output/'release'/folder/filename)
+            catalog['cohorts'].append(cohort)
+            write(output/'inventory.json',catalog)
+            print('REUSED_VERIFIED',name,len(cohort['scenes']),flush=True)
+            continue
         target = output / 'payload' / name
         protocol = root / spec['protocol']
         pcfg = json.loads(protocol.read_text())
@@ -158,8 +178,8 @@ def export(root, config, output):
                     with np.load(folder/'replay_pixels.npz', allow_pickle=False) as z:
                         assert z['pixels'].shape[:2] == (62,5) and z['pixels'].dtype == np.uint8
                     with np.load(folder/'features.npz', allow_pickle=False) as z:
-                        assert z['states'].shape[:2] == (62,5)
-                    assert len(result['physical']) == 62 and all(len(v)==5 for v in result['physical'])
+                        assert z['states'].shape[:2] == (62,25)
+                    assert len(result['physical']) == 62 and all(len(v)==25 for v in result['physical'])
                     for n in ('actions.npy','replay_pixels.npz','features.npz','result.json','bank.json'):
                         copy_file(folder/n, dest/n)
                 entries = {p.relative_to(target).as_posix(): {'sha256': sha(p), 'bytes': p.stat().st_size}
@@ -236,7 +256,8 @@ def main():
     p=argparse.ArgumentParser(__doc__)
     p.add_argument('--root',type=Path,required=True);p.add_argument('--config',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True);p.add_argument('--upload',action='store_true')
-    a=p.parse_args();export(a.root,a.config,a.output)
+    p.add_argument('--reuse-export',type=Path)
+    a=p.parse_args();export(a.root,a.config,a.output,a.reuse_export)
     if a.upload:publish(a.config,a.output)
 
 
