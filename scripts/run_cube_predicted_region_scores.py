@@ -13,7 +13,7 @@ def main():
     ap=argparse.ArgumentParser(__doc__)
     for k in ['root','config','output']:ap.add_argument('--'+k,type=Path,required=True)
     ap.add_argument('--worker',type=int,default=0);ap.add_argument('--workers',type=int,default=1);ap.add_argument('--pilot',action='store_true')
-    a=ap.parse_args();c=json.loads(a.config.read_text());r=a.root
+    a=ap.parse_args();c=json.loads(a.config.read_text());r=a.root;mode=c.get('prediction_mode','P');assert mode in ['P','T']
     end=datetime.datetime.fromisoformat(c['deadline_utc'].replace('Z','+00:00'));assert datetime.datetime.now(datetime.timezone.utc)<end
     for n,h in c['source_sha256'].items():assert sha(Path(__file__).parent/n)==h
     a.output.mkdir(parents=True,exist_ok=True);attempt=a.output/('attempt-'+uuid.uuid4().hex);attempt.mkdir()
@@ -39,12 +39,28 @@ def main():
         actionfile=caps[0]/'candidate_actions.npy';assert sha(actionfile)==meta['action_sha256'];raw=np.load(actionfile,allow_pickle=False)[0,:62];assert raw.shape==(62,25,5)
         iv,ip=m.encode(initial[None],proprio[None]);g=m.encode(goal[None]);actions=m.wm.preprocessor.normalize_actions(torch.as_tensor(raw,dtype=torch.float32)).reshape(62,5,-1)
         predictions=[]
+        if mode=='T':
+            bank=r/'runs/cube-v2-development-002';assert sha(bank/'protocol.json')==c['physical_protocol_sha256']
+            folders=list(bank.glob(f'worker-*/scene-{sid:03d}'));assert len(folders)==1
+            physical=json.loads((folders[0]/'result.json').read_text());assert physical['action_sha256']==meta['action_sha256']
+            histories=[];props=[]
+            for k in range(62):
+                path=folders[0]/f'candidate-{k:03d}.npz';record=next(x for x in physical['candidates'] if x['index']==k);assert sha(path)==record['sha256']
+                with np.load(path,allow_pickle=False) as z:
+                    histories.append(z['pixels'][[9,14,19]].copy());props.append(z['proprio'][[9,14,19]].copy())
+            histories=np.stack(histories);props=np.stack(props)
         for lo in range(0,62,4):
-            n=min(4,62-lo);ctx=TensorDict({'visual':iv[:,None].expand(n,1,*iv.shape[1:]),'proprio':ip[:,None].expand(n,1,*ip.shape[1:])})
-            predictions.append(m.wm.unroll(ctx,actions[lo:lo+n].transpose(0,1))['visual'][-1])
+            n=min(4,62-lo)
+            if mode=='P':
+                ctx=TensorDict({'visual':iv[:,None].expand(n,1,*iv.shape[1:]),'proprio':ip[:,None].expand(n,1,*ip.shape[1:])})
+                predictions.append(m.wm.unroll(ctx,actions[lo:lo+n].transpose(0,1))['visual'][-1])
+            else:
+                v,q=m.encode(histories[lo:lo+n].reshape(-1,224,224,3),props[lo:lo+n].reshape(-1,props.shape[-1]))
+                v=v.reshape(n,3,*v.shape[1:]);q=q.reshape(n,3,*q.shape[1:]);af=m.wm.model.encode_act(actions[lo:lo+n])
+                predicted,_,_=m.wm.model.forward_pred(v,af[:,2:5],q);predictions.append(predicted[:,-1])
         p=torch.cat(predictions);native=(p-g).float().square().flatten(1).sum(1).cpu().numpy();features=torch.cat([g,p]).cpu().numpy()
         refs=list((r/'runs/cube-v2-development-jepa-002').glob(f'worker-*/scene-{sid:03d}/scores.npz'));assert len(refs)==1
-        with np.load(refs[0]) as z:ref=z['P'][:,-1].copy();labels=z['success'].copy()
+        with np.load(refs[0]) as z:ref=z[mode][:,-1].copy();labels=z['success'].copy()
         np.testing.assert_allclose(native,ref,rtol=2e-5,atol=.002);assert np.array_equal(np.flatnonzero(native==native.min()),np.flatnonzero(ref==ref.min()))
         with np.load(src/'scores.npz') as z:dist=z['distance_m'].copy();assert np.array_equal(labels,z['success'])
         scores={'original':native}
@@ -55,7 +71,7 @@ def main():
             for k in c['variants'][1:]:scores[k]=native.copy()
         temp=attempt/f'scene-{sid:03d}';temp.mkdir();np.savez_compressed(temp/'scores.npz',**scores,reference=ref,success=labels,distance_m=dist)
         np.savez_compressed(temp/'predicted_features.npz',features=features)
-        record=dict(completed=True,scene=sid,row=meta['row'],action_sha256=meta['action_sha256'],config_sha256=sha(a.config),region=reg,scores_sha256=sha(temp/'scores.npz'),baseline_max_abs_error=float(abs(native-ref).max()),seconds=time.monotonic()-started)
+        record=dict(completed=True,prediction_mode=mode,scene=sid,row=meta['row'],action_sha256=meta['action_sha256'],config_sha256=sha(a.config),region=reg,scores_sha256=sha(temp/'scores.npz'),baseline_max_abs_error=float(abs(native-ref).max()),seconds=time.monotonic()-started)
         (temp/'result.json').write_text(json.dumps(record,indent=2));temp.rename(dest);print('COMPLETE',sid,record['seconds'],flush=True)
 
 
