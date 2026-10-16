@@ -31,7 +31,12 @@ def features(p, box, other_box, feature_mode='local'):
     return normalized,scale,head,full,w
 
 
-def load(root,cohort,head,identity=None,feature_mode='local'):
+def append_channels(x, channels, scale):
+    if channels.shape!=(len(x),768) or not np.isfinite(channels).all():raise ValueError('Invalid channel features')
+    return np.column_stack([x,(channels-channels.mean(0))/scale])
+
+
+def load(root,cohort,head,identity=None,feature_mode='local',channel_root=None):
     rows=[]
     for folder in sorted((root/(cohort+'_P')).glob('scene-*')):
         ef=root/(cohort+'_E')/folder.name
@@ -42,18 +47,28 @@ def load(root,cohort,head,identity=None,feature_mode='local'):
             labels=p['success'].copy(); full=p['cost_map'].mean((1,2)); eligible=m['region']['eligible']
             if eligible:
                 key='goal_box' if head=='goal64' else 'control_box'; other='control_box' if head=='goal64' else 'goal_box'
-                x,scale,h,full,w=features(p['cost_map'],m['region'][key],m['region'][other],feature_mode)
+                x,scale,h,full,w=features(p['cost_map'],m['region'][key],m['region'][other],'local' if feature_mode=='local_plus_channels' else feature_mode)
                 truth=(e['cost_map']*w).sum((1,2))/w.sum(); residual=truth-h
                 target=(residual-residual.mean())/scale
             else:
                 x=np.zeros((62,307 if feature_mode=='local_plus_fullmap' else 51)); scale=1.; h=full.copy(); truth=full.copy(); target=np.zeros(62)
             assert np.array_equal(np.flatnonzero(full==full.min()),np.flatnonzero(p['original']==p['original'].min()))
+        extra_hash=None
+        if feature_mode=='local_plus_channels':
+            assert channel_root is not None
+            cf=channel_root/cohort/folder.name;cm=json.loads((cf/'result.json').read_text())
+            assert all(cm[k]==m[k] for k in ['scene','row','action_sha256','region','source_features_sha256'])
+            extra_hash=hashlib.sha256((cf/'channels.npz').read_bytes()).hexdigest();assert extra_hash==cm['channels_sha256']
+            with np.load(cf/'channels.npz') as z:
+                channels=z[head]
+                if eligible:np.testing.assert_allclose(channels[:,384:].sum(1),h,rtol=1e-10,atol=1e-8)
+                x=append_channels(x,channels,scale)
         episode=m['scene']
         if identity:
             files=list(identity.glob(f"worker-*/scene-{m['scene']:03d}/result.json")); assert len(files)==1
             ident=json.loads(files[0].read_text()); assert all(ident[k]==m[k] for k in ['row','action_sha256'])
             episode=ident['original_episode']
-        rows.append(dict(scene=m['scene'],episode=episode,eligible=eligible,x=x,target=target,scale=scale,head=h,full=full,truth=truth,labels=labels,input_hashes=[hashlib.sha256((f/'cost-map.npz').read_bytes()).hexdigest() for f in [folder,ef]]))
+        rows.append(dict(scene=m['scene'],episode=episode,eligible=eligible,x=x,target=target,scale=scale,head=h,full=full,truth=truth,labels=labels,input_hashes=[hashlib.sha256((f/'cost-map.npz').read_bytes()).hexdigest() for f in [folder,ef]]+([extra_hash] if extra_hash else [])))
     assert len(rows)==(193 if cohort=='dev' else 351)
     return rows
 
@@ -114,6 +129,7 @@ def main():
     ap=argparse.ArgumentParser(__doc__); ap.add_argument('mode',choices=['fit','apply'])
     for name in ['maps','output','protocol']: ap.add_argument('--'+name,type=Path,required=True)
     ap.add_argument('--identity-root',type=Path); ap.add_argument('--frozen',type=Path)
+    ap.add_argument('--channels',type=Path)
     a=ap.parse_args(); config=json.loads(a.protocol.read_text()); a.output.mkdir(parents=True,exist_ok=False)
     frozen=json.loads(a.frozen.read_text()) if a.mode=='apply' else {}
     ph=hashlib.sha256(a.protocol.read_bytes()).hexdigest()
@@ -127,7 +143,7 @@ def main():
                 model['estimator']=joblib.load(path)
     results={}; models={}; inputs={}
     for head in config['heads']:
-        rows=load(a.maps,'dev' if a.mode=='fit' else 'other',head,a.identity_root,config.get('feature_mode','local')); ids=np.arange(len(rows))
+        rows=load(a.maps,'dev' if a.mode=='fit' else 'other',head,a.identity_root,config.get('feature_mode','local'),a.channels); ids=np.arange(len(rows))
         inputs[head]=[{'scene':s['scene'],'hashes':s['input_hashes']} for s in rows]
         if a.mode=='fit':
             assert a.identity_root

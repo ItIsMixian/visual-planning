@@ -3,6 +3,7 @@ from pathlib import Path
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from calibrate_cube_cost_residual import features,fit,predict
+from calibrate_cube_cost_residual import append_channels
 
 
 def test_bilinear_linear_plane_and_scene_centering():
@@ -46,3 +47,12 @@ def test_fullmap_extension_preserves_original_features_and_all_spatial_costs():
     np.testing.assert_array_equal(original[0],extended[0][:,:51])
     flat=p.reshape(62,256)
     np.testing.assert_allclose(extended[0][:,51:],(flat-flat.mean(0))/original[1])
+
+
+def test_channel_append_preserves_original_and_removes_scene_offset():
+    rng=np.random.default_rng(10);x=rng.normal(size=(62,51));c=rng.normal(size=(62,768))
+    extended=append_channels(x,c,2.)
+    assert extended.shape==(62,819)
+    np.testing.assert_array_equal(extended[:,:51],x)
+    np.testing.assert_allclose(extended[:,51:].mean(0),0,atol=1e-15)
+    np.testing.assert_allclose(append_channels(x,c+3,2.),extended,atol=2e-15)
