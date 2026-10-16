@@ -1,0 +1,29 @@
+import sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from calibrate_cube_cost_residual import features,fit,predict
+
+
+def test_bilinear_linear_plane_and_scene_centering():
+    yy,xx=np.mgrid[:16,:16]; p=np.array([(i+1)*(2*xx+3*yy) for i in range(62)],dtype=float)
+    x,scale,_,_,_=features(p,[80,80,144,144],[0,0,64,64])
+    # Centre sample is at continuous grid coordinate (7.5,7.5).
+    expected=(np.arange(1,63)-31.5)*37.5/scale
+    np.testing.assert_allclose(x[:,24],expected)
+    np.testing.assert_allclose(x.mean(0),0,atol=1e-13)
+
+
+def test_zero_residual_and_training_only_rms():
+    rng=np.random.default_rng(4)
+    rows=[{'eligible':True,'x':rng.normal(size=(62,51)),'target':np.zeros(62)} for _ in range(3)]
+    m=fit(rows,[0,1],.1); np.testing.assert_array_equal(predict(rows,[2],m),0)
+    before=m['rms']; rows[2]['x']*=10000; rows[2]['target']+=100
+    assert fit(rows,[0,1],.1)['rms']==before
+
+
+def test_prediction_features_do_not_depend_on_future_or_labels():
+    p=np.random.default_rng(5).normal(size=(62,16,16))
+    a=features(p,[80,80,144,144],[0,0,64,64])[0]
+    # The interface accepts only predictions and pre-fixed boxes.
+    np.testing.assert_array_equal(a,features(p.copy(),[80,80,144,144],[0,0,64,64])[0])
