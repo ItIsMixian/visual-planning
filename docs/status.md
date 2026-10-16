@@ -4,6 +4,8 @@
 
 ## 当前进度
 
+- **八小时续探已恢复（10月16日16:24 EDT）**：先补351场景P，仅复用核验输出；本轮截止10月17日00:24，计算04:20 UTC硬停。用户明确允许从16%再新增35个百分点，账户48%收尾/51%硬停；GPU累计上限6小时、目前0。机器入口 `runs/cube-score-intervention-002/state.json`；旧001与其报告保留。
+
 - **10月16日限时探索已收尾**：五阶段评分干预已下载并本地复算，351场景P扩展因云任务取消仅完成2场景预检，未报告全量成绩。无训练、GPU累计0小时；原主文档记录正负结果与预测排序保真度分析。证据、资源账本及截止暂停状态见 `runs/cube-score-intervention-001/state.json`，合并证据见同目录 `cube-score-exploration-evidence-001.zip`。
 
 - **下一轮探索入口**：Cube v2 的真实未来E评分跨模型错误对照已完成，未训练或重新仿真。结论与边界在原版主文档“下一轮探索一”；机器证据为 `runs/cube-e-ranking-exploration-001`，复算入口为 `scripts/analyze_cube_e_ranking.py`。
