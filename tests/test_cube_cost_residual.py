@@ -36,3 +36,13 @@ def test_nonlinear_prediction_centering_missing_region_and_no_test_targets():
     a=predict(rows,[2],model);assert abs(a.mean())<1e-12
     rows[2]['target']*=1000;np.testing.assert_array_equal(a,predict(rows,[2],model))
     rows[2]['eligible']=False;np.testing.assert_array_equal(predict(rows,[2],model),0)
+
+
+def test_fullmap_extension_preserves_original_features_and_all_spatial_costs():
+    p=np.random.default_rng(9).normal(size=(62,16,16))
+    original=features(p,[80,80,144,144],[0,0,64,64])
+    extended=features(p,[80,80,144,144],[0,0,64,64],'local_plus_fullmap')
+    assert extended[0].shape==(62,307)
+    np.testing.assert_array_equal(original[0],extended[0][:,:51])
+    flat=p.reshape(62,256)
+    np.testing.assert_allclose(extended[0][:,51:],(flat-flat.mean(0))/original[1])

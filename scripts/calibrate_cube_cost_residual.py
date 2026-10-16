@@ -9,7 +9,7 @@ from analyze_cube_cost_blends import effects
 from calibrate_cube_cost_ranker import folds
 
 
-def features(p, box, other_box):
+def features(p, box, other_box, feature_mode='local'):
     """No realized future or success label is accepted by this function."""
     w=patch_weights(box); v=patch_weights(other_box)
     head=(p*w).sum((1,2))/w.sum(); full=p.mean((1,2))
@@ -23,10 +23,15 @@ def features(p, box, other_box):
     samples=p[:,y0,x0]*(1-dx)*(1-dy)+p[:,y0,x1]*dx*(1-dy)+p[:,y1,x0]*(1-dx)*dy+p[:,y1,x1]*dx*dy
     raw=np.column_stack([samples.reshape(len(p),49),full,other])
     scale=max(float(head.std()),float(full.std()),1.)
-    return (raw-raw.mean(0))/scale,scale,head,full,w
+    normalized=(raw-raw.mean(0))/scale
+    if feature_mode=='local_plus_fullmap':
+        flat=p.reshape(len(p),256)
+        normalized=np.column_stack([normalized,(flat-flat.mean(0))/scale])
+    elif feature_mode!='local':raise ValueError(feature_mode)
+    return normalized,scale,head,full,w
 
 
-def load(root,cohort,head,identity=None):
+def load(root,cohort,head,identity=None,feature_mode='local'):
     rows=[]
     for folder in sorted((root/(cohort+'_P')).glob('scene-*')):
         ef=root/(cohort+'_E')/folder.name
@@ -37,11 +42,11 @@ def load(root,cohort,head,identity=None):
             labels=p['success'].copy(); full=p['cost_map'].mean((1,2)); eligible=m['region']['eligible']
             if eligible:
                 key='goal_box' if head=='goal64' else 'control_box'; other='control_box' if head=='goal64' else 'goal_box'
-                x,scale,h,full,w=features(p['cost_map'],m['region'][key],m['region'][other])
+                x,scale,h,full,w=features(p['cost_map'],m['region'][key],m['region'][other],feature_mode)
                 truth=(e['cost_map']*w).sum((1,2))/w.sum(); residual=truth-h
                 target=(residual-residual.mean())/scale
             else:
-                x=np.zeros((62,51)); scale=1.; h=full.copy(); truth=full.copy(); target=np.zeros(62)
+                x=np.zeros((62,307 if feature_mode=='local_plus_fullmap' else 51)); scale=1.; h=full.copy(); truth=full.copy(); target=np.zeros(62)
             assert np.array_equal(np.flatnonzero(full==full.min()),np.flatnonzero(p['original']==p['original'].min()))
         episode=m['scene']
         if identity:
@@ -122,7 +127,7 @@ def main():
                 model['estimator']=joblib.load(path)
     results={}; models={}; inputs={}
     for head in config['heads']:
-        rows=load(a.maps,'dev' if a.mode=='fit' else 'other',head,a.identity_root); ids=np.arange(len(rows))
+        rows=load(a.maps,'dev' if a.mode=='fit' else 'other',head,a.identity_root,config.get('feature_mode','local')); ids=np.arange(len(rows))
         inputs[head]=[{'scene':s['scene'],'hashes':s['input_hashes']} for s in rows]
         if a.mode=='fit':
             assert a.identity_root
