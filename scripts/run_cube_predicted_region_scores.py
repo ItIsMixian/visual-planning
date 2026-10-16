@@ -31,16 +31,16 @@ def main():
         dest=a.output/f'scene-{sid:03d}'
         if dest.exists():
             old=json.loads((dest/'result.json').read_text());assert old['completed'] and old['config_sha256']==sha(a.config) and sha(dest/'scores.npz')==old['scores_sha256'];continue
-        started=time.monotonic();src=r/f'runs/cube-score-intervention-jepa-001/scene-{sid:03d}';meta=json.loads((src/'result.json').read_text());reg=meta['region']
-        source=r/f'runs/diagnostic-hf-export-002/payload/cube_development_v2/scenes/{sid:06d}/source_window.npz';assert sha(source)==meta['source_window_sha256']
+        started=time.monotonic();src=r/c.get('region_source','runs/cube-score-intervention-jepa-001')/f'scene-{sid:03d}';meta=json.loads((src/'result.json').read_text());reg=meta['region']
+        source=r/c.get('source_windows','runs/diagnostic-hf-export-002/payload/cube_development_v2/scenes')/f'{sid:06d}/source_window.npz';assert sha(source)==meta['source_window_sha256']
         with np.load(source,allow_pickle=False) as z:
             initial=z['pixels'][0].copy();goal=z['pixels'][25].copy();proprio=np.concatenate([np.asarray(z[k][0]).reshape(-1) for k in m.cfg['data']['custom']['proprio_keys']])
-        candidates=r/f'runs/cube-v2-development-inputs-002/scene-{sid:03d}';caps=[x for x in candidates.glob('capture-*') if (x/'result.json').exists() and json.loads((x/'result.json').read_text()).get('completed')];assert len(caps)==1
+        candidates=r/c.get('candidate_bank','runs/cube-v2-development-inputs-002')/f'scene-{sid:03d}';caps=[x for x in candidates.glob('capture-*') if (x/'result.json').exists() and json.loads((x/'result.json').read_text()).get('completed')];assert len(caps)==1
         actionfile=caps[0]/'candidate_actions.npy';assert sha(actionfile)==meta['action_sha256'];raw=np.load(actionfile,allow_pickle=False)[0,:62];assert raw.shape==(62,25,5)
         iv,ip=m.encode(initial[None],proprio[None]);g=m.encode(goal[None]);actions=m.wm.preprocessor.normalize_actions(torch.as_tensor(raw,dtype=torch.float32)).reshape(62,5,-1)
         predictions=[]
         if mode=='T':
-            bank=r/'runs/cube-v2-development-002';assert sha(bank/'protocol.json')==c['physical_protocol_sha256']
+            bank=r/c.get('physical_bank','runs/cube-v2-development-002');assert sha(bank/'protocol.json')==c['physical_protocol_sha256']
             folders=list(bank.glob(f'worker-*/scene-{sid:03d}'));assert len(folders)==1
             physical=json.loads((folders[0]/'result.json').read_text());assert physical['action_sha256']==meta['action_sha256']
             histories=[];props=[]
@@ -59,7 +59,7 @@ def main():
                 v=v.reshape(n,3,*v.shape[1:]);q=q.reshape(n,3,*q.shape[1:]);af=m.wm.model.encode_act(actions[lo:lo+n])
                 predicted,_,_=m.wm.model.forward_pred(v,af[:,2:5],q);predictions.append(predicted[:,-1])
         p=torch.cat(predictions);native=(p-g).float().square().flatten(1).sum(1).cpu().numpy();features=torch.cat([g,p]).cpu().numpy()
-        refs=list((r/'runs/cube-v2-development-jepa-002').glob(f'worker-*/scene-{sid:03d}/scores.npz'));assert len(refs)==1
+        refs=list((r/c.get('reference_run','runs/cube-v2-development-jepa-002')).glob(f'worker-*/scene-{sid:03d}/scores.npz'));assert len(refs)==1
         with np.load(refs[0]) as z:ref=z[mode][:,-1].copy();labels=z['success'].copy()
         np.testing.assert_allclose(native,ref,rtol=2e-5,atol=.002);assert np.array_equal(np.flatnonzero(native==native.min()),np.flatnonzero(ref==ref.min()))
         with np.load(src/'scores.npz') as z:dist=z['distance_m'].copy();assert np.array_equal(labels,z['success'])
