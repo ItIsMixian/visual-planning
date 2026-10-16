@@ -4,7 +4,7 @@
 
 ## 当前进度
 
-- **10月16日限时探索进行中**：用户授权纽约01:18至05:18自主推进评分机制实验；GPU累计上限6小时（当前未申请），旧CPU-only约束在本次预算内由新授权替代。开始周额度6%，保守总用量32%收尾、35%硬停。协议、回执和资源账本统一见 `runs/cube-score-intervention-001/state.json`；先冻结模型做目标区域/匹配区域干预和余弦评分对照，不改原诊断协议。
+- **10月16日限时探索已收尾**：五阶段评分干预已下载并本地复算，351场景P扩展因云任务取消仅完成2场景预检，未报告全量成绩。无训练、GPU累计0小时；原主文档记录正负结果与预测排序保真度分析。证据、资源账本及截止暂停状态见 `runs/cube-score-intervention-001/state.json`，合并证据见同目录 `cube-score-exploration-evidence-001.zip`。
 
 - **下一轮探索入口**：Cube v2 的真实未来E评分跨模型错误对照已完成，未训练或重新仿真。结论与边界在原版主文档“下一轮探索一”；机器证据为 `runs/cube-e-ranking-exploration-001`，复算入口为 `scripts/analyze_cube_e_ranking.py`。
 
@@ -15,7 +15,7 @@
 - **已核验**：官方 LeWM 的 Cube351、TwoRoom300、PushT干净105及加噪210；C-JEPA PushT干净105及加噪210。PushT两组都只有21条独立示范，按示范聚类统计。
 - **JEPA-WMs Cube**：自训vanilla、2个pass。旧回放上只能做P/E（T因旧回放缺完整状态而缺失）；改用Cube v2后三评分已补齐：留出351为P/T/E 130/154/163，四类130/147/41/33，E−P +9.40个百分点［5.70,13.11］，T−P +6.84［3.70,10.26］；开发193为72/85/91。
 - **JEPA-WMs PushT**：加噪210已核验，P/T/E为156/166/173，四类156/24/25/5；E−P +8.10个百分点［2.86,13.33］，按21条示范聚类。干净105也已核验：P/T/E为90/96/92，四类90/5/7/3；按21示范聚类，E−P +1.90［−4.76,9.52］、T−P +5.71［0,12.38］。初版105起点级区间已作废，正确汇总为003，评分与点估计不变。最新作业编号、输出、失败和补片回执统一见 `runs/heldout-three-task-001/state.json`，提交前必须读远端回执，避免重复。
-- 所有严格配对的结果和证据包已核验。所有自动推进任务均已暂停，计算资源已释放，AutoDL 已关机。用户负责的诊断（LeWM 三任务、C-JEPA PushT、JEPA-WMs Cube/PushT）全部完成；队友的 DINO-WM、Delta-JEPA 尚未开始（共享数据计划经私有 Hugging Face 数据集仓库分发），入口见 [teammate_guide.md](teammate_guide.md)。TwoRoom 长目标与 C-JEPA 去速度项的实际规划验证暂缓。
+- 所有严格配对的结果和证据包已核验。旧诊断自动推进任务均已暂停，计算资源已释放，AutoDL 已关机。用户负责的诊断（LeWM 三任务、C-JEPA PushT、JEPA-WMs Cube/PushT）全部完成；队友的 DINO-WM、Delta-JEPA 尚未开始（共享数据计划经私有 Hugging Face 数据集仓库分发），入口见 [teammate_guide.md](teammate_guide.md)。TwoRoom 长目标与 C-JEPA 去速度项的实际规划验证暂缓。
 
 ## 不可忽略的边界
 
