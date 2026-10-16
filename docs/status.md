@@ -4,6 +4,8 @@
 
 ## 当前进度
 
+- **10月16日限时探索进行中**：用户授权纽约01:18至05:18自主推进评分机制实验；GPU累计上限6小时（当前未申请），旧CPU-only约束在本次预算内由新授权替代。开始周额度6%，保守总用量32%收尾、35%硬停。协议、回执和资源账本统一见 `runs/cube-score-intervention-001/state.json`；先冻结模型做目标区域/匹配区域干预和余弦评分对照，不改原诊断协议。
+
 - **下一轮探索入口**：Cube v2 的真实未来E评分跨模型错误对照已完成，未训练或重新仿真。结论与边界在原版主文档“下一轮探索一”；机器证据为 `runs/cube-e-ranking-exploration-001`，复算入口为 `scripts/analyze_cube_e_ranking.py`。
 
 - **Cube v2 已完成（10月14日）**：351留出与193开发均完成确定化回放、LeWM/JEPA-WMs P/T/E、新旧物理比较和本地独立复算。主文档revision159已更新共享入口。留出LeWM145/182/193、JEPA130/154/163；开发LeWM79/104/108、JEPA72/85/91。完整证据入口 `runs/cube-replay-v2-001/cube-v2-final-evidence-002.zip`；执行及核验记录见同目录state.json与final-status.json。
