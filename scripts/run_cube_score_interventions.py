@@ -42,7 +42,7 @@ def main():
     save('identity.json',{'config_sha256':sha(a.config),'adapter_sha256':sha(adapter),'model':a.model,'torch':torch.__version__,'numpy':np.__version__,'device':'cpu'})
     ids=c['pilot_scene_ids'] if a.pilot else c['scene_ids']
     ids=ids[a.worker::a.workers]
-    bank=r/'runs/cube-v2-development-002'
+    bank=r/c.get('physical_bank','runs/cube-v2-development-002')
     assert sha(bank/'protocol.json')==c['physical_protocol_sha256']
     with torch.inference_mode():
       for sid in ids:
@@ -55,7 +55,7 @@ def main():
             continue
         start=time.monotonic();hits=list(bank.glob(f'worker-*/scene-{sid:03d}'));assert len(hits)==1
         folder=hits[0];meta=json.loads((folder/'result.json').read_text());assert meta['completed']
-        source=r/f'runs/diagnostic-hf-export-002/payload/cube_development_v2/scenes/{sid:06d}/source_window.npz'
+        source=r/c.get('source_windows','runs/diagnostic-hf-export-002/payload/cube_development_v2/scenes')/f'{sid:06d}/source_window.npz'
         with np.load(source,allow_pickle=False) as z:goal=z['pixels'][25].copy()
         pixels=[goal];labels=[];dist=[]
         for k in range(62):
@@ -65,13 +65,21 @@ def main():
                 pixels.append(z['pixels'][24].copy());labels.append(bool(z['success'][24]));dist.append(float(z['distance_m'][24]))
                 assert labels[-1]==record['terminal_success'] and dist[-1]==record['terminal_distance_m']
         images=np.stack(pixels);reg=regions(goal,c['region_side'],c['min_red_pixels']);scores={};original=None
-        for v in VARIANTS:
+        for v in (('original',) if c.get('feature_only') else VARIANTS):
             changed=transform(images,reg,v,c['fill_rgb']);features=torch.cat([encode(changed[i:i+4]) for i in range(0,63,4)])
             native=(features[1:]-features[0]).float().square().flatten(1).sum(1).cpu().numpy()
             scores[v]=native
             if v=='original':
                 original=features.cpu().numpy(); fc=feature_costs(original);scores['cosine']=fc['cosine'];scores['feature_norm']=fc['candidate_norm']
-        refs=list((r/f'runs/cube-v2-development-{a.model}-002').glob(f'worker-*/scene-{sid:03d}/scores.npz'));assert len(refs)==1
+        if c.get('feature_only'):
+            from cube_token_region_scores import region_costs
+            if reg['eligible']:
+                weighted,_=region_costs(original,reg['goal_box'],reg['control_box'])
+                np.testing.assert_allclose(weighted['full']*256,scores['original'],rtol=2e-5,atol=.002)
+                for k in ['keep_goal','keep_control','erase_goal','erase_control']:scores['token_'+k+'64']=weighted[k]
+            else:
+                for k in c['variants'][1:]:scores[k]=scores['original'].copy()
+        refs=list((r/c.get('reference_run',f'runs/cube-v2-development-{a.model}-002')).glob(f'worker-*/scene-{sid:03d}/scores.npz'));assert len(refs)==1
         rm=json.loads((refs[0].parent/'result.json').read_text());assert (meta['row'],meta['action_sha256'])==(rm['row'],rm['action_sha256'])
         with np.load(refs[0],allow_pickle=False) as z:
             ref=z['E'][:,-1].copy();assert np.array_equal(labels,z['success'])
