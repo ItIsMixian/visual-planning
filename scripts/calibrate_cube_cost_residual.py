@@ -58,11 +58,22 @@ def fit(rows,ids,penalty):
     x=np.concatenate([rows[i]['x'] for i in valid]); y=np.concatenate([rows[i]['target'] for i in valid])
     rms=np.sqrt(np.mean(x*x,axis=0)); rms[rms==0]=1
     z=x/rms
+    if isinstance(penalty,dict):
+        from sklearn.ensemble import ExtraTreesRegressor
+        params={k:v for k,v in penalty.items() if k!='type'}
+        assert penalty['type']=='extra_trees'
+        estimator=ExtraTreesRegressor(**params).fit(z,y)
+        return {'estimator':estimator,'rms':rms.tolist(),'penalty':penalty}
     w=np.zeros(x.shape[1]) if penalty=='zero' else np.linalg.solve(z.T@z/len(z)+float(penalty)*np.eye(z.shape[1]),z.T@y/len(z))
     return {'weights':w.tolist(),'rms':rms.tolist(),'penalty':penalty}
 
 
 def predict(rows,ids,model):
+    if 'estimator' in model:
+        x=np.concatenate([rows[i]['x'] for i in ids])/np.array(model['rms'])
+        values=model['estimator'].predict(x).reshape(len(ids),62)
+        values[[not rows[i]['eligible'] for i in ids]]=0
+        return values-values.mean(1,keepdims=True)
     return np.array([rows[i]['x']/np.array(model['rms'])@np.array(model['weights']) for i in ids])
 
 
@@ -101,7 +112,14 @@ def main():
     a=ap.parse_args(); config=json.loads(a.protocol.read_text()); a.output.mkdir(parents=True,exist_ok=False)
     frozen=json.loads(a.frozen.read_text()) if a.mode=='apply' else {}
     ph=hashlib.sha256(a.protocol.read_bytes()).hexdigest()
-    if a.mode=='apply': assert frozen['protocol_sha256']==ph
+    if a.mode=='apply':
+        assert frozen['protocol_sha256']==ph
+        for model in frozen['models'].values():
+            if 'estimator_file' in model:
+                import joblib
+                path=a.frozen.parent/model['estimator_file']
+                assert hashlib.sha256(path.read_bytes()).hexdigest()==model['estimator_sha256']
+                model['estimator']=joblib.load(path)
     results={}; models={}; inputs={}
     for head in config['heads']:
         rows=load(a.maps,'dev' if a.mode=='fit' else 'other',head,a.identity_root); ids=np.arange(len(rows))
@@ -121,7 +139,13 @@ def main():
             pred=predict(rows,ids,frozen['models'][head]); results[head]=metrics(rows,pred,config)
         np.savez_compressed(a.output/(head+'-predictions.npz'),scene=[s['scene'] for s in rows],normalized_residual=pred)
     provenance={'created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'protocol_sha256':ph,'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'git_head':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'git_status':subprocess.check_output(['git','status','--porcelain'],text=True),'numpy_version':np.__version__,'inputs':inputs,'missing_region_policy':'excluded from fitting and residual MSE; unchanged baseline evaluation','scope':'Exploratory; conditional cross-validation; realized costs used as targets only; no independent confirmation'}
-    if a.mode=='fit': (a.output/'frozen-model.json').write_text(json.dumps(dict(provenance,models=models),indent=2))
+    if a.mode=='fit':
+        for head,model in models.items():
+            if 'estimator' in model:
+                import joblib,sklearn
+                path=a.output/(head+'-estimator.joblib');joblib.dump(model.pop('estimator'),path)
+                model.update(estimator_file=path.name,estimator_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),sklearn_version=sklearn.__version__)
+        (a.output/'frozen-model.json').write_text(json.dumps(dict(provenance,models=models),indent=2))
     else: provenance['frozen_sha256']=hashlib.sha256(a.frozen.read_bytes()).hexdigest()
     (a.output/'result.json').write_text(json.dumps(dict(provenance,completed=True,heads=results),indent=2))
     for head,r in results.items(): print(head,json.dumps({k:v for k,v in r.items() if k not in ['rows','outer_fits']},default=str))

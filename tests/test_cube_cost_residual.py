@@ -27,3 +27,12 @@ def test_prediction_features_do_not_depend_on_future_or_labels():
     a=features(p,[80,80,144,144],[0,0,64,64])[0]
     # The interface accepts only predictions and pre-fixed boxes.
     np.testing.assert_array_equal(a,features(p.copy(),[80,80,144,144],[0,0,64,64])[0])
+
+
+def test_nonlinear_prediction_centering_missing_region_and_no_test_targets():
+    rng=np.random.default_rng(7)
+    rows=[{'eligible':True,'x':rng.normal(size=(62,51)),'target':rng.normal(size=62)} for _ in range(3)]
+    model=fit(rows,[0,1],{'type':'extra_trees','n_estimators':8,'max_depth':3,'min_samples_leaf':5,'random_state':1,'n_jobs':1})
+    a=predict(rows,[2],model);assert abs(a.mean())<1e-12
+    rows[2]['target']*=1000;np.testing.assert_array_equal(a,predict(rows,[2],model))
+    rows[2]['eligible']=False;np.testing.assert_array_equal(predict(rows,[2],model),0)
