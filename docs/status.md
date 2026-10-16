@@ -1,8 +1,10 @@
 # 当前实验状态
 
-研究结论只维护于[原版飞书主文档](https://my.feishu.cn/docx/F6Hbdy6X3orr0Ax5tBpc55EDnJb)。本页是执行入口，不按实验批次追加报告。
+研究结论只维护于团队研究文档（内部）。本页是执行入口，不按实验批次追加报告。
 
 ## 当前进度
+
+- **下一轮探索入口**：Cube v2 的真实未来E评分跨模型错误对照已完成，未训练或重新仿真。结论与边界在原版主文档“下一轮探索一”；机器证据为 `runs/cube-e-ranking-exploration-001`，复算入口为 `scripts/analyze_cube_e_ranking.py`。
 
 - **Cube v2 已完成（10月14日）**：351留出与193开发均完成确定化回放、LeWM/JEPA-WMs P/T/E、新旧物理比较和本地独立复算。主文档revision159已更新共享入口。留出LeWM145/182/193、JEPA130/154/163；开发LeWM79/104/108、JEPA72/85/91。完整证据入口 `runs/cube-replay-v2-001/cube-v2-final-evidence-002.zip`；执行及核验记录见同目录state.json与final-status.json。
 
