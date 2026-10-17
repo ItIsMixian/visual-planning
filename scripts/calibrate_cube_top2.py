@@ -16,6 +16,12 @@ def prepare(rows):
     return rows
 
 
+def three_costs(rows):
+    for s in rows:
+        s['x']=np.column_stack([(s['full']-s['full'].mean())/s['scale'],(s['head']-s['head'].mean())/s['scale'],s['x'][:,50]])
+    return rows
+
+
 def objective(w,x,y,penalty):
     logits=x@w
     return float(np.mean(np.logaddexp(0,logits)-y*logits)+.5*penalty*(w@w)),x.T@(expit(logits)-y)/len(y)+penalty*w
@@ -53,7 +59,9 @@ def main():
     frozen=json.loads(a.frozen.read_text()) if a.mode=='apply' else None
     if frozen:assert frozen['protocol_sha256']==ph
     for h in c['heads']:
-        rows=prepare(load(a.run/'cost-maps','dev' if a.mode=='fit' else 'other',h,a.identity_root,'local_plus_channels',a.run/'channels'));ids=np.arange(len(rows));b=np.array([s['baseline'] for s in rows]);details=[]
+        lowdim=c.get('feature_mode')=='three_costs'
+        rows=load(a.run/'cost-maps','dev' if a.mode=='fit' else 'other',h,a.identity_root,'local' if lowdim else 'local_plus_channels',a.run/'channels')
+        rows=prepare(three_costs(rows) if lowdim else rows);ids=np.arange(len(rows));b=np.array([s['baseline'] for s in rows]);details=[]
         inputs[h]=[dict(scene=s['scene'],hashes=s['input_hashes']) for s in rows]
         if a.mode=='fit':
             assert a.identity_root;outer=folds(rows,ids,5,c['outer_seed']);logits=np.zeros(len(ids));v=np.zeros(len(ids))
@@ -62,6 +70,8 @@ def main():
             scores=cv(rows,ids,outer,c['grid']);p=c['grid'][int(np.argmax(scores))];models[h]=fit(rows,ids,p);results[h]=dict(selected=p,fit=models[h]['fit'],outer_fits=details,final_cv=scores.tolist())
         else:logits,v=predict(rows,ids,frozen['models'][h]);results[h]={}
         ix=np.random.default_rng(c['bootstrap_seed']).integers(0,len(ids),(c['bootstrap'],len(ids)));results[h].update(baseline=float(b.sum()),performance=effects(v,b,ix),switches=int(sum(s['allowed'] and t>0 for s,t in zip(rows,logits))));np.savez_compressed(a.output/(h+'-choices.npz'),scene=[s['scene'] for s in rows],logits=logits,success=v,baseline=b,pairs=[s['pair'] for s in rows],allowed=[s['allowed'] for s in rows])
+        if c.get('reference'):
+            fixed=np.array([float(s['labels'][s['pair'][1]]) if s['allowed'] else s['baseline'] for s in rows]);results[h]['fixed_second']=effects(fixed,b,ix)
     provenance=dict(created_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),protocol_sha256=ph,script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),inputs=inputs,numpy_version=np.__version__)
     if a.mode=='fit':(a.output/'frozen-model.json').write_text(json.dumps(dict(provenance,models=models),indent=2))
     else:provenance['frozen_sha256']=hashlib.sha256(a.frozen.read_bytes()).hexdigest()
