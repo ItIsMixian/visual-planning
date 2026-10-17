@@ -4,7 +4,7 @@
 
 ## 当前进度
 
-- **八小时续探进行中**：351场景P缺项已补齐，区域权重、成本校准与前两名比较均已核验，尚无可靠可部署收益；特权真实区域成本替换支持预测成本误差存在改进空间。原主文档已更新至revision184；本轮截止10月17日00:24 EDT，计算04:20 UTC硬停。额度从16%起允许新增35个百分点，48%收尾/51%硬停；GPU累计0小时，HPC资源已释放。机器入口 `runs/cube-score-intervention-002/state.json`，阶段证据包 `cube-exploration-checkpoint-001.zip`（后续阶段见state）。
+- **限时探索已收尾**：351场景P缺项、评分机制对照与证据审计完成，尚无可靠可部署评分替代。原主文档已更新至revision187；后续状态与封存约束以 `runs/cube-score-intervention-003/state.json` 为准。GPU累计0小时，自动任务已暂停。旧002证据保留，未改共享原回放或PushT。
 
 - **10月16日限时探索已收尾**：五阶段评分干预已下载并本地复算，351场景P扩展因云任务取消仅完成2场景预检，未报告全量成绩。无训练、GPU累计0小时；原主文档记录正负结果与预测排序保真度分析。证据、资源账本及截止暂停状态见 `runs/cube-score-intervention-001/state.json`，合并证据见同目录 `cube-score-exploration-evidence-001.zip`。
 
