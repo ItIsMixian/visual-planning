@@ -51,14 +51,16 @@ def main():
     else:
         weight=float(np.clip(np.median(ratios),1e-4,10))
         write_json(a.output/'physical-weight.json',{'weight':weight,'ratios':ratios,'training_only':True,'clipped':weight!=float(np.median(ratios))})
-    def optimizer():return torch.optim.AdamW(predictor.parameters(),lr=1e-5,weight_decay=.01,betas=(.9,.999))
+    opt_cfg=cfg['optimizer']
+    assert cfg['sampler']['effective_pairs']==8 and cfg['sampler']['micro_pairs']==2 and cfg['sampler']['accumulation']==4
+    def optimizer():return torch.optim.AdamW(predictor.parameters(),lr=opt_cfg['lr'],weight_decay=opt_cfg['weight_decay'],betas=tuple(opt_cfg['betas']))
     def update(opt,i,w):
         opt.zero_grad(set_to_none=True);totals=np.zeros(2)
         for lo in range(0,8,2):
             b=cache.batch(rows[i,lo:lo+2],pairs[i,lo:lo+2],int(hs[i]),'cuda')
             base,physical,_=losses(wm,head,b,int(prefixes[i]));loss=(base+w*physical)/4
             assert torch.isfinite(loss);loss.backward();totals+=[float(base.detach())/4,float(physical.detach())/4]
-        norm=torch.nn.utils.clip_grad_norm_(predictor.parameters(),1.0);assert torch.isfinite(norm);opt.step()
+        norm=torch.nn.utils.clip_grad_norm_(predictor.parameters(),opt_cfg['clip_grad_norm']);assert torch.isfinite(norm);opt.step()
         return totals.tolist()
     timing={}
     for arm,w in ([] if (a.output/'timing.json').exists() else [('control',0.),('physical',weight)]):
