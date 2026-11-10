@@ -47,17 +47,25 @@ def main():
         metrics = {}
         errors = {}
         centered = {}
+        squared = {}
         for name, pred in predictions.items():
             residual = pred - target
             errors[name] = np.linalg.norm(residual, axis=-1).mean(1)
             centered[name] = np.linalg.norm(residual - residual.mean(1, keepdims=True), axis=-1).mean(1)
+            squared[name] = np.square(residual).sum(-1).mean(1)
             metrics[name] = {'mean_error_m': float(errors[name].mean()), 'centered_error_m': float(centered[name].mean()), 'axis_mae_m': np.abs(residual).mean((0, 1)).tolist(), 'axis_bias_m': residual.mean((0, 1)).tolist()}
+            pc = pred - pred.mean(1, keepdims=True)
+            yc = target - target.mean(1, keepdims=True)
+            dot = (pc * yc).sum(-1).mean(1)
+            pe, ye = np.square(pc).sum(-1).mean(), np.square(yc).sum(-1).mean()
+            metrics[name].update(mean_squared_vector_error_m2=float(squared[name].mean()), prediction_centered_energy=float(pe), target_centered_energy=float(ye), centered_dot=float(dot.mean()), centered_dot_ci95=np.quantile(dot[ix].mean(1), [.025, .975]).tolist(), normalized_centered_dot=float(dot.mean()/np.sqrt(pe*ye)) if pe > 1e-20 else None)
         contrasts = {}
-        for first, second in [('Pfit_P', 'Efit_P'), ('Pfit_P', 'Efit_E'), ('Pfit_P', 'persistence')]:
+        for first, second in [('Pfit_P', 'Efit_P'), ('Pfit_P', 'Efit_E'), ('Pfit_P', 'persistence'), ('Efit_E', 'persistence')]:
             entry = {}
-            for label, values in [('absolute', errors), ('within_scene_centered', centered)]:
+            for label, values in [('absolute', errors), ('within_scene_centered', centered), ('squared_vector_error', squared)]:
                 delta = values[first] - values[second]
-                entry[label] = {'difference_m': float(delta.mean()), 'ci95_m': np.quantile(delta[ix].mean(1), [.025, .975]).tolist(), 'scenes_better': int((delta < 0).sum()), 'scenes_worse': int((delta > 0).sum())}
+                unit = 'm2' if label == 'squared_vector_error' else 'm'
+                entry[label] = {'difference_' + unit: float(delta.mean()), 'ci95_' + unit: np.quantile(delta[ix].mean(1), [.025, .975]).tolist(), 'scenes_better': int((delta < 0).sum()), 'scenes_worse': int((delta > 0).sum())}
             contrasts[first + '_minus_' + second] = entry
         results[feature] = {'metrics': metrics, 'paired_contrasts': contrasts, 'saved_prediction_reconstruction_passed': True}
     a.output.write_text(json.dumps({'passed': True, 'scenes': 193, 'candidates': 11966, 'features': results}, indent=2))

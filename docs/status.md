@@ -4,6 +4,8 @@
 
 ## 当前进度
 
+- **11月9日读出对照与候选差异实验完成**：E/P分域拟合及去场景均值训练、配对统计和权重重建核验完成；入口 `runs/cube-state-readout-003/state.json`（002保留绝对位置对照）。全程本地CPU、无浏览器、GPU0、封存集未访问；主文档revision191已更新并回读。
+
 - **11月9日 Cube 状态读出诊断已完成**：193开发场景按episode隔离五折，E训练读出器后配对测试E/P；证据与独立复算见 `runs/cube-state-readout-001/state.json`。CPU-only、GPU0，封存集未访问。代码提交d254dae；原主文档已同步至revision190并回读核验。按用户要求保留一个OOD/JupyterLab会话（27423，2小时有效期）。
 
 - **限时探索已收尾**：351场景P缺项、评分机制对照与证据审计完成，尚无可靠可部署评分替代。原主文档已更新至revision187；后续状态与封存约束以 `runs/cube-score-intervention-003/state.json` 为准。GPU累计0小时，自动任务已暂停。旧002证据保留，未改共享原回放或PushT。
