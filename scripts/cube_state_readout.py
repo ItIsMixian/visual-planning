@@ -48,7 +48,10 @@ def main():
     for k in ['data','protocol','output']:ap.add_argument('--'+k,type=Path,required=True)
     a=ap.parse_args();cfg=json.loads(a.protocol.read_text());a.output.mkdir(exist_ok=False,parents=True);results={};fit_source=cfg.get('fit_source','E');assert fit_source in ('E','P')
     for feature in ['spatial2','global']:
-        d,ids,episodes,hashes=load(a.data,feature);outer=fold_ids(episodes,5,20261109);penalties=cfg['ridge_grid'];preds={k:np.zeros_like(d['xyz']) for k in ['E','P','mean']};fits=[]
+        d,ids,episodes,hashes=load(a.data,feature)
+        if cfg.get('target_mode','absolute')=='within_scene_centered':
+            d={k:v-v.mean(1,keepdims=True) for k,v in d.items()}
+        outer=fold_ids(episodes,5,20261109);penalties=cfg['ridge_grid'];preds={k:np.zeros_like(d['xyz']) for k in ['E','P','mean']};fits=[]
         for f in range(5):
             train=np.flatnonzero(outer!=f);test=np.flatnonzero(outer==f);assert set(episodes[train]).isdisjoint(episodes[test]);inner=fold_ids(episodes[train],3,20261110+f);loss=np.zeros((len(train),len(penalties)))
             for g in range(3):
