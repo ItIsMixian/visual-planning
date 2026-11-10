@@ -11,6 +11,7 @@ def main():
     ap = argparse.ArgumentParser(__doc__)
     for name in ('real_fit', 'predicted_fit', 'data', 'output'):
         ap.add_argument('--' + name.replace('_', '-'), type=Path, required=True)
+    ap.add_argument('--centered', action='store_true')
     a = ap.parse_args()
     assert not a.output.exists()
     results = {}
@@ -30,6 +31,8 @@ def main():
             with np.load(folder / 'paired.npz') as z:
                 x.append(z['P_' + feature].astype(np.float64))
         x = np.stack(x)
+        if a.centered:
+            x = x - x.mean(1, keepdims=True)
         for fold in range(5):
             test = new['fold'] == fold
             with np.load(a.predicted_fit / f'{feature}-fold-{fold}.npz') as m:
