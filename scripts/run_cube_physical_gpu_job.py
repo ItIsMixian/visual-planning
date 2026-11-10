@@ -52,12 +52,19 @@ def main():
         stage('train_cube_physical_supervision.py',['--root',a.root,'--run',a.run,'--cache',a.cache,'--output',a.output/'training','--deadline',deadline])
         stage('evaluate_cube_physical_supervision.py',['--root',a.root,'--run',a.run,'--cache',a.cache,'--training',a.output/'training','--output',a.output/'evaluation','--deadline',deadline])
         summary=json.loads((a.output/'evaluation/summary.json').read_text());assert summary['completed']
-        archive=Path.home()/'cube-physical-evidence-001.zip'
-        with zipfile.ZipFile(archive,'x',zipfile.ZIP_DEFLATED) as z:
-            for p in a.output.rglob('*'):
-                if p.is_file() and p.suffix in ['.json','.jsonl','.npz','.log']:z.write(p,str(p.relative_to(a.output)))
-            for p in a.run.rglob('*'):
-                if p.is_file() and p.suffix in ['.json','.py','.npz']:z.write(p,'release/'+str(p.relative_to(a.run)))
+        archive=Path.home()/(a.output.name+'-evidence.zip')
+        if archive.exists():
+            with zipfile.ZipFile(archive) as z:
+                assert z.testzip() is None
+                assert z.read('evaluation/summary.json')==(a.output/'evaluation/summary.json').read_bytes()
+        else:
+            temp=archive.with_name(archive.name+'.tmp-'+uuid.uuid4().hex)
+            with zipfile.ZipFile(temp,'x',zipfile.ZIP_DEFLATED) as z:
+                for p in a.output.rglob('*'):
+                    if p.is_file() and p.suffix in ['.json','.jsonl','.npz','.log']:z.write(p,str(p.relative_to(a.output)))
+                for p in a.run.rglob('*'):
+                    if p.is_file() and p.suffix in ['.json','.py','.npz']:z.write(p,'release/'+str(p.relative_to(a.run)))
+            os.replace(temp,archive)
         selected=json.loads((a.output/'training/selection.json').read_text())['checkpoint']
         weights={arm:{'path':str(a.output/'training'/arm/selected),'sha256':hashlib.sha256((a.output/'training'/arm/selected).read_bytes()).hexdigest()} for arm in ['control','physical']}
         write_json(a.output/'completed.json',{'completed':True,'job':job,'finished':time.time(),'gpu_wall_upper_bound_hours':(time.time()-budget['first_allocation_start'])/3600,'evidence_sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),'weights':weights})

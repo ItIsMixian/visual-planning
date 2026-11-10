@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from cube_physical_training import build_model,PhysicalHead,FeatureCache,losses,state_hash,schedule,sha,frozen_modules,enable_predictor_training
+from run_cube_physical_gpu_job import write_json
 
 
 def save_predictor(model,path):
@@ -37,7 +38,8 @@ def main():
     if (a.output/'schedule.npz').exists():
         with np.load(a.output/'schedule.npz') as z:
             for k,v in [('scene',rows),('pairs',pairs),('window_start',hs),('rollout_prefix',prefixes)]:np.testing.assert_array_equal(z[k],v)
-    else:np.savez_compressed(a.output/'schedule.npz',scene=rows,pairs=pairs,window_start=hs,rollout_prefix=prefixes)
+    else:
+        temp=a.output/('schedule-'+uuid.uuid4().hex+'.npz');np.savez_compressed(temp,scene=rows,pairs=pairs,window_start=hs,rollout_prefix=prefixes);os.replace(temp,a.output/'schedule.npz')
     wm.eval();ratios=[]
     for i in range(0 if (a.output/'physical-weight.json').exists() else 8):
         assert time.time()<a.deadline
@@ -48,7 +50,7 @@ def main():
     if (a.output/'physical-weight.json').exists():weight=json.loads((a.output/'physical-weight.json').read_text())['weight']
     else:
         weight=float(np.clip(np.median(ratios),1e-4,10))
-        (a.output/'physical-weight.json').write_text(json.dumps({'weight':weight,'ratios':ratios,'training_only':True,'clipped':weight!=float(np.median(ratios))},indent=2))
+        write_json(a.output/'physical-weight.json',{'weight':weight,'ratios':ratios,'training_only':True,'clipped':weight!=float(np.median(ratios))})
     def optimizer():return torch.optim.AdamW(predictor.parameters(),lr=1e-5,weight_decay=.01,betas=(.9,.999))
     def update(opt,i,w):
         opt.zero_grad(set_to_none=True);totals=np.zeros(2)
@@ -68,7 +70,7 @@ def main():
     if (a.output/'timing.json').exists():steps=json.loads((a.output/'timing.json').read_text())['steps']
     else:
         steps=min(2000,int(5400/max(timing.values())));assert steps>=200,'Insufficient matched step budget'
-        (a.output/'timing.json').write_text(json.dumps({'seconds_per_step':timing,'steps':steps,'selection_used_model_outcomes':False},indent=2))
+        write_json(a.output/'timing.json',{'seconds_per_step':timing,'steps':steps,'selection_used_model_outcomes':False})
     for arm,w in [('control',0.),('physical',weight)]:
         predictor.load_state_dict(original_state);predictor.train();torch.manual_seed(20261110);torch.cuda.manual_seed_all(20261110);opt=optimizer()
         dest=a.output/arm;dest.mkdir(exist_ok=True)
@@ -90,11 +92,11 @@ def main():
                     payload={'predictor':predictor.state_dict(),'optimizer':opt.state_dict(),'step':completed,'seconds':prior_seconds+time.monotonic()-started,'cpu_rng':torch.get_rng_state(),'cuda_rng':torch.cuda.get_rng_state_all(),'protocol_sha256':sha(a.run/'protocol.json')}
                     temp=dest/('resume.tmp-'+uuid.uuid4().hex);torch.save(payload,temp);os.replace(temp,dest/'resume.pt')
                     row={'step':completed,'base_loss':values[0],'physical_loss':values[1],'elapsed_seconds':prior_seconds+time.monotonic()-started};log.write(json.dumps(row)+'\n');log.flush();print(arm,row,flush=True)
-        (dest/'result.json').write_text(json.dumps({'completed_steps':completed,'weight':w,'seconds':prior_seconds+time.monotonic()-started,'frozen_modules_unchanged':True},indent=2));del opt
+        write_json(dest/'result.json',{'completed_steps':completed,'weight':w,'seconds':prior_seconds+time.monotonic()-started,'frozen_modules_unchanged':True});del opt
     common=sorted(set(p.name for p in (a.output/'control').glob('predictor-step-*.pt'))&set(p.name for p in (a.output/'physical').glob('predictor-step-*.pt')))
     assert common and int(common[-1].split('-')[-1].split('.')[0])>=200
     selection={'checkpoint':common[-1],'selection':'largest common completed prefix; no evaluation result used','planned_steps':steps,'physical_weight':weight,'base_predictor_sha256':state_hash_from_dict(original_state),'head_sha256':sha(a.run/'training-head/readout.npz'),'protocol_sha256':sha(a.run/'protocol.json')}
-    (a.output/'selection.json').write_text(json.dumps(selection,indent=2));print('TRAINING COMPLETE',selection,flush=True)
+    write_json(a.output/'selection.json',selection);print('TRAINING COMPLETE',selection,flush=True)
 
 
 def state_hash_from_dict(values):

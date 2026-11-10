@@ -8,6 +8,7 @@ import numpy as np
 import torch
 from tensordict import TensorDict
 from cube_physical_training import build_model,PhysicalHead,FeatureCache,sha
+from run_cube_physical_gpu_job import write_json
 
 
 def main():
@@ -47,7 +48,7 @@ def main():
                         old=ref['P'][:,-1];row.update(cpu_selected=int(old.argmin()),cpu_success=bool(labels[old.argmin()]),cpu_cost_max_abs_difference=float(abs(scores-old).max()),cpu_cost_close=bool(np.allclose(scores,old,rtol=1e-4,atol=1e-3)))
                 np.savez_compressed(dest/f'scene-{sid:03d}.npz',scores=scores,predicted_xyz=coords,xyz=np.array(z['xyz']),latent_mse=errors,success=labels,distance_m=distance)
                 rows.append(row);print('EVALUATED',arm,sid,flush=True)
-        summaries[arm]=rows;(dest/'results.json').write_text(json.dumps(rows,indent=2))
+        summaries[arm]=rows;write_json(dest/'results.json',rows)
     ix=np.random.default_rng(20261113).integers(0,77,(10000,77));report={'completed':True,'evaluation_episodes':77,'training_checkpoint':sel,'arms':{},'comparisons':{}}
     for arm,rows in summaries.items():
         assert len(rows)==77 and {x['episode'] for x in rows}==set(split['evaluation_episode_ids'])
@@ -56,7 +57,7 @@ def main():
         p=np.array([x['success'] for x in summaries['physical']],int);b=np.array([x['success'] for x in summaries[control]],int);delta=p-b
         dist=np.array([x['distance_m'] for x in summaries['physical']])-np.array([x['distance_m'] for x in summaries[control]])
         report['comparisons']['physical_minus_'+control]={'rescued':int(((p==1)&(b==0)).sum()),'damaged':int(((p==0)&(b==1)).sum()),'success_difference':float(delta.mean()),'ci95':np.quantile(delta[ix].mean(1),[.025,.975]).tolist(),'distance_difference_m':float(dist.mean()),'distance_ci95_m':np.quantile(dist[ix].mean(1),[.025,.975]).tolist()}
-    report['protocol_sha256']=sha(a.run/'protocol.json');(a.output/'summary.json').write_text(json.dumps(report,indent=2));print('EVALUATION COMPLETE',flush=True)
+    report['protocol_sha256']=sha(a.run/'protocol.json');write_json(a.output/'summary.json',report);print('EVALUATION COMPLETE',flush=True)
 
 
 if __name__=='__main__':main()
