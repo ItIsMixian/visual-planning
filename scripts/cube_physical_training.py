@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 import sys
+from collections import OrderedDict
 from pathlib import Path
 import numpy as np
 import torch
@@ -59,11 +60,13 @@ class PhysicalHead(torch.nn.Module):
 
 
 class FeatureCache:
-    def __init__(self,root):self.root=root;self.loaded={}
+    def __init__(self,root):self.root=root;self.loaded=OrderedDict()
     def scene(self,sid):
         if sid not in self.loaded:
             folder=self.root/f'scene-{sid:03d}'
             self.loaded[sid]={k:np.load(folder/(k+'.npy'),mmap_mode='r') for k in ['E','proprio','initial_visual','initial_proprio','goal','actions','xyz']}
+            if len(self.loaded)>64:self.loaded.popitem(last=False)
+        self.loaded.move_to_end(sid)
         return self.loaded[sid]
 
     def batch(self,sids,pairs,h,device):
