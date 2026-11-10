@@ -47,7 +47,7 @@ def main():
     ap=argparse.ArgumentParser(__doc__)
     for k in ['data','protocol','output']:ap.add_argument('--'+k,type=Path,required=True)
     a=ap.parse_args();cfg=json.loads(a.protocol.read_text());a.output.mkdir(exist_ok=False,parents=True);results={};fit_source=cfg.get('fit_source','E');assert fit_source in ('E','P')
-    for feature in ['spatial2','global']:
+    for feature in cfg.get('feature_list', ['spatial2','global']):
         d,ids,episodes,hashes=load(a.data,feature)
         if cfg.get('target_mode','absolute')=='within_scene_centered':
             d={k:v-v.mean(1,keepdims=True) for k,v in d.items()}
