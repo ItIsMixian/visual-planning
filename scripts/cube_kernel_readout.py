@@ -22,10 +22,13 @@ def fit_map(x, factor, count, seed):
     return mean, scale, mapping
 
 
-def transform(x, fitted):
+def transform(x, fitted, include_linear=False):
     mean, scale, mapping = fitted
     phi = mapping.transform((x.reshape(-1, x.shape[-1]) - mean) / scale)
     phi = phi.reshape(x.shape[0], x.shape[1], -1)
+    if include_linear:
+        raw = (x - mean) / scale
+        phi = np.concatenate([raw, phi], axis=-1)
     return phi - phi.mean(1, keepdims=True)
 
 
@@ -52,7 +55,7 @@ def main():
             ti, vi = train[inner != g], train[inner == g]
             for j, factor in enumerate(cfg['gamma_factors']):
                 mapping = fit_map(x[ti], factor, cfg['landmarks'], cfg['kernel_seed'] + 10*f+g)
-                zt, zv = transform(x[ti], mapping), transform(x[vi], mapping)
+                zt, zv = transform(x[ti], mapping, cfg.get('include_linear', False)), transform(x[vi], mapping, cfg.get('include_linear', False))
                 models = ridge_family(zt.reshape(-1, zt.shape[-1]), y[ti].reshape(-1, 3), cfg['ridge_grid'])
                 for k, model in enumerate(models):
                     pred = predict(zv, model)
@@ -60,7 +63,7 @@ def main():
                     losses[inner == g, j, k] = np.square(pred-y[vi]).mean((1, 2))
         j, k = np.unravel_index(np.argmin(losses.mean(0)), losses.shape[1:])
         mapping = fit_map(x[train], cfg['gamma_factors'][j], cfg['landmarks'], cfg['kernel_seed']+10*f+9)
-        zt, zv = transform(x[train], mapping), transform(x[test], mapping)
+        zt, zv = transform(x[train], mapping, cfg.get('include_linear', False)), transform(x[test], mapping, cfg.get('include_linear', False))
         model = ridge_family(zt.reshape(-1, zt.shape[-1]), y[train].reshape(-1, 3), [cfg['ridge_grid'][k]])[0]
         pred = predict(zv, model)
         predictions[test] = pred-pred.mean(1, keepdims=True)
@@ -75,7 +78,7 @@ def main():
     zero = np.linalg.norm(y, axis=-1).mean(1)
     delta = errors-zero
     np.savez_compressed(a.output/'predictions.npz', prediction=predictions, target=y, scene=ids, episode=episodes, fold=folds)
-    result = dict(completed=True, feature=a.feature, domain=a.domain, decisions=decisions,
+    result = dict(completed=True, feature=a.feature, domain=a.domain, include_linear=cfg.get('include_linear',False), decisions=decisions,
                   metrics=metrics(predictions, y, ix), zero_mean_error_m=float(zero.mean()),
                   minus_zero_m=float(delta.mean()), minus_zero_ci95_m=np.quantile(delta[ix].mean(1), [.025, .975]).tolist(),
                   input_hashes=hashes, protocol_sha256=hashlib.sha256(a.protocol.read_bytes()).hexdigest(),

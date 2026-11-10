@@ -35,7 +35,10 @@ def main():
                 flat=(x[test].reshape(-1,x.shape[-1])-m['input_mean'])/m['input_scale'];centers=m['landmarks']
                 dist=(flat*flat).sum(1)[:,None]+(centers*centers).sum(1)[None,:]-2*flat@centers.T
                 phi=np.exp(-float(m['gamma'])*np.maximum(dist,0))@m['kernel_normalization'].T
-                phi=phi.reshape(test.sum(),62,-1);phi-=phi.mean(1,keepdims=True)
+                phi=phi.reshape(test.sum(),62,-1)
+                if result.get('include_linear', False):
+                    phi=np.concatenate([flat.reshape(test.sum(),62,-1),phi],axis=-1)
+                phi-=phi.mean(1,keepdims=True)
                 reconstructed=(phi-m['mean'])/m['scale']@m['weights']+m['ymean'];reconstructed-=reconstructed.mean(1,keepdims=True)
                 np.testing.assert_allclose(reconstructed,pred[test],atol=1e-7,rtol=1e-6)
         err=np.linalg.norm(pred-y,axis=-1).mean(1);sq=np.square(pred-y).sum(-1).mean(1)

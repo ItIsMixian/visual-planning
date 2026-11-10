@@ -20,3 +20,13 @@ def test_kernel_recovers_nonlinear_variation_and_mapping_is_train_only():
     assert np.square(pred-y[18:]).mean() < .1 * np.square(y[18:]).mean()
     transform(x[18:]+100, mapping)
     np.testing.assert_array_equal(before, mapping[2].components_)
+
+
+def test_additive_probe_preserves_centered_linear_features():
+    rng=np.random.default_rng(19)
+    x=rng.normal(size=(8,10,4))
+    fitted=fit_map(x[:6],1,20,3)
+    mapped=transform(x[6:],fitted,include_linear=True)
+    raw=(x[6:]-fitted[0])/fitted[1]
+    raw-=raw.mean(1,keepdims=True)
+    np.testing.assert_allclose(mapped[...,:4],raw,atol=1e-14)
