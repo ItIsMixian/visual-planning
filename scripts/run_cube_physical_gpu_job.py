@@ -27,7 +27,7 @@ def main():
     assert json.loads((a.cache/'identity.json').read_text())['complete']
     if (a.output/'failure.json').exists():return
     if (a.output/'completed.json').exists():return
-    job_info=subprocess.check_output(['scontrol','show','job',job,'-o'],text=True)
+    job_info=os.environ['CUBE_SLURM_JOB_INFO']
     start=re.search(r'\bStartTime=(\S+)',job_info).group(1)
     allocation_start=datetime.datetime.fromisoformat(start).replace(tzinfo=datetime.timezone.utc).timestamp()
     budget_file=a.output/'budget-window.json'
@@ -40,8 +40,7 @@ def main():
     if remaining<20 or restart>2:
         write_json(a.output/'budget-stop.json',{'job':job,'restart':restart,'remaining_minutes':remaining});return
     limit=max(1,int((deadline-allocation_start)//60))
-    reduction=subprocess.run(['scontrol','update','JobId='+job,'TimeLimit='+str(limit)],capture_output=True,text=True)
-    write_json(attempt/'time-limit-update.json',{'returncode':reduction.returncode,'stdout':reduction.stdout,'stderr':reduction.stderr,'minutes':limit})
+    write_json(attempt/'time-limit-update.json',json.loads(os.environ['CUBE_LIMIT_UPDATE_RESULT']))
     scripts=Path(__file__).parent
     def stage(name,args):
         assert time.time()<deadline-60

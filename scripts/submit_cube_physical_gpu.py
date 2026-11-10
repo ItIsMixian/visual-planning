@@ -40,7 +40,7 @@ def main():
     ledger.write_text(json.dumps({'authorized_gpu_hours':6,'reserved_gpu_hours':5.5,'spent_gpu_hours':0,'status':'submitting','gpu_count':1},indent=2))
     env={k:v for k,v in os.environ.items() if not k.startswith(('SLURM_','SBATCH_','SRUN_')) and k not in ['CUDA_VISIBLE_DEVICES','PYTHONPATH','PYTHONHOME']}
     env.update(TZ='UTC',OMP_NUM_THREADS='4',MKL_NUM_THREADS='4',OPENBLAS_NUM_THREADS='1',CUBLAS_WORKSPACE_CONFIG=':4096:8')
-    cmd=[os.environ['VP_PYTORCH_LAUNCHER'],str(a.root/'.venv-cube-physical-cu130-001/bin/python'),'-u',str(a.release/'run_cube_physical_gpu_job.py'),'--root',str(a.root),'--run',str(a.release),'--cache',str(a.cache),'--output',str(a.output)]
+    cmd=[str(a.root/'.venv-replay/bin/python'),'-u',str(a.release/'launch_cube_physical_container.py'),'--root',str(a.root),'--run',str(a.release),'--cache',str(a.cache),'--output',str(a.output)]
     args=['sbatch','--parsable','--requeue','--export=ALL','--account='+os.environ['VP_SLURM_ACCOUNT'],'--partition=c12m85-a100-1','--gres=gpu:1','--cpus-per-task=8','--mem=64G','--time=05:30:00','--job-name=cube-physical-001','--output='+str(a.release/'gpu-%j.log'),'--wrap',shlex.join(cmd)]
     job=subprocess.check_output(args,text=True,env=env).strip().split(';')[0]
     record={'job':job,'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'command':args,'gpu_count':1,'reserved_gpu_hours':5.5,'max_total_authorized_gpu_hours':6,'protocol_sha256':ph}
