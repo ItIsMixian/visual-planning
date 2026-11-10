@@ -4,6 +4,8 @@
 
 ## 当前进度
 
+- **11月9日 Cube 状态读出诊断已完成**：193开发场景按episode隔离五折，E训练读出器后配对测试E/P；证据与独立复算见 `runs/cube-state-readout-001/state.json`。CPU-only、GPU0，封存集未访问。代码提交d254dae；原主文档待飞书用户授权恢复后同步。按用户要求保留一个OOD/JupyterLab会话（27423，2小时有效期）。
+
 - **限时探索已收尾**：351场景P缺项、评分机制对照与证据审计完成，尚无可靠可部署评分替代。原主文档已更新至revision187；后续状态与封存约束以 `runs/cube-score-intervention-003/state.json` 为准。GPU累计0小时，自动任务已暂停。旧002证据保留，未改共享原回放或PushT。
 
 - **10月16日限时探索已收尾**：五阶段评分干预已下载并本地复算，351场景P扩展因云任务取消仅完成2场景预检，未报告全量成绩。无训练、GPU累计0小时；原主文档记录正负结果与预测排序保真度分析。证据、资源账本及截止暂停状态见 `runs/cube-score-intervention-001/state.json`，合并证据见同目录 `cube-score-exploration-evidence-001.zip`。
