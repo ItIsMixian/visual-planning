@@ -21,13 +21,19 @@ def main():
     ap=argparse.ArgumentParser(__doc__)
     for k in ['root','run','output']:ap.add_argument('--'+k,type=Path,required=True)
     ap.add_argument('--device',choices=['cpu','cuda'],required=True);ap.add_argument('--pilot',action='store_true')
-    a=ap.parse_args();split=json.loads((a.run/'split.json').read_text());ph=sha(a.run/'protocol.json');a.output.mkdir(exist_ok=False,parents=True)
-    wm,cfg=build_model(a.root,a.device);ids=split['train_scene_ids'][:2] if a.pilot else sorted(split['train_scene_ids']+split['evaluation_scene_ids'])
+    ap.add_argument('--worker',type=int,default=0);ap.add_argument('--workers',type=int,default=1)
+    a=ap.parse_args();split=json.loads((a.run/'split.json').read_text());ph=sha(a.run/'protocol.json');a.output.mkdir(exist_ok=True,parents=True)
+    wm,cfg=build_model(a.root,a.device);ids=(split['train_scene_ids'][:2] if a.pilot else sorted(split['train_scene_ids']+split['evaluation_scene_ids']))[a.worker::a.workers]
     metadata={'protocol_sha256':ph,'device':a.device,'scenes':ids,'torch':torch.__version__,'checkpoint_sha256':sha(a.root/'runs/jepawms-hf-assets-001/cube/inference.pt'),'complete':False}
-    (a.output/'identity.json').write_text(json.dumps(metadata,indent=2))
+    identity_file=a.output/('identity.json' if a.workers==1 else f'identity-worker-{a.worker}.json')
+    identity_file.write_text(json.dumps(metadata,indent=2))
     with torch.inference_mode():
         for sid in ids:
-            started=time.monotonic();name=f'scene-{sid:03d}';temp=a.output/('attempt-'+name+'-'+uuid.uuid4().hex);temp.mkdir()
+            started=time.monotonic();name=f'scene-{sid:03d}'
+            if (a.output/name).exists():
+                done=json.loads((a.output/name/'identity.json').read_text());assert done['protocol_sha256']==ph and done['device']==a.device
+                assert all(sha(a.output/name/n)==h for n,h in done['file_hashes'].items());continue
+            temp=a.output/('attempt-'+name+'-'+uuid.uuid4().hex);temp.mkdir()
             old=json.loads((a.root/'runs/cube-state-readout-export-001'/name/'identity.json').read_text())
             meta=json.loads((a.root/'runs/cube-score-intervention-jepa-001'/name/'result.json').read_text())
             source=a.root/'runs/diagnostic-hf-export-002/payload/cube_development_v2/scenes'/f'{sid:06d}/source_window.npz';assert sha(source)==meta['source_window_sha256']
@@ -61,7 +67,7 @@ def main():
                 np.save(temp/'success.npy',z['success']);np.save(temp/'distance_m.npy',z['distance_m'])
             old.update(protocol_sha256=ph,device=a.device,endpoint_encoder_max_difference=endpoint_error,file_hashes={p.name:sha(p) for p in temp.glob('*.npy')},seconds=time.monotonic()-started)
             (temp/'identity.json').write_text(json.dumps(old,indent=2));temp.rename(a.output/name);print('CACHED',sid,old['seconds'],flush=True)
-    metadata['complete']=True;(a.output/'identity.json').write_text(json.dumps(metadata,indent=2))
+    metadata['complete']=True;identity_file.write_text(json.dumps(metadata,indent=2))
 
 
 if __name__=='__main__':main()

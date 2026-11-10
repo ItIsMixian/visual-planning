@@ -22,18 +22,18 @@ def main():
     assert set(split['train_episode_ids']).isdisjoint(split['evaluation_episode_ids'])
     assert json.loads((a.cache/'identity.json').read_text())['complete']
     wm,original=build_model(a.root,'cuda');head=PhysicalHead(a.run/'training-head/readout.npz').to('cuda');cache=FeatureCache(a.cache)
-    assert original['model'].get('rollout_cfg',{}).get('rollout_steps',0)==0
+    assert original['model'].get('rollout_cfg',{}).get('rollout_steps')==2
     assert all(original['loss'].get(k,0)==wm.model.cfgs_loss[k] for k in ['cos_loss_weight','l1_loss_weight','l2_loss_weight','smooth_l1_loss_weight'])
-    assert original['loss'].get('proprio_loss',False)==wm.model.proprio_loss
+    assert original['loss'].get('proprio_loss',True)==wm.model.proprio_loss
     predictor=wm.model.predictor;predictor.requires_grad_(True)
     original_state={k:v.detach().cpu().clone() for k,v in predictor.state_dict().items()}
     frozen={k:state_hash(getattr(wm.model,k)) for k in ['encoder','action_encoder','proprio_encoder']}
-    rows,pairs,hs=schedule(split['train_scene_ids']);assert set(rows.flatten()).issubset(split['train_scene_ids'])
-    np.savez_compressed(a.output/'schedule.npz',scene=rows,pairs=pairs,horizon=hs)
+    rows,pairs,hs,prefixes=schedule(split['train_scene_ids']);assert set(rows.flatten()).issubset(split['train_scene_ids'])
+    np.savez_compressed(a.output/'schedule.npz',scene=rows,pairs=pairs,window_start=hs,rollout_prefix=prefixes)
     wm.eval();ratios=[]
     for i in range(8):
         assert time.time()<a.deadline
-        batch=cache.batch(rows[i,:2],pairs[i,:2],int(hs[i]),'cuda');base,phys,pv=losses(wm,head,batch)
+        batch=cache.batch(rows[i,:2],pairs[i,:2],int(hs[i]),'cuda');base,phys,pv=losses(wm,head,batch,int(prefixes[i]))
         gb=torch.autograd.grad(base,pv,retain_graph=True)[0].norm();gp=torch.autograd.grad(phys,pv)[0].norm()
         assert torch.isfinite(gb) and torch.isfinite(gp) and gp>0
         ratios.append(float(.1*gb/gp.clamp_min(1e-12)))
@@ -44,7 +44,7 @@ def main():
         opt.zero_grad(set_to_none=True);totals=np.zeros(2)
         for lo in range(0,8,2):
             b=cache.batch(rows[i,lo:lo+2],pairs[i,lo:lo+2],int(hs[i]),'cuda')
-            base,physical,_=losses(wm,head,b);loss=(base+w*physical)/4
+            base,physical,_=losses(wm,head,b,int(prefixes[i]));loss=(base+w*physical)/4
             assert torch.isfinite(loss);loss.backward();totals+=[float(base.detach())/4,float(physical.detach())/4]
         norm=torch.nn.utils.clip_grad_norm_(predictor.parameters(),1.0);assert torch.isfinite(norm);opt.step()
         return totals.tolist()

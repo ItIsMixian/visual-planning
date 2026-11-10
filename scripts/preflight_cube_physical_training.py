@@ -12,17 +12,21 @@ def main():
     a=ap.parse_args();assert not a.output.exists();wm,cfg=build_model(a.root,'cpu');head=PhysicalHead(a.run/'training-head/readout.npz');cache=FeatureCache(a.cache)
     original_loss=cfg.get('loss',{})
     original_rollout=cfg.get('model',{}).get('rollout_cfg',{})
-    assert original_rollout.get('rollout_steps',0)==0,'Original rollout objective requires explicit matching before proceeding'
+    assert original_rollout.get('rollout_steps')==2 and original_rollout['do_sequential_rollout'] and not original_rollout['do_parallel_rollout'] and original_rollout['rollout_stop_gradient']
     assert all(original_loss.get(k,0)==wm.model.cfgs_loss[k] for k in ['cos_loss_weight','l1_loss_weight','l2_loss_weight','smooth_l1_loss_weight'])
-    assert original_loss.get('proprio_loss',False)==wm.model.proprio_loss
+    assert original_loss.get('proprio_loss',True)==wm.model.proprio_loss
     split=json.loads((a.run/'split.json').read_text());sids=split['train_scene_ids'][:2]
     assert set(split['train_episode_ids']).isdisjoint(split['evaluation_episode_ids'])
     wm.model.predictor.requires_grad_(True);wm.eval()
     frozen={name:state_hash(getattr(wm.model,name)) for name in ['encoder','action_encoder','proprio_encoder']};before=state_hash(wm.model.predictor)
-    batch=cache.batch(sids,[[0,1],[2,3]],2,'cpu')
+    batch=cache.batch(sids,[[0,1],[2,3]],0,'cpu')
     base,physical,pv=losses(wm,head,batch)
     af=wm.model.encode_act(batch['actions']);v,_,p=wm.model.forward_pred(batch['visual'],af,batch['proprio'])
-    manual=(v[:,-1]-batch['target_visual']).square().mean()+(p[:,-1]-batch['target_proprio']).square().mean()
+    teacher=(v[:,:-1]-batch['visual'][:,1:]).square().mean()+(p[:,:-1]-batch['proprio'][:,1:]).square().mean()
+    history=torch.cat([batch['visual'][:,:1],v[:,:1]],1).detach();prop_history=torch.cat([batch['proprio'][:,:1],p[:,:1]],1).detach()
+    second,_,second_prop=wm.model.forward_pred(history,af[:,:2],prop_history)
+    roll=(second[:,-1]-batch['visual'][:,2]).square().mean()+(second_prop[:,-1]-batch['proprio'][:,2]).square().mean()
+    manual=teacher/3+roll/2
     torch.testing.assert_close(base,manual,rtol=1e-6,atol=1e-7)
     gp=torch.autograd.grad(physical,pv,retain_graph=True)[0]
     assert torch.isfinite(gp).all() and gp.norm()>0
