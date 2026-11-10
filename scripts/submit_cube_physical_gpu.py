@@ -27,7 +27,9 @@ def main():
     ph=sha(a.release/'protocol.json');deadline=time.monotonic()+5400
     while True:
         workers=[a.cache/f'identity-worker-{i}.json' for i in range(3)]
-        if all(p.exists() and json.loads(p.read_text()).get('complete') for p in workers):break
+        try:ready=all(p.exists() and json.loads(p.read_text()).get('complete') for p in workers)
+        except json.JSONDecodeError:ready=False
+        if ready:break
         assert time.monotonic()<deadline,'CPU cache gate timed out; GPU not submitted'
         time.sleep(10)
     for p in workers:assert json.loads(p.read_text())['protocol_sha256']==ph
