@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import torch
-from cube_physical_training import build_model,PhysicalHead,FeatureCache,losses,state_hash,sha
+from cube_physical_training import build_model,PhysicalHead,FeatureCache,losses,state_hash,sha,frozen_modules,enable_predictor_training
 
 
 def main():
@@ -17,8 +17,8 @@ def main():
     assert original_loss.get('proprio_loss',True)==wm.model.proprio_loss
     split=json.loads((a.run/'split.json').read_text());sids=split['train_scene_ids'][:2]
     assert set(split['train_episode_ids']).isdisjoint(split['evaluation_episode_ids'])
-    wm.model.predictor.requires_grad_(True);wm.eval()
-    frozen={name:state_hash(getattr(wm.model,name)) for name in ['encoder','action_encoder','proprio_encoder']};before=state_hash(wm.model.predictor)
+    enable_predictor_training(wm);wm.eval();modules=frozen_modules(wm)
+    frozen={name:state_hash(module) for name,module in modules.items()};before=state_hash(wm.model.predictor)
     batch=cache.batch(sids,[[0,1],[2,3]],0,'cpu')
     base,physical,pv=losses(wm,head,batch)
     af=wm.model.encode_act(batch['actions']);v,_,p=wm.model.forward_pred(batch['visual'],af,batch['proprio'])
@@ -33,10 +33,10 @@ def main():
     assert not any(v.requires_grad for v in head.buffers())
     optimizer=torch.optim.AdamW(wm.model.predictor.parameters(),lr=1e-5,weight_decay=.01)
     (base+.1*physical).backward()
-    assert all(p.grad is None for name in frozen for p in getattr(wm.model,name).parameters())
+    assert all(p.grad is None for module in modules.values() for p in module.parameters())
     norm=torch.nn.utils.clip_grad_norm_(wm.model.predictor.parameters(),1.0);assert torch.isfinite(norm)
     optimizer.step();assert state_hash(wm.model.predictor)!=before
-    assert all(state_hash(getattr(wm.model,k))==v for k,v in frozen.items())
+    assert all(state_hash(modules[k])==v for k,v in frozen.items())
     result={'passed':True,'device':'cpu','original_loss_config':original_loss,'original_rollout_config':original_rollout,'native_loss_matches_manual_L2':True,'physical_gradient_norm':float(gp.norm()),'predictor_gradient_norm':float(norm),'frozen_modules_unchanged':True,'head_frozen':True,'base_loss':float(base.detach()),'physical_loss':float(physical.detach()),'checkpoint_file_sha256':sha(a.root/'runs/jepawms-hf-assets-001/cube/inference.pt')}
     a.output.write_text(json.dumps(result,indent=2));print(json.dumps(result),flush=True)
 

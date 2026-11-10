@@ -2,6 +2,7 @@
 import argparse
 import json
 import time
+import uuid
 from pathlib import Path
 import numpy as np
 import torch
@@ -13,13 +14,19 @@ def main():
     ap=argparse.ArgumentParser(__doc__)
     for k in ['root','run','cache','training','output']:ap.add_argument('--'+k,type=Path,required=True)
     ap.add_argument('--deadline',type=float,required=True)
-    a=ap.parse_args();a.output.mkdir(exist_ok=False,parents=True);split=json.loads((a.run/'split.json').read_text());sel=json.loads((a.training/'selection.json').read_text())
+    a=ap.parse_args();a.output.mkdir(exist_ok=True,parents=True);split=json.loads((a.run/'split.json').read_text());sel=json.loads((a.training/'selection.json').read_text())
+    if (a.output/'summary.json').exists():
+        assert json.loads((a.output/'summary.json').read_text())['protocol_sha256']==sha(a.run/'protocol.json');return
     cache=FeatureCache(a.cache);wm,_=build_model(a.root,'cuda');head=PhysicalHead(a.run/'training-head/readout.npz').to('cuda')
     original={k:v.detach().cpu().clone() for k,v in wm.model.predictor.state_dict().items()};summaries={}
     for arm in ['frozen','control','physical']:
+        dest=a.output/arm
+        if (dest/'results.json').exists():
+            summaries[arm]=json.loads((dest/'results.json').read_text());assert len(summaries[arm])==77;continue
+        if dest.exists():dest.rename(a.output/('unfinished-'+arm+'-'+uuid.uuid4().hex))
         if arm=='frozen':wm.model.predictor.load_state_dict(original)
         else:wm.model.predictor.load_state_dict(torch.load(a.training/arm/sel['checkpoint'],map_location='cpu',weights_only=True))
-        wm.eval().requires_grad_(False);dest=a.output/arm;dest.mkdir();rows=[]
+        wm.eval().requires_grad_(False);dest.mkdir();rows=[]
         with torch.inference_mode():
             for sid in split['evaluation_scene_ids']:
                 assert time.time()<a.deadline

@@ -23,6 +23,22 @@ def state_hash(module):
     return h.hexdigest()
 
 
+def frozen_modules(wm):
+    result={}
+    for name in ['encoder','action_encoder','proprio_encoder']:
+        module=getattr(wm.model,name,None)
+        if module is not None:result[name]=module
+    for name in ['action_encoder','proprio_encoder']:
+        module=getattr(wm.model.predictor,name,None)
+        if module is not None:result['predictor.'+name]=module
+    return result
+
+
+def enable_predictor_training(wm):
+    wm.eval().requires_grad_(False);wm.model.predictor.requires_grad_(True)
+    for module in frozen_modules(wm).values():module.eval().requires_grad_(False)
+
+
 def build_model(root,device):
     import yaml
     import hdf5plugin
