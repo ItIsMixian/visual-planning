@@ -75,7 +75,7 @@ def fit(x, ranges, shuffle_time, cfg, checkpoint=None):
     gen=torch.Generator().manual_seed(seed+1)
     for step,(a,b) in enumerate(local_batches(ranges,shuffle_time,cfg,gen),1):
         # Independent uniform draws over all training frames, including cross-episode pairs.
-        src,dst=torch.randint(len(x),(2,len(ix)),generator=gen)
+        src,dst=torch.randint(len(x),(2,len(a)),generator=gen)
         violation=(net(x[a],x[b])-1).relu().square().mean()-.25**2
         push=F.softplus(500-net(x[src],x[dst]),beta=.01).mean()
         multiplier=F.softplus(raw)
