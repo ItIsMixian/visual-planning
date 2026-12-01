@@ -16,7 +16,16 @@ def save(name,data):
 def load_model(device):
     weight=root/'pointmaze_baseline_v2_epoch_6_object.ckpt'
     assert hashlib.sha256(weight.read_bytes()).hexdigest()==read('autodl-cpu-verification.json')['epoch6_object_sha256']
-    return torch.load(weight,map_location='cpu',weights_only=False).to(device).eval()
+    model=torch.load(weight,map_location='cpu',weights_only=False)
+    # Reconstruct the ViT with the installed library's initialized config fields.
+    # Require every tensor to match and validate predictions against the source runtime.
+    from transformers import ViTConfig, ViTModel
+    original=model.encoder
+    cfg=ViTConfig.from_dict(original.config.to_dict())
+    encoder=ViTModel(cfg,add_pooling_layer=getattr(original,'pooler',None) is not None)
+    encoder.load_state_dict(original.state_dict(),strict=True)
+    model.encoder=encoder
+    return model.to(device).eval()
 transform=v2.Compose([v2.ToDtype(torch.float32,scale=True),v2.Normalize([.485,.456,.406],[.229,.224,.225]),v2.Resize(224)])
 def image_tensor(images,device):
     return transform(torch.from_numpy(images).permute(0,3,1,2)).to(device)
