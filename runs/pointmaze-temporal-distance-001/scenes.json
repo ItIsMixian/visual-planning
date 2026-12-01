@@ -1,0 +1,5002 @@
+[
+  {
+    "scene": 0,
+    "reset_seed": 3072,
+    "start_cell": [
+      6,
+      1
+    ],
+    "goal_cell": [
+      4,
+      4
+    ],
+    "start_xy": [
+      -2.5,
+      -2.5
+    ],
+    "goal_xy": [
+      0.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 3.605551275463989,
+    "ratio": 1.386750490563073,
+    "stratum": "open"
+  },
+  {
+    "scene": 1,
+    "reset_seed": 3073,
+    "start_cell": [
+      5,
+      1
+    ],
+    "goal_cell": [
+      5,
+      6
+    ],
+    "start_xy": [
+      -2.5,
+      -1.5
+    ],
+    "goal_xy": [
+      2.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 9,
+    "straight": 5.0,
+    "ratio": 1.8,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 2,
+    "reset_seed": 3074,
+    "start_cell": [
+      4,
+      4
+    ],
+    "goal_cell": [
+      2,
+      1
+    ],
+    "start_xy": [
+      0.5,
+      -0.5
+    ],
+    "goal_xy": [
+      -2.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 3.605551275463989,
+    "ratio": 1.386750490563073,
+    "stratum": "open"
+  },
+  {
+    "scene": 3,
+    "reset_seed": 3075,
+    "start_cell": [
+      1,
+      2
+    ],
+    "goal_cell": [
+      5,
+      6
+    ],
+    "start_xy": [
+      -1.5,
+      2.5
+    ],
+    "goal_xy": [
+      2.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 8,
+    "straight": 5.656854249492381,
+    "ratio": 1.414213562373095,
+    "stratum": "open"
+  },
+  {
+    "scene": 4,
+    "reset_seed": 3076,
+    "start_cell": [
+      5,
+      4
+    ],
+    "goal_cell": [
+      5,
+      3
+    ],
+    "start_xy": [
+      0.5,
+      -1.5
+    ],
+    "goal_xy": [
+      -0.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 1,
+    "straight": 1.0,
+    "ratio": 1.0,
+    "stratum": "open"
+  },
+  {
+    "scene": 5,
+    "reset_seed": 3077,
+    "start_cell": [
+      2,
+      4
+    ],
+    "goal_cell": [
+      1,
+      1
+    ],
+    "start_xy": [
+      0.5,
+      1.5
+    ],
+    "goal_xy": [
+      -2.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 6,
+    "straight": 3.1622776601683795,
+    "ratio": 1.8973665961010275,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 6,
+    "reset_seed": 3078,
+    "start_cell": [
+      3,
+      2
+    ],
+    "goal_cell": [
+      4,
+      2
+    ],
+    "start_xy": [
+      -1.5,
+      0.5
+    ],
+    "goal_xy": [
+      -1.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 1,
+    "straight": 1.0,
+    "ratio": 1.0,
+    "stratum": "open"
+  },
+  {
+    "scene": 7,
+    "reset_seed": 3079,
+    "start_cell": [
+      5,
+      6
+    ],
+    "goal_cell": [
+      5,
+      1
+    ],
+    "start_xy": [
+      2.5,
+      -1.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 9,
+    "straight": 5.0,
+    "ratio": 1.8,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 8,
+    "reset_seed": 3080,
+    "start_cell": [
+      5,
+      4
+    ],
+    "goal_cell": [
+      6,
+      5
+    ],
+    "start_xy": [
+      0.5,
+      -1.5
+    ],
+    "goal_xy": [
+      1.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 6,
+    "straight": 1.4142135623730951,
+    "ratio": 4.242640687119285,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 9,
+    "reset_seed": 3081,
+    "start_cell": [
+      4,
+      6
+    ],
+    "goal_cell": [
+      5,
+      1
+    ],
+    "start_xy": [
+      2.5,
+      -0.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 8,
+    "straight": 5.0990195135927845,
+    "ratio": 1.5689290811054724,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 10,
+    "reset_seed": 3082,
+    "start_cell": [
+      4,
+      6
+    ],
+    "goal_cell": [
+      5,
+      3
+    ],
+    "start_xy": [
+      2.5,
+      -0.5
+    ],
+    "goal_xy": [
+      -0.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 3.1622776601683795,
+    "ratio": 1.2649110640673518,
+    "stratum": "open"
+  },
+  {
+    "scene": 11,
+    "reset_seed": 3083,
+    "start_cell": [
+      5,
+      1
+    ],
+    "goal_cell": [
+      1,
+      5
+    ],
+    "start_xy": [
+      -2.5,
+      -1.5
+    ],
+    "goal_xy": [
+      1.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 8,
+    "straight": 5.656854249492381,
+    "ratio": 1.414213562373095,
+    "stratum": "open"
+  },
+  {
+    "scene": 12,
+    "reset_seed": 3084,
+    "start_cell": [
+      5,
+      1
+    ],
+    "goal_cell": [
+      4,
+      2
+    ],
+    "start_xy": [
+      -2.5,
+      -1.5
+    ],
+    "goal_xy": [
+      -1.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 2,
+    "straight": 1.4142135623730951,
+    "ratio": 1.414213562373095,
+    "stratum": "open"
+  },
+  {
+    "scene": 13,
+    "reset_seed": 3085,
+    "start_cell": [
+      1,
+      2
+    ],
+    "goal_cell": [
+      2,
+      5
+    ],
+    "start_xy": [
+      -1.5,
+      2.5
+    ],
+    "goal_xy": [
+      1.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 6,
+    "straight": 3.1622776601683795,
+    "ratio": 1.8973665961010275,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 14,
+    "reset_seed": 3086,
+    "start_cell": [
+      4,
+      2
+    ],
+    "goal_cell": [
+      4,
+      1
+    ],
+    "start_xy": [
+      -1.5,
+      -0.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 1,
+    "straight": 1.0,
+    "ratio": 1.0,
+    "stratum": "open"
+  },
+  {
+    "scene": 15,
+    "reset_seed": 3087,
+    "start_cell": [
+      1,
+      1
+    ],
+    "goal_cell": [
+      4,
+      6
+    ],
+    "start_xy": [
+      -2.5,
+      2.5
+    ],
+    "goal_xy": [
+      2.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 8,
+    "straight": 5.830951894845301,
+    "ratio": 1.3719886811400706,
+    "stratum": "open"
+  },
+  {
+    "scene": 16,
+    "reset_seed": 3088,
+    "start_cell": [
+      5,
+      3
+    ],
+    "goal_cell": [
+      6,
+      6
+    ],
+    "start_xy": [
+      -0.5,
+      -1.5
+    ],
+    "goal_xy": [
+      2.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 6,
+    "straight": 3.1622776601683795,
+    "ratio": 1.8973665961010275,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 17,
+    "reset_seed": 3089,
+    "start_cell": [
+      1,
+      2
+    ],
+    "goal_cell": [
+      1,
+      1
+    ],
+    "start_xy": [
+      -1.5,
+      2.5
+    ],
+    "goal_xy": [
+      -2.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 1,
+    "straight": 1.0,
+    "ratio": 1.0,
+    "stratum": "open"
+  },
+  {
+    "scene": 18,
+    "reset_seed": 3090,
+    "start_cell": [
+      4,
+      1
+    ],
+    "goal_cell": [
+      2,
+      5
+    ],
+    "start_xy": [
+      -2.5,
+      -0.5
+    ],
+    "goal_xy": [
+      1.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 6,
+    "straight": 4.47213595499958,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 19,
+    "reset_seed": 3091,
+    "start_cell": [
+      2,
+      5
+    ],
+    "goal_cell": [
+      4,
+      5
+    ],
+    "start_xy": [
+      1.5,
+      1.5
+    ],
+    "goal_xy": [
+      1.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 2.0,
+    "ratio": 2.0,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 20,
+    "reset_seed": 3092,
+    "start_cell": [
+      2,
+      6
+    ],
+    "goal_cell": [
+      1,
+      5
+    ],
+    "start_xy": [
+      2.5,
+      1.5
+    ],
+    "goal_xy": [
+      1.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 2,
+    "straight": 1.4142135623730951,
+    "ratio": 1.414213562373095,
+    "stratum": "open"
+  },
+  {
+    "scene": 21,
+    "reset_seed": 3093,
+    "start_cell": [
+      4,
+      1
+    ],
+    "goal_cell": [
+      5,
+      1
+    ],
+    "start_xy": [
+      -2.5,
+      -0.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 1,
+    "straight": 1.0,
+    "ratio": 1.0,
+    "stratum": "open"
+  },
+  {
+    "scene": 22,
+    "reset_seed": 3094,
+    "start_cell": [
+      6,
+      3
+    ],
+    "goal_cell": [
+      6,
+      5
+    ],
+    "start_xy": [
+      -0.5,
+      -2.5
+    ],
+    "goal_xy": [
+      1.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 8,
+    "straight": 2.0,
+    "ratio": 4.0,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 23,
+    "reset_seed": 3095,
+    "start_cell": [
+      4,
+      1
+    ],
+    "goal_cell": [
+      2,
+      1
+    ],
+    "start_xy": [
+      -2.5,
+      -0.5
+    ],
+    "goal_xy": [
+      -2.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 2.0,
+    "ratio": 2.0,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 24,
+    "reset_seed": 3096,
+    "start_cell": [
+      2,
+      5
+    ],
+    "goal_cell": [
+      6,
+      5
+    ],
+    "start_xy": [
+      1.5,
+      1.5
+    ],
+    "goal_xy": [
+      1.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 8,
+    "straight": 4.0,
+    "ratio": 2.0,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 25,
+    "reset_seed": 3097,
+    "start_cell": [
+      1,
+      2
+    ],
+    "goal_cell": [
+      2,
+      4
+    ],
+    "start_xy": [
+      -1.5,
+      2.5
+    ],
+    "goal_xy": [
+      0.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 2.23606797749979,
+    "ratio": 2.23606797749979,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 26,
+    "reset_seed": 3098,
+    "start_cell": [
+      6,
+      5
+    ],
+    "goal_cell": [
+      2,
+      4
+    ],
+    "start_xy": [
+      1.5,
+      -2.5
+    ],
+    "goal_xy": [
+      0.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 7,
+    "straight": 4.123105625617661,
+    "ratio": 1.697749375254331,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 27,
+    "reset_seed": 3099,
+    "start_cell": [
+      2,
+      4
+    ],
+    "goal_cell": [
+      5,
+      3
+    ],
+    "start_xy": [
+      0.5,
+      1.5
+    ],
+    "goal_xy": [
+      -0.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 3.1622776601683795,
+    "ratio": 1.2649110640673518,
+    "stratum": "open"
+  },
+  {
+    "scene": 28,
+    "reset_seed": 3100,
+    "start_cell": [
+      4,
+      2
+    ],
+    "goal_cell": [
+      3,
+      4
+    ],
+    "start_xy": [
+      -1.5,
+      -0.5
+    ],
+    "goal_xy": [
+      0.5,
+      0.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 29,
+    "reset_seed": 3101,
+    "start_cell": [
+      2,
+      6
+    ],
+    "goal_cell": [
+      6,
+      2
+    ],
+    "start_xy": [
+      2.5,
+      1.5
+    ],
+    "goal_xy": [
+      -1.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 8,
+    "straight": 5.656854249492381,
+    "ratio": 1.414213562373095,
+    "stratum": "open"
+  },
+  {
+    "scene": 30,
+    "reset_seed": 3102,
+    "start_cell": [
+      1,
+      5
+    ],
+    "goal_cell": [
+      3,
+      4
+    ],
+    "start_xy": [
+      1.5,
+      2.5
+    ],
+    "goal_xy": [
+      0.5,
+      0.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 31,
+    "reset_seed": 3103,
+    "start_cell": [
+      4,
+      6
+    ],
+    "goal_cell": [
+      2,
+      1
+    ],
+    "start_xy": [
+      2.5,
+      -0.5
+    ],
+    "goal_xy": [
+      -2.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 7,
+    "straight": 5.385164807134504,
+    "ratio": 1.299867367239363,
+    "stratum": "open"
+  },
+  {
+    "scene": 32,
+    "reset_seed": 3104,
+    "start_cell": [
+      2,
+      1
+    ],
+    "goal_cell": [
+      4,
+      6
+    ],
+    "start_xy": [
+      -2.5,
+      1.5
+    ],
+    "goal_xy": [
+      2.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 7,
+    "straight": 5.385164807134504,
+    "ratio": 1.299867367239363,
+    "stratum": "open"
+  },
+  {
+    "scene": 33,
+    "reset_seed": 3105,
+    "start_cell": [
+      2,
+      2
+    ],
+    "goal_cell": [
+      4,
+      5
+    ],
+    "start_xy": [
+      -1.5,
+      1.5
+    ],
+    "goal_xy": [
+      1.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 3.605551275463989,
+    "ratio": 1.386750490563073,
+    "stratum": "open"
+  },
+  {
+    "scene": 34,
+    "reset_seed": 3106,
+    "start_cell": [
+      6,
+      3
+    ],
+    "goal_cell": [
+      1,
+      5
+    ],
+    "start_xy": [
+      -0.5,
+      -2.5
+    ],
+    "goal_xy": [
+      1.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 7,
+    "straight": 5.385164807134504,
+    "ratio": 1.299867367239363,
+    "stratum": "open"
+  },
+  {
+    "scene": 35,
+    "reset_seed": 3107,
+    "start_cell": [
+      3,
+      3
+    ],
+    "goal_cell": [
+      5,
+      4
+    ],
+    "start_xy": [
+      -0.5,
+      0.5
+    ],
+    "goal_xy": [
+      0.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 36,
+    "reset_seed": 3108,
+    "start_cell": [
+      6,
+      1
+    ],
+    "goal_cell": [
+      5,
+      1
+    ],
+    "start_xy": [
+      -2.5,
+      -2.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 1,
+    "straight": 1.0,
+    "ratio": 1.0,
+    "stratum": "open"
+  },
+  {
+    "scene": 37,
+    "reset_seed": 3109,
+    "start_cell": [
+      2,
+      4
+    ],
+    "goal_cell": [
+      4,
+      1
+    ],
+    "start_xy": [
+      0.5,
+      1.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 3.605551275463989,
+    "ratio": 1.386750490563073,
+    "stratum": "open"
+  },
+  {
+    "scene": 38,
+    "reset_seed": 3110,
+    "start_cell": [
+      6,
+      6
+    ],
+    "goal_cell": [
+      5,
+      6
+    ],
+    "start_xy": [
+      2.5,
+      -2.5
+    ],
+    "goal_xy": [
+      2.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 1,
+    "straight": 1.0,
+    "ratio": 1.0,
+    "stratum": "open"
+  },
+  {
+    "scene": 39,
+    "reset_seed": 3111,
+    "start_cell": [
+      6,
+      3
+    ],
+    "goal_cell": [
+      1,
+      1
+    ],
+    "start_xy": [
+      -0.5,
+      -2.5
+    ],
+    "goal_xy": [
+      -2.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 9,
+    "straight": 5.385164807134504,
+    "ratio": 1.671258043593467,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 40,
+    "reset_seed": 3112,
+    "start_cell": [
+      3,
+      2
+    ],
+    "goal_cell": [
+      4,
+      5
+    ],
+    "start_xy": [
+      -1.5,
+      0.5
+    ],
+    "goal_xy": [
+      1.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 3.1622776601683795,
+    "ratio": 1.2649110640673518,
+    "stratum": "open"
+  },
+  {
+    "scene": 41,
+    "reset_seed": 3113,
+    "start_cell": [
+      6,
+      1
+    ],
+    "goal_cell": [
+      2,
+      1
+    ],
+    "start_xy": [
+      -2.5,
+      -2.5
+    ],
+    "goal_xy": [
+      -2.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 6,
+    "straight": 4.0,
+    "ratio": 1.5,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 42,
+    "reset_seed": 3114,
+    "start_cell": [
+      5,
+      4
+    ],
+    "goal_cell": [
+      4,
+      6
+    ],
+    "start_xy": [
+      0.5,
+      -1.5
+    ],
+    "goal_xy": [
+      2.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 43,
+    "reset_seed": 3115,
+    "start_cell": [
+      2,
+      6
+    ],
+    "goal_cell": [
+      1,
+      6
+    ],
+    "start_xy": [
+      2.5,
+      1.5
+    ],
+    "goal_xy": [
+      2.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 1,
+    "straight": 1.0,
+    "ratio": 1.0,
+    "stratum": "open"
+  },
+  {
+    "scene": 44,
+    "reset_seed": 3116,
+    "start_cell": [
+      2,
+      6
+    ],
+    "goal_cell": [
+      5,
+      6
+    ],
+    "start_xy": [
+      2.5,
+      1.5
+    ],
+    "goal_xy": [
+      2.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 7,
+    "straight": 3.0,
+    "ratio": 2.3333333333333335,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 45,
+    "reset_seed": 3117,
+    "start_cell": [
+      4,
+      2
+    ],
+    "goal_cell": [
+      5,
+      3
+    ],
+    "start_xy": [
+      -1.5,
+      -0.5
+    ],
+    "goal_xy": [
+      -0.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 6,
+    "straight": 1.4142135623730951,
+    "ratio": 4.242640687119285,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 46,
+    "reset_seed": 3118,
+    "start_cell": [
+      3,
+      3
+    ],
+    "goal_cell": [
+      3,
+      3
+    ],
+    "start_xy": [
+      -0.5,
+      0.5
+    ],
+    "goal_xy": [
+      -0.5,
+      0.5
+    ],
+    "initial_success": true,
+    "bfs": 0,
+    "straight": 0.0,
+    "ratio": null,
+    "stratum": "initial_success"
+  },
+  {
+    "scene": 47,
+    "reset_seed": 3119,
+    "start_cell": [
+      2,
+      1
+    ],
+    "goal_cell": [
+      6,
+      3
+    ],
+    "start_xy": [
+      -2.5,
+      1.5
+    ],
+    "goal_xy": [
+      -0.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 8,
+    "straight": 4.47213595499958,
+    "ratio": 1.7888543819998317,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 48,
+    "reset_seed": 3120,
+    "start_cell": [
+      6,
+      1
+    ],
+    "goal_cell": [
+      3,
+      4
+    ],
+    "start_xy": [
+      -2.5,
+      -2.5
+    ],
+    "goal_xy": [
+      0.5,
+      0.5
+    ],
+    "initial_success": false,
+    "bfs": 6,
+    "straight": 4.242640687119285,
+    "ratio": 1.4142135623730951,
+    "stratum": "open"
+  },
+  {
+    "scene": 49,
+    "reset_seed": 3121,
+    "start_cell": [
+      6,
+      2
+    ],
+    "goal_cell": [
+      1,
+      2
+    ],
+    "start_xy": [
+      -1.5,
+      -2.5
+    ],
+    "goal_xy": [
+      -1.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 7,
+    "straight": 5.0,
+    "ratio": 1.4,
+    "stratum": "open"
+  },
+  {
+    "scene": 50,
+    "reset_seed": 3122,
+    "start_cell": [
+      6,
+      2
+    ],
+    "goal_cell": [
+      2,
+      2
+    ],
+    "start_xy": [
+      -1.5,
+      -2.5
+    ],
+    "goal_xy": [
+      -1.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 6,
+    "straight": 4.0,
+    "ratio": 1.5,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 51,
+    "reset_seed": 3123,
+    "start_cell": [
+      4,
+      6
+    ],
+    "goal_cell": [
+      1,
+      5
+    ],
+    "start_xy": [
+      2.5,
+      -0.5
+    ],
+    "goal_xy": [
+      1.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 6,
+    "straight": 3.1622776601683795,
+    "ratio": 1.8973665961010275,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 52,
+    "reset_seed": 3124,
+    "start_cell": [
+      4,
+      4
+    ],
+    "goal_cell": [
+      1,
+      1
+    ],
+    "start_xy": [
+      0.5,
+      -0.5
+    ],
+    "goal_xy": [
+      -2.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 6,
+    "straight": 4.242640687119285,
+    "ratio": 1.4142135623730951,
+    "stratum": "open"
+  },
+  {
+    "scene": 53,
+    "reset_seed": 3125,
+    "start_cell": [
+      4,
+      6
+    ],
+    "goal_cell": [
+      2,
+      2
+    ],
+    "start_xy": [
+      2.5,
+      -0.5
+    ],
+    "goal_xy": [
+      -1.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 6,
+    "straight": 4.47213595499958,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 54,
+    "reset_seed": 3126,
+    "start_cell": [
+      1,
+      5
+    ],
+    "goal_cell": [
+      3,
+      3
+    ],
+    "start_xy": [
+      1.5,
+      2.5
+    ],
+    "goal_xy": [
+      -0.5,
+      0.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 2.8284271247461903,
+    "ratio": 1.414213562373095,
+    "stratum": "open"
+  },
+  {
+    "scene": 55,
+    "reset_seed": 3127,
+    "start_cell": [
+      6,
+      5
+    ],
+    "goal_cell": [
+      6,
+      1
+    ],
+    "start_xy": [
+      1.5,
+      -2.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 10,
+    "straight": 4.0,
+    "ratio": 2.5,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 56,
+    "reset_seed": 3128,
+    "start_cell": [
+      1,
+      1
+    ],
+    "goal_cell": [
+      5,
+      1
+    ],
+    "start_xy": [
+      -2.5,
+      2.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 6,
+    "straight": 4.0,
+    "ratio": 1.5,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 57,
+    "reset_seed": 3129,
+    "start_cell": [
+      3,
+      3
+    ],
+    "goal_cell": [
+      2,
+      6
+    ],
+    "start_xy": [
+      -0.5,
+      0.5
+    ],
+    "goal_xy": [
+      2.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 3.1622776601683795,
+    "ratio": 1.2649110640673518,
+    "stratum": "open"
+  },
+  {
+    "scene": 58,
+    "reset_seed": 3130,
+    "start_cell": [
+      1,
+      2
+    ],
+    "goal_cell": [
+      5,
+      1
+    ],
+    "start_xy": [
+      -1.5,
+      2.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 4.123105625617661,
+    "ratio": 1.212678125181665,
+    "stratum": "open"
+  },
+  {
+    "scene": 59,
+    "reset_seed": 3131,
+    "start_cell": [
+      3,
+      2
+    ],
+    "goal_cell": [
+      5,
+      3
+    ],
+    "start_xy": [
+      -1.5,
+      0.5
+    ],
+    "goal_xy": [
+      -0.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 2.23606797749979,
+    "ratio": 2.23606797749979,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 60,
+    "reset_seed": 3132,
+    "start_cell": [
+      6,
+      1
+    ],
+    "goal_cell": [
+      5,
+      3
+    ],
+    "start_xy": [
+      -2.5,
+      -2.5
+    ],
+    "goal_xy": [
+      -0.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 61,
+    "reset_seed": 3133,
+    "start_cell": [
+      5,
+      6
+    ],
+    "goal_cell": [
+      4,
+      6
+    ],
+    "start_xy": [
+      2.5,
+      -1.5
+    ],
+    "goal_xy": [
+      2.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 1,
+    "straight": 1.0,
+    "ratio": 1.0,
+    "stratum": "open"
+  },
+  {
+    "scene": 62,
+    "reset_seed": 3134,
+    "start_cell": [
+      3,
+      2
+    ],
+    "goal_cell": [
+      2,
+      2
+    ],
+    "start_xy": [
+      -1.5,
+      0.5
+    ],
+    "goal_xy": [
+      -1.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 1,
+    "straight": 1.0,
+    "ratio": 1.0,
+    "stratum": "open"
+  },
+  {
+    "scene": 63,
+    "reset_seed": 3135,
+    "start_cell": [
+      5,
+      6
+    ],
+    "goal_cell": [
+      2,
+      2
+    ],
+    "start_xy": [
+      2.5,
+      -1.5
+    ],
+    "goal_xy": [
+      -1.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 7,
+    "straight": 5.0,
+    "ratio": 1.4,
+    "stratum": "open"
+  },
+  {
+    "scene": 64,
+    "reset_seed": 3136,
+    "start_cell": [
+      1,
+      2
+    ],
+    "goal_cell": [
+      2,
+      2
+    ],
+    "start_xy": [
+      -1.5,
+      2.5
+    ],
+    "goal_xy": [
+      -1.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 1,
+    "straight": 1.0,
+    "ratio": 1.0,
+    "stratum": "open"
+  },
+  {
+    "scene": 65,
+    "reset_seed": 3137,
+    "start_cell": [
+      2,
+      5
+    ],
+    "goal_cell": [
+      5,
+      3
+    ],
+    "start_xy": [
+      1.5,
+      1.5
+    ],
+    "goal_xy": [
+      -0.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 3.605551275463989,
+    "ratio": 1.386750490563073,
+    "stratum": "open"
+  },
+  {
+    "scene": 66,
+    "reset_seed": 3138,
+    "start_cell": [
+      2,
+      4
+    ],
+    "goal_cell": [
+      6,
+      6
+    ],
+    "start_xy": [
+      0.5,
+      1.5
+    ],
+    "goal_xy": [
+      2.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 6,
+    "straight": 4.47213595499958,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 67,
+    "reset_seed": 3139,
+    "start_cell": [
+      3,
+      2
+    ],
+    "goal_cell": [
+      4,
+      1
+    ],
+    "start_xy": [
+      -1.5,
+      0.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 2,
+    "straight": 1.4142135623730951,
+    "ratio": 1.414213562373095,
+    "stratum": "open"
+  },
+  {
+    "scene": 68,
+    "reset_seed": 3140,
+    "start_cell": [
+      4,
+      2
+    ],
+    "goal_cell": [
+      4,
+      6
+    ],
+    "start_xy": [
+      -1.5,
+      -0.5
+    ],
+    "goal_xy": [
+      2.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 6,
+    "straight": 4.0,
+    "ratio": 1.5,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 69,
+    "reset_seed": 3141,
+    "start_cell": [
+      2,
+      5
+    ],
+    "goal_cell": [
+      4,
+      1
+    ],
+    "start_xy": [
+      1.5,
+      1.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 6,
+    "straight": 4.47213595499958,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 70,
+    "reset_seed": 3142,
+    "start_cell": [
+      2,
+      1
+    ],
+    "goal_cell": [
+      2,
+      2
+    ],
+    "start_xy": [
+      -2.5,
+      1.5
+    ],
+    "goal_xy": [
+      -1.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 1,
+    "straight": 1.0,
+    "ratio": 1.0,
+    "stratum": "open"
+  },
+  {
+    "scene": 71,
+    "reset_seed": 3143,
+    "start_cell": [
+      1,
+      5
+    ],
+    "goal_cell": [
+      6,
+      1
+    ],
+    "start_xy": [
+      1.5,
+      2.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 9,
+    "straight": 6.4031242374328485,
+    "ratio": 1.4055638569974547,
+    "stratum": "open"
+  },
+  {
+    "scene": 72,
+    "reset_seed": 3144,
+    "start_cell": [
+      1,
+      5
+    ],
+    "goal_cell": [
+      1,
+      6
+    ],
+    "start_xy": [
+      1.5,
+      2.5
+    ],
+    "goal_xy": [
+      2.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 1,
+    "straight": 1.0,
+    "ratio": 1.0,
+    "stratum": "open"
+  },
+  {
+    "scene": 73,
+    "reset_seed": 3145,
+    "start_cell": [
+      4,
+      6
+    ],
+    "goal_cell": [
+      1,
+      2
+    ],
+    "start_xy": [
+      2.5,
+      -0.5
+    ],
+    "goal_xy": [
+      -1.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 7,
+    "straight": 5.0,
+    "ratio": 1.4,
+    "stratum": "open"
+  },
+  {
+    "scene": 74,
+    "reset_seed": 3146,
+    "start_cell": [
+      2,
+      4
+    ],
+    "goal_cell": [
+      3,
+      3
+    ],
+    "start_xy": [
+      0.5,
+      1.5
+    ],
+    "goal_xy": [
+      -0.5,
+      0.5
+    ],
+    "initial_success": false,
+    "bfs": 2,
+    "straight": 1.4142135623730951,
+    "ratio": 1.414213562373095,
+    "stratum": "open"
+  },
+  {
+    "scene": 75,
+    "reset_seed": 3147,
+    "start_cell": [
+      5,
+      6
+    ],
+    "goal_cell": [
+      4,
+      1
+    ],
+    "start_xy": [
+      2.5,
+      -1.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 8,
+    "straight": 5.0990195135927845,
+    "ratio": 1.5689290811054724,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 76,
+    "reset_seed": 3148,
+    "start_cell": [
+      3,
+      3
+    ],
+    "goal_cell": [
+      4,
+      6
+    ],
+    "start_xy": [
+      -0.5,
+      0.5
+    ],
+    "goal_xy": [
+      2.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 3.1622776601683795,
+    "ratio": 1.2649110640673518,
+    "stratum": "open"
+  },
+  {
+    "scene": 77,
+    "reset_seed": 3149,
+    "start_cell": [
+      4,
+      4
+    ],
+    "goal_cell": [
+      3,
+      3
+    ],
+    "start_xy": [
+      0.5,
+      -0.5
+    ],
+    "goal_xy": [
+      -0.5,
+      0.5
+    ],
+    "initial_success": false,
+    "bfs": 2,
+    "straight": 1.4142135623730951,
+    "ratio": 1.414213562373095,
+    "stratum": "open"
+  },
+  {
+    "scene": 78,
+    "reset_seed": 3150,
+    "start_cell": [
+      2,
+      5
+    ],
+    "goal_cell": [
+      3,
+      4
+    ],
+    "start_xy": [
+      1.5,
+      1.5
+    ],
+    "goal_xy": [
+      0.5,
+      0.5
+    ],
+    "initial_success": false,
+    "bfs": 2,
+    "straight": 1.4142135623730951,
+    "ratio": 1.414213562373095,
+    "stratum": "open"
+  },
+  {
+    "scene": 79,
+    "reset_seed": 3151,
+    "start_cell": [
+      5,
+      4
+    ],
+    "goal_cell": [
+      4,
+      2
+    ],
+    "start_xy": [
+      0.5,
+      -1.5
+    ],
+    "goal_xy": [
+      -1.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 2.23606797749979,
+    "ratio": 2.23606797749979,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 80,
+    "reset_seed": 3152,
+    "start_cell": [
+      3,
+      4
+    ],
+    "goal_cell": [
+      5,
+      3
+    ],
+    "start_xy": [
+      0.5,
+      0.5
+    ],
+    "goal_xy": [
+      -0.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 81,
+    "reset_seed": 3153,
+    "start_cell": [
+      6,
+      1
+    ],
+    "goal_cell": [
+      4,
+      6
+    ],
+    "start_xy": [
+      -2.5,
+      -2.5
+    ],
+    "goal_xy": [
+      2.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 7,
+    "straight": 5.385164807134504,
+    "ratio": 1.299867367239363,
+    "stratum": "open"
+  },
+  {
+    "scene": 82,
+    "reset_seed": 3154,
+    "start_cell": [
+      6,
+      5
+    ],
+    "goal_cell": [
+      2,
+      6
+    ],
+    "start_xy": [
+      1.5,
+      -2.5
+    ],
+    "goal_xy": [
+      2.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 9,
+    "straight": 4.123105625617661,
+    "ratio": 2.182820625326997,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 83,
+    "reset_seed": 3155,
+    "start_cell": [
+      2,
+      5
+    ],
+    "goal_cell": [
+      2,
+      1
+    ],
+    "start_xy": [
+      1.5,
+      1.5
+    ],
+    "goal_xy": [
+      -2.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 6,
+    "straight": 4.0,
+    "ratio": 1.5,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 84,
+    "reset_seed": 3156,
+    "start_cell": [
+      6,
+      6
+    ],
+    "goal_cell": [
+      6,
+      2
+    ],
+    "start_xy": [
+      2.5,
+      -2.5
+    ],
+    "goal_xy": [
+      -1.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 8,
+    "straight": 4.0,
+    "ratio": 2.0,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 85,
+    "reset_seed": 3157,
+    "start_cell": [
+      6,
+      6
+    ],
+    "goal_cell": [
+      6,
+      6
+    ],
+    "start_xy": [
+      2.5,
+      -2.5
+    ],
+    "goal_xy": [
+      2.5,
+      -2.5
+    ],
+    "initial_success": true,
+    "bfs": 0,
+    "straight": 0.0,
+    "ratio": null,
+    "stratum": "initial_success"
+  },
+  {
+    "scene": 86,
+    "reset_seed": 3158,
+    "start_cell": [
+      4,
+      2
+    ],
+    "goal_cell": [
+      6,
+      6
+    ],
+    "start_xy": [
+      -1.5,
+      -0.5
+    ],
+    "goal_xy": [
+      2.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 8,
+    "straight": 4.47213595499958,
+    "ratio": 1.7888543819998317,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 87,
+    "reset_seed": 3159,
+    "start_cell": [
+      2,
+      4
+    ],
+    "goal_cell": [
+      1,
+      2
+    ],
+    "start_xy": [
+      0.5,
+      1.5
+    ],
+    "goal_xy": [
+      -1.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 2.23606797749979,
+    "ratio": 2.23606797749979,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 88,
+    "reset_seed": 3160,
+    "start_cell": [
+      3,
+      4
+    ],
+    "goal_cell": [
+      2,
+      4
+    ],
+    "start_xy": [
+      0.5,
+      0.5
+    ],
+    "goal_xy": [
+      0.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 1,
+    "straight": 1.0,
+    "ratio": 1.0,
+    "stratum": "open"
+  },
+  {
+    "scene": 89,
+    "reset_seed": 3161,
+    "start_cell": [
+      6,
+      2
+    ],
+    "goal_cell": [
+      3,
+      3
+    ],
+    "start_xy": [
+      -1.5,
+      -2.5
+    ],
+    "goal_xy": [
+      -0.5,
+      0.5
+    ],
+    "initial_success": false,
+    "bfs": 6,
+    "straight": 3.1622776601683795,
+    "ratio": 1.8973665961010275,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 90,
+    "reset_seed": 3162,
+    "start_cell": [
+      5,
+      3
+    ],
+    "goal_cell": [
+      4,
+      5
+    ],
+    "start_xy": [
+      -0.5,
+      -1.5
+    ],
+    "goal_xy": [
+      1.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 91,
+    "reset_seed": 3163,
+    "start_cell": [
+      3,
+      3
+    ],
+    "goal_cell": [
+      5,
+      3
+    ],
+    "start_xy": [
+      -0.5,
+      0.5
+    ],
+    "goal_xy": [
+      -0.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 2.0,
+    "ratio": 2.0,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 92,
+    "reset_seed": 3164,
+    "start_cell": [
+      4,
+      4
+    ],
+    "goal_cell": [
+      2,
+      4
+    ],
+    "start_xy": [
+      0.5,
+      -0.5
+    ],
+    "goal_xy": [
+      0.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 2,
+    "straight": 2.0,
+    "ratio": 1.0,
+    "stratum": "open"
+  },
+  {
+    "scene": 93,
+    "reset_seed": 3165,
+    "start_cell": [
+      6,
+      2
+    ],
+    "goal_cell": [
+      2,
+      5
+    ],
+    "start_xy": [
+      -1.5,
+      -2.5
+    ],
+    "goal_xy": [
+      1.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 7,
+    "straight": 5.0,
+    "ratio": 1.4,
+    "stratum": "open"
+  },
+  {
+    "scene": 94,
+    "reset_seed": 3166,
+    "start_cell": [
+      2,
+      5
+    ],
+    "goal_cell": [
+      1,
+      6
+    ],
+    "start_xy": [
+      1.5,
+      1.5
+    ],
+    "goal_xy": [
+      2.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 2,
+    "straight": 1.4142135623730951,
+    "ratio": 1.414213562373095,
+    "stratum": "open"
+  },
+  {
+    "scene": 95,
+    "reset_seed": 3167,
+    "start_cell": [
+      3,
+      2
+    ],
+    "goal_cell": [
+      6,
+      1
+    ],
+    "start_xy": [
+      -1.5,
+      0.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 3.1622776601683795,
+    "ratio": 1.2649110640673518,
+    "stratum": "open"
+  },
+  {
+    "scene": 96,
+    "reset_seed": 3168,
+    "start_cell": [
+      2,
+      4
+    ],
+    "goal_cell": [
+      3,
+      4
+    ],
+    "start_xy": [
+      0.5,
+      1.5
+    ],
+    "goal_xy": [
+      0.5,
+      0.5
+    ],
+    "initial_success": false,
+    "bfs": 1,
+    "straight": 1.0,
+    "ratio": 1.0,
+    "stratum": "open"
+  },
+  {
+    "scene": 97,
+    "reset_seed": 3169,
+    "start_cell": [
+      2,
+      1
+    ],
+    "goal_cell": [
+      5,
+      6
+    ],
+    "start_xy": [
+      -2.5,
+      1.5
+    ],
+    "goal_xy": [
+      2.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 8,
+    "straight": 5.830951894845301,
+    "ratio": 1.3719886811400706,
+    "stratum": "open"
+  },
+  {
+    "scene": 98,
+    "reset_seed": 3170,
+    "start_cell": [
+      4,
+      5
+    ],
+    "goal_cell": [
+      5,
+      4
+    ],
+    "start_xy": [
+      1.5,
+      -0.5
+    ],
+    "goal_xy": [
+      0.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 2,
+    "straight": 1.4142135623730951,
+    "ratio": 1.414213562373095,
+    "stratum": "open"
+  },
+  {
+    "scene": 99,
+    "reset_seed": 3171,
+    "start_cell": [
+      1,
+      1
+    ],
+    "goal_cell": [
+      5,
+      3
+    ],
+    "start_xy": [
+      -2.5,
+      2.5
+    ],
+    "goal_xy": [
+      -0.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 8,
+    "straight": 4.47213595499958,
+    "ratio": 1.7888543819998317,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 100,
+    "reset_seed": 3172,
+    "start_cell": [
+      5,
+      4
+    ],
+    "goal_cell": [
+      6,
+      1
+    ],
+    "start_xy": [
+      0.5,
+      -1.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 3.1622776601683795,
+    "ratio": 1.2649110640673518,
+    "stratum": "open"
+  },
+  {
+    "scene": 101,
+    "reset_seed": 3173,
+    "start_cell": [
+      6,
+      5
+    ],
+    "goal_cell": [
+      5,
+      1
+    ],
+    "start_xy": [
+      1.5,
+      -2.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 11,
+    "straight": 4.123105625617661,
+    "ratio": 2.6678918753996625,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 102,
+    "reset_seed": 3174,
+    "start_cell": [
+      6,
+      2
+    ],
+    "goal_cell": [
+      4,
+      2
+    ],
+    "start_xy": [
+      -1.5,
+      -2.5
+    ],
+    "goal_xy": [
+      -1.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 2.0,
+    "ratio": 2.0,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 103,
+    "reset_seed": 3175,
+    "start_cell": [
+      6,
+      1
+    ],
+    "goal_cell": [
+      3,
+      2
+    ],
+    "start_xy": [
+      -2.5,
+      -2.5
+    ],
+    "goal_xy": [
+      -1.5,
+      0.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 3.1622776601683795,
+    "ratio": 1.2649110640673518,
+    "stratum": "open"
+  },
+  {
+    "scene": 104,
+    "reset_seed": 3176,
+    "start_cell": [
+      3,
+      3
+    ],
+    "goal_cell": [
+      1,
+      2
+    ],
+    "start_xy": [
+      -0.5,
+      0.5
+    ],
+    "goal_xy": [
+      -1.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 105,
+    "reset_seed": 3177,
+    "start_cell": [
+      3,
+      4
+    ],
+    "goal_cell": [
+      4,
+      6
+    ],
+    "start_xy": [
+      0.5,
+      0.5
+    ],
+    "goal_xy": [
+      2.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 106,
+    "reset_seed": 3178,
+    "start_cell": [
+      1,
+      6
+    ],
+    "goal_cell": [
+      5,
+      6
+    ],
+    "start_xy": [
+      2.5,
+      2.5
+    ],
+    "goal_xy": [
+      2.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 8,
+    "straight": 4.0,
+    "ratio": 2.0,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 107,
+    "reset_seed": 3179,
+    "start_cell": [
+      2,
+      4
+    ],
+    "goal_cell": [
+      1,
+      5
+    ],
+    "start_xy": [
+      0.5,
+      1.5
+    ],
+    "goal_xy": [
+      1.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 2,
+    "straight": 1.4142135623730951,
+    "ratio": 1.414213562373095,
+    "stratum": "open"
+  },
+  {
+    "scene": 108,
+    "reset_seed": 3180,
+    "start_cell": [
+      4,
+      1
+    ],
+    "goal_cell": [
+      4,
+      4
+    ],
+    "start_xy": [
+      -2.5,
+      -0.5
+    ],
+    "goal_xy": [
+      0.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 3.0,
+    "ratio": 1.6666666666666667,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 109,
+    "reset_seed": 3181,
+    "start_cell": [
+      4,
+      5
+    ],
+    "goal_cell": [
+      2,
+      6
+    ],
+    "start_xy": [
+      1.5,
+      -0.5
+    ],
+    "goal_xy": [
+      2.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 2.23606797749979,
+    "ratio": 2.23606797749979,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 110,
+    "reset_seed": 3182,
+    "start_cell": [
+      5,
+      3
+    ],
+    "goal_cell": [
+      2,
+      2
+    ],
+    "start_xy": [
+      -0.5,
+      -1.5
+    ],
+    "goal_xy": [
+      -1.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 6,
+    "straight": 3.1622776601683795,
+    "ratio": 1.8973665961010275,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 111,
+    "reset_seed": 3183,
+    "start_cell": [
+      6,
+      3
+    ],
+    "goal_cell": [
+      6,
+      1
+    ],
+    "start_xy": [
+      -0.5,
+      -2.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 2,
+    "straight": 2.0,
+    "ratio": 1.0,
+    "stratum": "open"
+  },
+  {
+    "scene": 112,
+    "reset_seed": 3184,
+    "start_cell": [
+      4,
+      6
+    ],
+    "goal_cell": [
+      6,
+      3
+    ],
+    "start_xy": [
+      2.5,
+      -0.5
+    ],
+    "goal_xy": [
+      -0.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 3.605551275463989,
+    "ratio": 1.386750490563073,
+    "stratum": "open"
+  },
+  {
+    "scene": 113,
+    "reset_seed": 3185,
+    "start_cell": [
+      6,
+      1
+    ],
+    "goal_cell": [
+      1,
+      1
+    ],
+    "start_xy": [
+      -2.5,
+      -2.5
+    ],
+    "goal_xy": [
+      -2.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 7,
+    "straight": 5.0,
+    "ratio": 1.4,
+    "stratum": "open"
+  },
+  {
+    "scene": 114,
+    "reset_seed": 3186,
+    "start_cell": [
+      1,
+      1
+    ],
+    "goal_cell": [
+      2,
+      1
+    ],
+    "start_xy": [
+      -2.5,
+      2.5
+    ],
+    "goal_xy": [
+      -2.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 1,
+    "straight": 1.0,
+    "ratio": 1.0,
+    "stratum": "open"
+  },
+  {
+    "scene": 115,
+    "reset_seed": 3187,
+    "start_cell": [
+      2,
+      4
+    ],
+    "goal_cell": [
+      6,
+      5
+    ],
+    "start_xy": [
+      0.5,
+      1.5
+    ],
+    "goal_xy": [
+      1.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 7,
+    "straight": 4.123105625617661,
+    "ratio": 1.697749375254331,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 116,
+    "reset_seed": 3188,
+    "start_cell": [
+      1,
+      2
+    ],
+    "goal_cell": [
+      1,
+      5
+    ],
+    "start_xy": [
+      -1.5,
+      2.5
+    ],
+    "goal_xy": [
+      1.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 7,
+    "straight": 3.0,
+    "ratio": 2.3333333333333335,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 117,
+    "reset_seed": 3189,
+    "start_cell": [
+      6,
+      6
+    ],
+    "goal_cell": [
+      4,
+      5
+    ],
+    "start_xy": [
+      2.5,
+      -2.5
+    ],
+    "goal_xy": [
+      1.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 118,
+    "reset_seed": 3190,
+    "start_cell": [
+      1,
+      5
+    ],
+    "goal_cell": [
+      6,
+      5
+    ],
+    "start_xy": [
+      1.5,
+      2.5
+    ],
+    "goal_xy": [
+      1.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 9,
+    "straight": 5.0,
+    "ratio": 1.8,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 119,
+    "reset_seed": 3191,
+    "start_cell": [
+      3,
+      4
+    ],
+    "goal_cell": [
+      4,
+      1
+    ],
+    "start_xy": [
+      0.5,
+      0.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 3.1622776601683795,
+    "ratio": 1.2649110640673518,
+    "stratum": "open"
+  },
+  {
+    "scene": 120,
+    "reset_seed": 3192,
+    "start_cell": [
+      5,
+      4
+    ],
+    "goal_cell": [
+      2,
+      1
+    ],
+    "start_xy": [
+      0.5,
+      -1.5
+    ],
+    "goal_xy": [
+      -2.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 6,
+    "straight": 4.242640687119285,
+    "ratio": 1.4142135623730951,
+    "stratum": "open"
+  },
+  {
+    "scene": 121,
+    "reset_seed": 3193,
+    "start_cell": [
+      1,
+      1
+    ],
+    "goal_cell": [
+      6,
+      1
+    ],
+    "start_xy": [
+      -2.5,
+      2.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 7,
+    "straight": 5.0,
+    "ratio": 1.4,
+    "stratum": "open"
+  },
+  {
+    "scene": 122,
+    "reset_seed": 3194,
+    "start_cell": [
+      4,
+      2
+    ],
+    "goal_cell": [
+      6,
+      1
+    ],
+    "start_xy": [
+      -1.5,
+      -0.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 123,
+    "reset_seed": 3195,
+    "start_cell": [
+      6,
+      5
+    ],
+    "goal_cell": [
+      4,
+      2
+    ],
+    "start_xy": [
+      1.5,
+      -2.5
+    ],
+    "goal_xy": [
+      -1.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 9,
+    "straight": 3.605551275463989,
+    "ratio": 2.4961508830135313,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 124,
+    "reset_seed": 3196,
+    "start_cell": [
+      3,
+      3
+    ],
+    "goal_cell": [
+      4,
+      4
+    ],
+    "start_xy": [
+      -0.5,
+      0.5
+    ],
+    "goal_xy": [
+      0.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 2,
+    "straight": 1.4142135623730951,
+    "ratio": 1.414213562373095,
+    "stratum": "open"
+  },
+  {
+    "scene": 125,
+    "reset_seed": 3197,
+    "start_cell": [
+      4,
+      6
+    ],
+    "goal_cell": [
+      5,
+      4
+    ],
+    "start_xy": [
+      2.5,
+      -0.5
+    ],
+    "goal_xy": [
+      0.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 126,
+    "reset_seed": 3198,
+    "start_cell": [
+      4,
+      1
+    ],
+    "goal_cell": [
+      4,
+      5
+    ],
+    "start_xy": [
+      -2.5,
+      -0.5
+    ],
+    "goal_xy": [
+      1.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 6,
+    "straight": 4.0,
+    "ratio": 1.5,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 127,
+    "reset_seed": 3199,
+    "start_cell": [
+      1,
+      1
+    ],
+    "goal_cell": [
+      5,
+      4
+    ],
+    "start_xy": [
+      -2.5,
+      2.5
+    ],
+    "goal_xy": [
+      0.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 7,
+    "straight": 5.0,
+    "ratio": 1.4,
+    "stratum": "open"
+  },
+  {
+    "scene": 128,
+    "reset_seed": 3200,
+    "start_cell": [
+      4,
+      4
+    ],
+    "goal_cell": [
+      6,
+      2
+    ],
+    "start_xy": [
+      0.5,
+      -0.5
+    ],
+    "goal_xy": [
+      -1.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 2.8284271247461903,
+    "ratio": 1.414213562373095,
+    "stratum": "open"
+  },
+  {
+    "scene": 129,
+    "reset_seed": 3201,
+    "start_cell": [
+      1,
+      6
+    ],
+    "goal_cell": [
+      2,
+      4
+    ],
+    "start_xy": [
+      2.5,
+      2.5
+    ],
+    "goal_xy": [
+      0.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 130,
+    "reset_seed": 3202,
+    "start_cell": [
+      6,
+      5
+    ],
+    "goal_cell": [
+      4,
+      5
+    ],
+    "start_xy": [
+      1.5,
+      -2.5
+    ],
+    "goal_xy": [
+      1.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 2.0,
+    "ratio": 2.0,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 131,
+    "reset_seed": 3203,
+    "start_cell": [
+      2,
+      2
+    ],
+    "goal_cell": [
+      3,
+      2
+    ],
+    "start_xy": [
+      -1.5,
+      1.5
+    ],
+    "goal_xy": [
+      -1.5,
+      0.5
+    ],
+    "initial_success": false,
+    "bfs": 1,
+    "straight": 1.0,
+    "ratio": 1.0,
+    "stratum": "open"
+  },
+  {
+    "scene": 132,
+    "reset_seed": 3204,
+    "start_cell": [
+      1,
+      2
+    ],
+    "goal_cell": [
+      6,
+      3
+    ],
+    "start_xy": [
+      -1.5,
+      2.5
+    ],
+    "goal_xy": [
+      -0.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 8,
+    "straight": 5.0990195135927845,
+    "ratio": 1.5689290811054724,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 133,
+    "reset_seed": 3205,
+    "start_cell": [
+      3,
+      3
+    ],
+    "goal_cell": [
+      1,
+      1
+    ],
+    "start_xy": [
+      -0.5,
+      0.5
+    ],
+    "goal_xy": [
+      -2.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 2.8284271247461903,
+    "ratio": 1.414213562373095,
+    "stratum": "open"
+  },
+  {
+    "scene": 134,
+    "reset_seed": 3206,
+    "start_cell": [
+      3,
+      4
+    ],
+    "goal_cell": [
+      4,
+      2
+    ],
+    "start_xy": [
+      0.5,
+      0.5
+    ],
+    "goal_xy": [
+      -1.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 135,
+    "reset_seed": 3207,
+    "start_cell": [
+      2,
+      5
+    ],
+    "goal_cell": [
+      3,
+      2
+    ],
+    "start_xy": [
+      1.5,
+      1.5
+    ],
+    "goal_xy": [
+      -1.5,
+      0.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 3.1622776601683795,
+    "ratio": 1.2649110640673518,
+    "stratum": "open"
+  },
+  {
+    "scene": 136,
+    "reset_seed": 3208,
+    "start_cell": [
+      4,
+      2
+    ],
+    "goal_cell": [
+      2,
+      5
+    ],
+    "start_xy": [
+      -1.5,
+      -0.5
+    ],
+    "goal_xy": [
+      1.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 3.605551275463989,
+    "ratio": 1.386750490563073,
+    "stratum": "open"
+  },
+  {
+    "scene": 137,
+    "reset_seed": 3209,
+    "start_cell": [
+      4,
+      5
+    ],
+    "goal_cell": [
+      2,
+      4
+    ],
+    "start_xy": [
+      1.5,
+      -0.5
+    ],
+    "goal_xy": [
+      0.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 138,
+    "reset_seed": 3210,
+    "start_cell": [
+      5,
+      6
+    ],
+    "goal_cell": [
+      1,
+      6
+    ],
+    "start_xy": [
+      2.5,
+      -1.5
+    ],
+    "goal_xy": [
+      2.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 8,
+    "straight": 4.0,
+    "ratio": 2.0,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 139,
+    "reset_seed": 3211,
+    "start_cell": [
+      6,
+      3
+    ],
+    "goal_cell": [
+      4,
+      5
+    ],
+    "start_xy": [
+      -0.5,
+      -2.5
+    ],
+    "goal_xy": [
+      1.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 2.8284271247461903,
+    "ratio": 1.414213562373095,
+    "stratum": "open"
+  },
+  {
+    "scene": 140,
+    "reset_seed": 3212,
+    "start_cell": [
+      5,
+      1
+    ],
+    "goal_cell": [
+      5,
+      3
+    ],
+    "start_xy": [
+      -2.5,
+      -1.5
+    ],
+    "goal_xy": [
+      -0.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 2.0,
+    "ratio": 2.0,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 141,
+    "reset_seed": 3213,
+    "start_cell": [
+      3,
+      4
+    ],
+    "goal_cell": [
+      1,
+      6
+    ],
+    "start_xy": [
+      0.5,
+      0.5
+    ],
+    "goal_xy": [
+      2.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 2.8284271247461903,
+    "ratio": 1.414213562373095,
+    "stratum": "open"
+  },
+  {
+    "scene": 142,
+    "reset_seed": 3214,
+    "start_cell": [
+      1,
+      2
+    ],
+    "goal_cell": [
+      1,
+      2
+    ],
+    "start_xy": [
+      -1.5,
+      2.5
+    ],
+    "goal_xy": [
+      -1.5,
+      2.5
+    ],
+    "initial_success": true,
+    "bfs": 0,
+    "straight": 0.0,
+    "ratio": null,
+    "stratum": "initial_success"
+  },
+  {
+    "scene": 143,
+    "reset_seed": 3215,
+    "start_cell": [
+      5,
+      4
+    ],
+    "goal_cell": [
+      2,
+      4
+    ],
+    "start_xy": [
+      0.5,
+      -1.5
+    ],
+    "goal_xy": [
+      0.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 3.0,
+    "ratio": 1.0,
+    "stratum": "open"
+  },
+  {
+    "scene": 144,
+    "reset_seed": 3216,
+    "start_cell": [
+      1,
+      6
+    ],
+    "goal_cell": [
+      2,
+      2
+    ],
+    "start_xy": [
+      2.5,
+      2.5
+    ],
+    "goal_xy": [
+      -1.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 7,
+    "straight": 4.123105625617661,
+    "ratio": 1.697749375254331,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 145,
+    "reset_seed": 3217,
+    "start_cell": [
+      2,
+      4
+    ],
+    "goal_cell": [
+      6,
+      2
+    ],
+    "start_xy": [
+      0.5,
+      1.5
+    ],
+    "goal_xy": [
+      -1.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 6,
+    "straight": 4.47213595499958,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 146,
+    "reset_seed": 3218,
+    "start_cell": [
+      2,
+      2
+    ],
+    "goal_cell": [
+      5,
+      1
+    ],
+    "start_xy": [
+      -1.5,
+      1.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 3.1622776601683795,
+    "ratio": 1.2649110640673518,
+    "stratum": "open"
+  },
+  {
+    "scene": 147,
+    "reset_seed": 3219,
+    "start_cell": [
+      3,
+      4
+    ],
+    "goal_cell": [
+      2,
+      6
+    ],
+    "start_xy": [
+      0.5,
+      0.5
+    ],
+    "goal_xy": [
+      2.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 148,
+    "reset_seed": 3220,
+    "start_cell": [
+      6,
+      5
+    ],
+    "goal_cell": [
+      3,
+      2
+    ],
+    "start_xy": [
+      1.5,
+      -2.5
+    ],
+    "goal_xy": [
+      -1.5,
+      0.5
+    ],
+    "initial_success": false,
+    "bfs": 8,
+    "straight": 4.242640687119285,
+    "ratio": 1.885618083164127,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 149,
+    "reset_seed": 3221,
+    "start_cell": [
+      3,
+      2
+    ],
+    "goal_cell": [
+      2,
+      1
+    ],
+    "start_xy": [
+      -1.5,
+      0.5
+    ],
+    "goal_xy": [
+      -2.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 2,
+    "straight": 1.4142135623730951,
+    "ratio": 1.414213562373095,
+    "stratum": "open"
+  },
+  {
+    "scene": 150,
+    "reset_seed": 3222,
+    "start_cell": [
+      5,
+      1
+    ],
+    "goal_cell": [
+      6,
+      5
+    ],
+    "start_xy": [
+      -2.5,
+      -1.5
+    ],
+    "goal_xy": [
+      1.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 11,
+    "straight": 4.123105625617661,
+    "ratio": 2.6678918753996625,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 151,
+    "reset_seed": 3223,
+    "start_cell": [
+      1,
+      2
+    ],
+    "goal_cell": [
+      4,
+      1
+    ],
+    "start_xy": [
+      -1.5,
+      2.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 3.1622776601683795,
+    "ratio": 1.2649110640673518,
+    "stratum": "open"
+  },
+  {
+    "scene": 152,
+    "reset_seed": 3224,
+    "start_cell": [
+      4,
+      1
+    ],
+    "goal_cell": [
+      2,
+      2
+    ],
+    "start_xy": [
+      -2.5,
+      -0.5
+    ],
+    "goal_xy": [
+      -1.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 153,
+    "reset_seed": 3225,
+    "start_cell": [
+      1,
+      1
+    ],
+    "goal_cell": [
+      3,
+      4
+    ],
+    "start_xy": [
+      -2.5,
+      2.5
+    ],
+    "goal_xy": [
+      0.5,
+      0.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 3.605551275463989,
+    "ratio": 1.386750490563073,
+    "stratum": "open"
+  },
+  {
+    "scene": 154,
+    "reset_seed": 3226,
+    "start_cell": [
+      5,
+      1
+    ],
+    "goal_cell": [
+      6,
+      1
+    ],
+    "start_xy": [
+      -2.5,
+      -1.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 1,
+    "straight": 1.0,
+    "ratio": 1.0,
+    "stratum": "open"
+  },
+  {
+    "scene": 155,
+    "reset_seed": 3227,
+    "start_cell": [
+      2,
+      4
+    ],
+    "goal_cell": [
+      4,
+      5
+    ],
+    "start_xy": [
+      0.5,
+      1.5
+    ],
+    "goal_xy": [
+      1.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 156,
+    "reset_seed": 3228,
+    "start_cell": [
+      2,
+      2
+    ],
+    "goal_cell": [
+      3,
+      4
+    ],
+    "start_xy": [
+      -1.5,
+      1.5
+    ],
+    "goal_xy": [
+      0.5,
+      0.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 157,
+    "reset_seed": 3229,
+    "start_cell": [
+      4,
+      5
+    ],
+    "goal_cell": [
+      1,
+      5
+    ],
+    "start_xy": [
+      1.5,
+      -0.5
+    ],
+    "goal_xy": [
+      1.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 3.0,
+    "ratio": 1.6666666666666667,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 158,
+    "reset_seed": 3230,
+    "start_cell": [
+      1,
+      1
+    ],
+    "goal_cell": [
+      6,
+      2
+    ],
+    "start_xy": [
+      -2.5,
+      2.5
+    ],
+    "goal_xy": [
+      -1.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 8,
+    "straight": 5.0990195135927845,
+    "ratio": 1.5689290811054724,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 159,
+    "reset_seed": 3231,
+    "start_cell": [
+      6,
+      2
+    ],
+    "goal_cell": [
+      6,
+      5
+    ],
+    "start_xy": [
+      -1.5,
+      -2.5
+    ],
+    "goal_xy": [
+      1.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 9,
+    "straight": 3.0,
+    "ratio": 3.0,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 160,
+    "reset_seed": 3232,
+    "start_cell": [
+      6,
+      5
+    ],
+    "goal_cell": [
+      1,
+      2
+    ],
+    "start_xy": [
+      1.5,
+      -2.5
+    ],
+    "goal_xy": [
+      -1.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 10,
+    "straight": 5.830951894845301,
+    "ratio": 1.7149858514250882,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 161,
+    "reset_seed": 3233,
+    "start_cell": [
+      1,
+      6
+    ],
+    "goal_cell": [
+      1,
+      1
+    ],
+    "start_xy": [
+      2.5,
+      2.5
+    ],
+    "goal_xy": [
+      -2.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 9,
+    "straight": 5.0,
+    "ratio": 1.8,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 162,
+    "reset_seed": 3234,
+    "start_cell": [
+      4,
+      2
+    ],
+    "goal_cell": [
+      1,
+      2
+    ],
+    "start_xy": [
+      -1.5,
+      -0.5
+    ],
+    "goal_xy": [
+      -1.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 3.0,
+    "ratio": 1.0,
+    "stratum": "open"
+  },
+  {
+    "scene": 163,
+    "reset_seed": 3235,
+    "start_cell": [
+      1,
+      6
+    ],
+    "goal_cell": [
+      4,
+      4
+    ],
+    "start_xy": [
+      2.5,
+      2.5
+    ],
+    "goal_xy": [
+      0.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 3.605551275463989,
+    "ratio": 1.386750490563073,
+    "stratum": "open"
+  },
+  {
+    "scene": 164,
+    "reset_seed": 3236,
+    "start_cell": [
+      6,
+      2
+    ],
+    "goal_cell": [
+      1,
+      1
+    ],
+    "start_xy": [
+      -1.5,
+      -2.5
+    ],
+    "goal_xy": [
+      -2.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 8,
+    "straight": 5.0990195135927845,
+    "ratio": 1.5689290811054724,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 165,
+    "reset_seed": 3237,
+    "start_cell": [
+      2,
+      6
+    ],
+    "goal_cell": [
+      4,
+      6
+    ],
+    "start_xy": [
+      2.5,
+      1.5
+    ],
+    "goal_xy": [
+      2.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 6,
+    "straight": 2.0,
+    "ratio": 3.0,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 166,
+    "reset_seed": 3238,
+    "start_cell": [
+      5,
+      3
+    ],
+    "goal_cell": [
+      1,
+      1
+    ],
+    "start_xy": [
+      -0.5,
+      -1.5
+    ],
+    "goal_xy": [
+      -2.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 8,
+    "straight": 4.47213595499958,
+    "ratio": 1.7888543819998317,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 167,
+    "reset_seed": 3239,
+    "start_cell": [
+      5,
+      4
+    ],
+    "goal_cell": [
+      1,
+      1
+    ],
+    "start_xy": [
+      0.5,
+      -1.5
+    ],
+    "goal_xy": [
+      -2.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 7,
+    "straight": 5.0,
+    "ratio": 1.4,
+    "stratum": "open"
+  },
+  {
+    "scene": 168,
+    "reset_seed": 3240,
+    "start_cell": [
+      5,
+      1
+    ],
+    "goal_cell": [
+      3,
+      3
+    ],
+    "start_xy": [
+      -2.5,
+      -1.5
+    ],
+    "goal_xy": [
+      -0.5,
+      0.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 2.8284271247461903,
+    "ratio": 1.414213562373095,
+    "stratum": "open"
+  },
+  {
+    "scene": 169,
+    "reset_seed": 3241,
+    "start_cell": [
+      6,
+      3
+    ],
+    "goal_cell": [
+      6,
+      3
+    ],
+    "start_xy": [
+      -0.5,
+      -2.5
+    ],
+    "goal_xy": [
+      -0.5,
+      -2.5
+    ],
+    "initial_success": true,
+    "bfs": 0,
+    "straight": 0.0,
+    "ratio": null,
+    "stratum": "initial_success"
+  },
+  {
+    "scene": 170,
+    "reset_seed": 3242,
+    "start_cell": [
+      1,
+      1
+    ],
+    "goal_cell": [
+      1,
+      5
+    ],
+    "start_xy": [
+      -2.5,
+      2.5
+    ],
+    "goal_xy": [
+      1.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 8,
+    "straight": 4.0,
+    "ratio": 2.0,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 171,
+    "reset_seed": 3243,
+    "start_cell": [
+      4,
+      6
+    ],
+    "goal_cell": [
+      4,
+      6
+    ],
+    "start_xy": [
+      2.5,
+      -0.5
+    ],
+    "goal_xy": [
+      2.5,
+      -0.5
+    ],
+    "initial_success": true,
+    "bfs": 0,
+    "straight": 0.0,
+    "ratio": null,
+    "stratum": "initial_success"
+  },
+  {
+    "scene": 172,
+    "reset_seed": 3244,
+    "start_cell": [
+      1,
+      6
+    ],
+    "goal_cell": [
+      3,
+      3
+    ],
+    "start_xy": [
+      2.5,
+      2.5
+    ],
+    "goal_xy": [
+      -0.5,
+      0.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 3.605551275463989,
+    "ratio": 1.386750490563073,
+    "stratum": "open"
+  },
+  {
+    "scene": 173,
+    "reset_seed": 3245,
+    "start_cell": [
+      5,
+      6
+    ],
+    "goal_cell": [
+      4,
+      4
+    ],
+    "start_xy": [
+      2.5,
+      -1.5
+    ],
+    "goal_xy": [
+      0.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 174,
+    "reset_seed": 3246,
+    "start_cell": [
+      6,
+      5
+    ],
+    "goal_cell": [
+      2,
+      2
+    ],
+    "start_xy": [
+      1.5,
+      -2.5
+    ],
+    "goal_xy": [
+      -1.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 9,
+    "straight": 5.0,
+    "ratio": 1.8,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 175,
+    "reset_seed": 3247,
+    "start_cell": [
+      1,
+      6
+    ],
+    "goal_cell": [
+      2,
+      1
+    ],
+    "start_xy": [
+      2.5,
+      2.5
+    ],
+    "goal_xy": [
+      -2.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 8,
+    "straight": 5.0990195135927845,
+    "ratio": 1.5689290811054724,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 176,
+    "reset_seed": 3248,
+    "start_cell": [
+      6,
+      3
+    ],
+    "goal_cell": [
+      5,
+      1
+    ],
+    "start_xy": [
+      -0.5,
+      -2.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 177,
+    "reset_seed": 3249,
+    "start_cell": [
+      5,
+      4
+    ],
+    "goal_cell": [
+      6,
+      6
+    ],
+    "start_xy": [
+      0.5,
+      -1.5
+    ],
+    "goal_xy": [
+      2.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 2.23606797749979,
+    "ratio": 2.23606797749979,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 178,
+    "reset_seed": 3250,
+    "start_cell": [
+      6,
+      3
+    ],
+    "goal_cell": [
+      6,
+      6
+    ],
+    "start_xy": [
+      -0.5,
+      -2.5
+    ],
+    "goal_xy": [
+      2.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 7,
+    "straight": 3.0,
+    "ratio": 2.3333333333333335,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 179,
+    "reset_seed": 3251,
+    "start_cell": [
+      6,
+      2
+    ],
+    "goal_cell": [
+      1,
+      6
+    ],
+    "start_xy": [
+      -1.5,
+      -2.5
+    ],
+    "goal_xy": [
+      2.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 9,
+    "straight": 6.4031242374328485,
+    "ratio": 1.4055638569974547,
+    "stratum": "open"
+  },
+  {
+    "scene": 180,
+    "reset_seed": 3252,
+    "start_cell": [
+      3,
+      4
+    ],
+    "goal_cell": [
+      6,
+      2
+    ],
+    "start_xy": [
+      0.5,
+      0.5
+    ],
+    "goal_xy": [
+      -1.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 3.605551275463989,
+    "ratio": 1.386750490563073,
+    "stratum": "open"
+  },
+  {
+    "scene": 181,
+    "reset_seed": 3253,
+    "start_cell": [
+      4,
+      4
+    ],
+    "goal_cell": [
+      1,
+      6
+    ],
+    "start_xy": [
+      0.5,
+      -0.5
+    ],
+    "goal_xy": [
+      2.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 3.605551275463989,
+    "ratio": 1.386750490563073,
+    "stratum": "open"
+  },
+  {
+    "scene": 182,
+    "reset_seed": 3254,
+    "start_cell": [
+      1,
+      5
+    ],
+    "goal_cell": [
+      2,
+      1
+    ],
+    "start_xy": [
+      1.5,
+      2.5
+    ],
+    "goal_xy": [
+      -2.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 7,
+    "straight": 4.123105625617661,
+    "ratio": 1.697749375254331,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 183,
+    "reset_seed": 3255,
+    "start_cell": [
+      5,
+      3
+    ],
+    "goal_cell": [
+      4,
+      6
+    ],
+    "start_xy": [
+      -0.5,
+      -1.5
+    ],
+    "goal_xy": [
+      2.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 3.1622776601683795,
+    "ratio": 1.2649110640673518,
+    "stratum": "open"
+  },
+  {
+    "scene": 184,
+    "reset_seed": 3256,
+    "start_cell": [
+      4,
+      6
+    ],
+    "goal_cell": [
+      6,
+      1
+    ],
+    "start_xy": [
+      2.5,
+      -0.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 7,
+    "straight": 5.385164807134504,
+    "ratio": 1.299867367239363,
+    "stratum": "open"
+  },
+  {
+    "scene": 185,
+    "reset_seed": 3257,
+    "start_cell": [
+      1,
+      2
+    ],
+    "goal_cell": [
+      3,
+      4
+    ],
+    "start_xy": [
+      -1.5,
+      2.5
+    ],
+    "goal_xy": [
+      0.5,
+      0.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 2.8284271247461903,
+    "ratio": 1.414213562373095,
+    "stratum": "open"
+  },
+  {
+    "scene": 186,
+    "reset_seed": 3258,
+    "start_cell": [
+      2,
+      2
+    ],
+    "goal_cell": [
+      6,
+      1
+    ],
+    "start_xy": [
+      -1.5,
+      1.5
+    ],
+    "goal_xy": [
+      -2.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 4.123105625617661,
+    "ratio": 1.212678125181665,
+    "stratum": "open"
+  },
+  {
+    "scene": 187,
+    "reset_seed": 3259,
+    "start_cell": [
+      4,
+      2
+    ],
+    "goal_cell": [
+      6,
+      3
+    ],
+    "start_xy": [
+      -1.5,
+      -0.5
+    ],
+    "goal_xy": [
+      -0.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 2.23606797749979,
+    "ratio": 2.23606797749979,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 188,
+    "reset_seed": 3260,
+    "start_cell": [
+      4,
+      5
+    ],
+    "goal_cell": [
+      6,
+      6
+    ],
+    "start_xy": [
+      1.5,
+      -0.5
+    ],
+    "goal_xy": [
+      2.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 189,
+    "reset_seed": 3261,
+    "start_cell": [
+      3,
+      2
+    ],
+    "goal_cell": [
+      6,
+      2
+    ],
+    "start_xy": [
+      -1.5,
+      0.5
+    ],
+    "goal_xy": [
+      -1.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 3.0,
+    "ratio": 1.6666666666666667,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 190,
+    "reset_seed": 3262,
+    "start_cell": [
+      3,
+      2
+    ],
+    "goal_cell": [
+      2,
+      6
+    ],
+    "start_xy": [
+      -1.5,
+      0.5
+    ],
+    "goal_xy": [
+      2.5,
+      1.5
+    ],
+    "initial_success": false,
+    "bfs": 5,
+    "straight": 4.123105625617661,
+    "ratio": 1.212678125181665,
+    "stratum": "open"
+  },
+  {
+    "scene": 191,
+    "reset_seed": 3263,
+    "start_cell": [
+      2,
+      2
+    ],
+    "goal_cell": [
+      6,
+      5
+    ],
+    "start_xy": [
+      -1.5,
+      1.5
+    ],
+    "goal_xy": [
+      1.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 9,
+    "straight": 5.0,
+    "ratio": 1.8,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 192,
+    "reset_seed": 3264,
+    "start_cell": [
+      1,
+      5
+    ],
+    "goal_cell": [
+      4,
+      4
+    ],
+    "start_xy": [
+      1.5,
+      2.5
+    ],
+    "goal_xy": [
+      0.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 3.1622776601683795,
+    "ratio": 1.2649110640673518,
+    "stratum": "open"
+  },
+  {
+    "scene": 193,
+    "reset_seed": 3265,
+    "start_cell": [
+      2,
+      1
+    ],
+    "goal_cell": [
+      3,
+      3
+    ],
+    "start_xy": [
+      -2.5,
+      1.5
+    ],
+    "goal_xy": [
+      -0.5,
+      0.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 194,
+    "reset_seed": 3266,
+    "start_cell": [
+      2,
+      1
+    ],
+    "goal_cell": [
+      6,
+      6
+    ],
+    "start_xy": [
+      -2.5,
+      1.5
+    ],
+    "goal_xy": [
+      2.5,
+      -2.5
+    ],
+    "initial_success": false,
+    "bfs": 9,
+    "straight": 6.4031242374328485,
+    "ratio": 1.4055638569974547,
+    "stratum": "open"
+  },
+  {
+    "scene": 195,
+    "reset_seed": 3267,
+    "start_cell": [
+      3,
+      2
+    ],
+    "goal_cell": [
+      5,
+      4
+    ],
+    "start_xy": [
+      -1.5,
+      0.5
+    ],
+    "goal_xy": [
+      0.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 2.8284271247461903,
+    "ratio": 1.414213562373095,
+    "stratum": "open"
+  },
+  {
+    "scene": 196,
+    "reset_seed": 3268,
+    "start_cell": [
+      4,
+      6
+    ],
+    "goal_cell": [
+      3,
+      4
+    ],
+    "start_xy": [
+      2.5,
+      -0.5
+    ],
+    "goal_xy": [
+      0.5,
+      0.5
+    ],
+    "initial_success": false,
+    "bfs": 3,
+    "straight": 2.23606797749979,
+    "ratio": 1.3416407864998738,
+    "stratum": "open"
+  },
+  {
+    "scene": 197,
+    "reset_seed": 3269,
+    "start_cell": [
+      6,
+      6
+    ],
+    "goal_cell": [
+      1,
+      1
+    ],
+    "start_xy": [
+      2.5,
+      -2.5
+    ],
+    "goal_xy": [
+      -2.5,
+      2.5
+    ],
+    "initial_success": false,
+    "bfs": 10,
+    "straight": 7.0710678118654755,
+    "ratio": 1.414213562373095,
+    "stratum": "open"
+  },
+  {
+    "scene": 198,
+    "reset_seed": 3270,
+    "start_cell": [
+      5,
+      6
+    ],
+    "goal_cell": [
+      5,
+      4
+    ],
+    "start_xy": [
+      2.5,
+      -1.5
+    ],
+    "goal_xy": [
+      0.5,
+      -1.5
+    ],
+    "initial_success": false,
+    "bfs": 4,
+    "straight": 2.0,
+    "ratio": 2.0,
+    "stratum": "blocked"
+  },
+  {
+    "scene": 199,
+    "reset_seed": 3271,
+    "start_cell": [
+      4,
+      5
+    ],
+    "goal_cell": [
+      4,
+      6
+    ],
+    "start_xy": [
+      1.5,
+      -0.5
+    ],
+    "goal_xy": [
+      2.5,
+      -0.5
+    ],
+    "initial_success": false,
+    "bfs": 1,
+    "straight": 1.0,
+    "ratio": 1.0,
+    "stratum": "open"
+  }
+]
