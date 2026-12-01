@@ -1,0 +1,1 @@
+{"metric":"mean selected_endpoint_BFS_minus_minimum_candidate_endpoint_BFS","stratum":"blocked; initial success excluded","score":"baseline squared Euclidean replay endpoint feature to goal","stop_if_mean_regret_lte_cells":0.10,"minimum_blocked_scenes":40,"frozen_before_candidate_scores":true,"seed":3072}
