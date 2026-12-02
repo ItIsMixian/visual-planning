@@ -110,6 +110,11 @@ def load_cjepa(root, save, *, published_checkpoint=None, weights=None, weights_s
             original=child.state_dict();match=fresh.load_state_dict(original,strict=True)
             for key,value in fresh.state_dict().items():
                 torch.testing.assert_close(value,original[key],rtol=0,atol=0)
+            import os
+            if os.getenv('CJEPA_ARCHIVE_POSITION')=='1':
+                from cjepa_legacy_position import interpolate_pos_encoding
+                fresh.embeddings.config=config
+                fresh.embeddings.interpolate_pos_encoding=types.MethodType(interpolate_pos_encoding,fresh.embeddings)
             parent._modules[name]=fresh
             rebuilt.append(dict(child=name,keys=len(original),missing=match.missing_keys,unexpected=match.unexpected_keys,
                                 attention='CPU eager attention; exact state tensors retained',config=json.loads(json.dumps(config.to_dict(),default=str))))

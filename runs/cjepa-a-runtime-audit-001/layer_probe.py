@@ -23,6 +23,9 @@ def hook(name,field=None):
     x=out if field is None else out[field]
     if name not in vals:vals[name]=x.detach().cpu().numpy().copy()
  return capture
+backbone=next(module for module in m.modules() if type(module).__name__=='Dinov2Model')
+backbone.embeddings.patch_embeddings.register_forward_hook(hook('patch_projection'))
+backbone.embeddings.register_forward_hook(hook('tokens_plus_position'))
 m.encoder.register_forward_hook(hook('encoder','features'))
 m.initializer.register_forward_hook(hook('slot_seed'))
 m.slot_attention.register_forward_hook(hook('slots','state'))
