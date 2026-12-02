@@ -132,11 +132,18 @@ def load_cjepa(root, save, *, published_checkpoint=None, weights=None, weights_s
             expected=torch.nn.functional.conv1d(x.transpose(1,2),encoder.patch_embed.weight,
                 encoder.patch_embed.bias,stride=encoder.patch_embed.stride).transpose(1,2)
             torch.testing.assert_close(encoder(x),expected,rtol=0,atol=0)
+    versions={}
+    for package in ['torch','torchvision','transformers','stable-pretraining','stable-worldmodel']:
+        try:versions[package]=importlib.metadata.version(package)
+        except importlib.metadata.PackageNotFoundError:
+            module=importlib.import_module(package.replace('-','_'))
+            where=Path(module.__file__).resolve().parent
+            versions[package]='git:'+subprocess.check_output(['git','-C',str(where),'rev-parse','HEAD'],text=True).strip()
     save('model_contract.json',dict(checkpoint_sha256=CHECKPOINT_SHA,
         container_type=type(container).__module__+'.'+type(container).__name__,unwrap='container.model',
         source_commit=commit,source_status=subprocess.check_output(['git','-C',str(repo),'status','--porcelain'],text=True),
         namespace_map=maps,
-        versions={k:importlib.metadata.version(k) for k in ['torch','torchvision','transformers','stable-pretraining','stable-worldmodel']},
+        versions=versions,
         type=type(model).__module__+'.'+type(model).__name__,
         modules={k:type(v).__module__+'.'+type(v).__name__ for k,v in model.named_children()},
         scalar_attributes={k:v for k,v in vars(model).items() if isinstance(v,(int,float,str,bool))},
