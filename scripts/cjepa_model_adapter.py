@@ -32,11 +32,11 @@ def planning_info(images, proprio, actions, scene_id, step):
             'step_idx':torch.full((1,n,1),step,dtype=torch.long)}
 
 
-def load_cjepa(root, save):
+def load_cjepa(root, save, *, published_checkpoint=None, weights=None, weights_sha256=None, repo=None):
     import torch
-    checkpoint=root/'checkpoints/cjepa/pusht_videosaur_1_epoch_30_object.ckpt'
+    checkpoint=published_checkpoint or root/'checkpoints/cjepa/pusht_videosaur_1_epoch_30_object.ckpt'
     assert hashlib.sha256(checkpoint.read_bytes()).hexdigest()==CHECKPOINT_SHA
-    repo=root/'repos/cjepa'
+    repo=repo or root/'repos/cjepa'
     commit=subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD'],text=True).strip()
     assert commit=='412337d0210bf98cee2ca90c3586ab2ea7ca519e'
     sys.path.insert(0,str(repo))
@@ -115,6 +115,14 @@ def load_cjepa(root, save):
                                 attention='CPU eager attention; exact state tensors retained',config=json.loads(json.dumps(config.to_dict(),default=str))))
     assert len(rebuilt)==1,('Expected one frozen DINOv2 backbone',len(rebuilt))
     save('backbone_reconstruction.json',rebuilt)
+    if weights is not None:
+        actual_hash=hashlib.sha256(weights.read_bytes()).hexdigest()
+        if actual_hash!=weights_sha256:raise ValueError('Retrained weights hash mismatch')
+        state=torch.load(weights,map_location='cpu',weights_only=True)
+        model.load_state_dict(state,strict=True)
+        for name,tensor in model.state_dict().items():
+            torch.testing.assert_close(tensor,state[name],atol=0,rtol=0)
+        save('retrained-weights.json',dict(sha256=actual_hash,tensors=len(state),file=str(weights)))
     model.eval().requires_grad_(False)
     model.device='cpu'
     # Verify the migrated embedder's complete inference operation directly.
