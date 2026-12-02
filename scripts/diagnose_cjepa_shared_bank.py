@@ -57,7 +57,8 @@ def main():
     a=ap.parse_args();a.output.mkdir(parents=True,exist_ok=False)
     if a.encoder_device=='cpu':os.environ['CUDA_VISIBLE_DEVICES']=''
     os.environ.update(OMP_NUM_THREADS='4',OPENBLAS_NUM_THREADS='1')
-    import torch,h5py,hdf5plugin
+    import torch,h5py
+    if a.data_h5 is None:import hdf5plugin
     from torchvision.transforms import v2
     from sklearn.preprocessing import StandardScaler
     from cjepa_model_adapter import load_cjepa,planning_info
