@@ -1,6 +1,6 @@
 {
   "purpose": "CPU preparation for visual planning research; historical baseline audit",
-  "remote_root": "/scratch/yw9299/visual_planning_2026fa",
+  "remote_root": "$VP_ROOT",
   "historical_protocol": {
     "action_block": 5,
     "eval_budget": 50,
@@ -71,7 +71,7 @@
     "scope": "Existing pure helper tests only; simulator, GPU, and checkpoints not loaded"
   },
   "local_pusht_archive": {
-    "path": "D:/lewm_data/pusht_expert_train.h5.zst",
+    "path": "data/pusht_expert_train.h5.zst",
     "bytes": 13136247974,
     "sha256": "adeeaf72cffaca4d629abb11654b06d1bbcbcccc5527a1fcad5b3e74e9927251",
     "status": "does not match official LFS sha256; do not migrate as verified data"

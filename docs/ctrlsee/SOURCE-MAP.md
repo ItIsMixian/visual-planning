@@ -22,7 +22,7 @@ The research checkout is [visual-planning](https://github.com/ItIsMixian/visual-
 
 ## Earlier sources
 
-The research checkout was inspected at b6df6673814c077727d60bfc142719039e0f8bfd when preparing the first archive. This identifies the checkout, not a commit containing every historical script. The original repository documents the baseline model adapters and dataset setup in its README and docs/teammate_guide.md. The eight historical source hashes below identify the files present at migration.
+The original local revision b6df6673814c077727d60bfc142719039e0f8bfd corresponds to public revision d5840fe. Public commits retain the incremental development sequence with site identifiers and private document links removed from the new changes. This identifies the checkout, not a commit containing every historical script. The original repository documents the baseline model adapters and dataset setup in its README and docs/teammate_guide.md. The eight historical source hashes below identify the files present at migration.
 
 ```text
 ab2d9ed6a8acd67a7dc789d502e326098b05dcb8e8a2655bd2bead373f7aab4b  cross-task-action-geometry-001/shortlist.py
@@ -37,4 +37,4 @@ bd598b529392715905617e7e82107bc888fbee3852078229e2cd280512286333  cross-task-com
 
 ## Team search evidence
 
-The 10 December presentation supplied the paired gains, losses and reported intervals for Table 1. Slides 1–3 contain the comparison and slide 4 the order follow-up. The deck SHA-256 is `ba3e6e1a9b2f7caee01bf7be9647ba0aeae385ab1e64b387f711b5a11def672c`. The final presentation SHA-256 is `6c3f7a92656bae0595a26a7f7fa8165288a5d8d6fcc0977e654f32f62a51bc20`. Search code, individual paired outcomes, swap logs and the exact interval procedure are still required for an independent replication.
+The 10 December presentation supplied the paired gains, losses and reported intervals for the planner comparison in Section 3. Slides 1–3 contain the comparison and slide 4 the order follow-up. The deck SHA-256 is `ba3e6e1a9b2f7caee01bf7be9647ba0aeae385ab1e64b387f711b5a11def672c`. The final presentation SHA-256 is `6c3f7a92656bae0595a26a7f7fa8165288a5d8d6fcc0977e654f32f62a51bc20`. Search code, individual paired outcomes, swap logs and the exact interval procedure are still required for an independent replication.

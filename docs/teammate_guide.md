@@ -2,7 +2,7 @@
 
 适用于队友 A（DINO-WM）与队友 B（Delta-JEPA）。目标：把自己负责的模型接入现有诊断流程，在与官方 LeWM **完全相同**的场景、候选动作和真实回放上做三种评分，使结果能按场景与 LeWM 配对比较。
 
-研究背景和已有结论见[研究主文档（飞书）](https://my.feishu.cn/docx/F6Hbdy6X3orr0Ax5tBpc55EDnJb)；运行规则见仓库根目录的 `AGENTS.md`。
+研究背景和复算范围见 [Ctrl + See](ctrlsee/README.md)；运行规则见仓库根目录的 `AGENTS.md`。
 
 ## 三种评分
 

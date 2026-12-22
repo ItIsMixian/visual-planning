@@ -58,7 +58,7 @@ def main():
                 source_hashes={f:hashlib.sha256((out/f).read_bytes()).hexdigest() for f in
                                ('physical_states.json','history50.json','case_images.npz')})
     with (out/'review.json').open('x',encoding='utf-8') as f: json.dump(result,f,indent=2)
-    font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',16)
+    font=ImageFont.truetype('arial.ttf',16)
     with np.load(out/'case_images.npz',allow_pickle=False) as images:
         for case in cases:
             i=case['scene'];bad=case['selected'];good=case['successful_comparator']

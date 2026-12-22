@@ -25,14 +25,16 @@ The bundle contains course research data. Keep it within the course team until s
 
 ## What is checked
 
+Numbering follows the integrated report. The two archived audit plots differ from the final typeset graphics. Figures 1–3 and Tables 1–3 come from a separate study with its own data. The report source package includes the additional same-outcome check for Table 8.
+
 | Report evidence | Reproduction boundary |
 | --- | --- |
-| Fig. 1 and Table 1 | Checks the arithmetic of two rows transcribed from the team presentation. Search logs, intervals, images and the order follow-up come from the other authors. No individual trials are inferred. |
-| Table 2 and Fig. 2 | Picks minimum-cost candidates, counts successes and available solutions, compares models on matched scenes and computes rank correlations. The sensitivity check removes the final mean and the zero plan. |
-| Table 3 | Verifies all 300 displacement choices. For C-JEPA, checks native, weighted and visual-only success flags on 105 held-out scenes under both criteria, using predicted and replayed features. The portable data contain archived outcomes for the total-score, random and shuffled controls. |
-| Table 4 | Checks both archived selectors against the same physical outcomes after auxiliary image recoloring. |
-| Fig. 3 and two-plan comparison | Verifies the recorded poses, mixed outcomes, choices and velocity ablation. The plot uses two archived examples. |
-| Table 5 | Recomputes all four proposal combinations and paired effects. In LL, LC, CL and CC, the first letter denotes the generator of the 32 draws, the second the source of the final mean. |
+| Search comparison (Section 3) | Checks the arithmetic of two rows transcribed from the team presentation. Search logs, intervals, images and the order follow-up come from the other authors. No individual trials are inferred. |
+| Table 4 and Fig. 4 | Picks minimum-cost candidates, counts successes and available solutions, compares models on matched scenes and computes rank correlations. The sensitivity check removes the final mean and the zero plan. |
+| Table 5 | Verifies all 300 displacement choices. For C-JEPA, checks native, weighted and visual-only success flags on 105 held-out scenes under both criteria, using predicted and replayed features. The portable data contain archived outcomes for the total-score, random and shuffled controls. |
+| Table 6 | Checks both archived selectors against the same physical outcomes after auxiliary image recoloring. |
+| Fig. 5 and two-plan comparison | Verifies the recorded poses, mixed outcomes, choices and velocity ablation. The plot uses two archived examples. |
+| Table 7 | Recomputes all four proposal combinations and paired effects. In LL, LC, CL and CC, the first letter denotes the generator of the 32 draws, the second the source of the final mean. |
 | Agent Log | Checks the corrected choices and costs against the earlier independent reference. The failed run is excluded. |
 
 The five banks cover PushT with LeWM (PL) and C-JEPA (PC), Cube with LeWM (CL) and JEPA-WMs (CJ), and TwoRooms with LeWM (TL). Each cost tensor has axes `scene × mode × candidate × step`. P uses free predictions, T uses true history, E uses replay. Time points are 5, 10, 15, 20 and 25. Candidate indices 60 and 61 denote the final mean and the zero plan. A separate 34-plan exchange uses index 32 for the mean.
