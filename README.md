@@ -1,59 +1,114 @@
-# Visual Planning Research
+# Diagnosing Failures in Visual World Model Planning
 
-研究视觉世界模型为何选错动作：区分候选不足（没得挑）、预测误差（想错了）与表征／评分问题（看错了）。
+**Team 20, Ctrl + See** · NYU CSCI-GA 2271 Computer Vision, Fall 2026
 
-## Ctrl + See · NYU Computer Vision
-[Report reproduction guide](docs/ctrlsee/README.md) · [Source map](docs/ctrlsee/SOURCE-MAP.md) · [Analysis code](src/visual_planning/ctrlsee) · [CPU tests](tests/test_ctrlsee.py)
+A visual world model predicts how a scene will change after an action. A planner uses these predictions to choose what to do. When the robot fails, the success rate does not tell us why. The planner may never have found a good action, or the model may have rejected one.
 
-To run the public checks without the private experiment archives, install the report dependencies and run the tests from this checkout.
+This project separates these cases. We execute competing plans from the same starting state and ask: **would the model choose better if it could see the real outcomes?**
 
-~~~sh
+## Approach
+
+In the main experiment, every scene has a fixed list of candidate plans. We execute all of them in the simulator, so we know which ones succeed. The model then ranks the same list with the same score from two different inputs:
+
+- **Prediction:** the model imagines each outcome, as in normal planning.
+- **Replay:** the model scores the real final observation of each plan.
+
+This splits the number of failures into three terms:
+
+| Term | Definition | What could reduce it |
+|---|---|---|
+| No solution | scenes − scenes with a solution | better search |
+| Prediction gap | replay successes − prediction successes | better prediction |
+| Scoring gap | scenes with a solution − replay successes | better features or a better score |
+
+The prediction gap is a net change: replay corrects some choices and spoils others. For LeWM on PushT, it corrects 59 and spoils 19, so the gap is 40.
+
+We study LeWM, C-JEPA, JEPA-WMs and DINO-WM on PushT, Cube and TwoRoom.
+
+## Main results
+
+### 1. The bottleneck depends on the model and the task
+
+Number of scenes with a successful choice, on 62 shared candidates per scene (development scenes):
+
+| Task | Model | Scenes | Prediction | Replay | Solution exists | Prediction gap | Scoring gap |
+|---|---|---:|---:|---:|---:|---:|---:|
+| PushT | LeWM | 300 | 223 | 263 | 288 | **40** | 25 |
+| | C-JEPA | 300 | 238 | 251 | 288 | 13 | **37** |
+| | DINO-WM* | 300 | 268 | 275 | 288 | 7 | 13 |
+| Cube | LeWM | 193 | 79 | 108 | 115 | **29** | 7 |
+| | JEPA-WMs | 193 | 72 | 91 | 115 | 19 | **24** |
+| | DINO-WM* | 193 | 76 | 91 | 115 | 15 | **24** |
+| TwoRoom | LeWM | 274 | 183 | 184 | 194 | 1 | 10 |
+| | DINO-WM* | 274 | 194 | 194 | 194 | 0 | 0 |
+
+When a solution exists, LeWM loses more successes to prediction than to scoring on PushT and Cube. C-JEPA on PushT, and both models with frozen DINOv2 features on Cube, lose more to scoring. In TwoRoom, most failures have no successful candidate.
+
+\* From the [`DINO-WM`](https://github.com/ItIsMixian/visual-planning/tree/DINO-WM) branch, on the same scenes and candidates. On PushT, the scores of C-JEPA and DINO-WM also use the position and velocity of the pusher in the goal state, which is privileged information. LeWM scores images only.
+
+### 2. Targeted fixes help on fixed candidates
+
+- **LeWM on PushT:** we add a check that compares the motion implied by the actions with the motion required by the goal image. Successful choices rise from 223 to 272 of 300.
+- **C-JEPA on PushT:** we learn a weight for each part of the score. The pusher position gets the largest weight, and the velocity weight is effectively zero. Successful choices rise from 79 to 91 of 105 on separate test scenes.
+
+### 3. The planner changes the result
+
+These three studies use their own candidate lists, not the 62 shared candidates above.
+
+- **Search:** repeating each action for five steps during the search raises JEPA-WM from 83 to 93 successes on 100 PushT starts. DINO-WM goes from 90 to 91, which is within noise.
+- **Coverage:** on a harder two-cube task, only 6 of 20 candidate lists contain a solution. Better ranking alone cannot fix the other 14.
+- **Source of candidates:** replacing one plan in a list can reverse which model looks better. On 105 PushT starts, we replaced LeWM's final plan with C-JEPA's and kept the other 33 plans. The difference between C-JEPA and LeWM moved from −1 to +26 successes.
+
+### 4. Better replay scores did not clearly carry over to prediction
+
+On the `DINO-WM` branch, we fine-tuned the encoder on Cube for one epoch. Compared with a frozen encoder on 351 held-out scenes, success with replay rose by 4.0 percentage points (95% interval [+2.0, +6.3]). The change in success with prediction was inconclusive (+0.3 points [−3.4, +4.0]). The encoder collapsed in the second epoch, so longer training needs a safeguard.
+
+**Takeaway:** the ability to predict outcomes and the ability to choose between actions should be evaluated separately. To compare two models, we also need to know who proposed the candidates.
+
+## Branches
+
+| Branch | Contents |
+|---|---|
+| `main` | Shared scenes, evaluation protocol and cross-model analysis for LeWM, C-JEPA and JEPA-WMs, with the code that checks the report tables |
+| [`DINO-WM`](https://github.com/ItIsMixian/visual-planning/tree/DINO-WM) | Standalone DINO-WM study: diagnosis on development and held-out scenes of all three tasks, and the encoder fine-tuning test. It has its own README and a separate Git history |
+
+## Repository structure
+
+| Path | Contents |
+|---|---|
+| [`src/visual_planning/ctrlsee/`](src/visual_planning/ctrlsee) | analysis code for the report tables and figures |
+| [`scripts/`](scripts) | model adapters, data preparation, evaluation and statistics |
+| [`configs/`](configs) | experiment settings |
+| [`runs/`](runs) | code and settings of individual experiments, without outputs |
+| [`tests/`](tests) | CPU tests |
+| [`docs/`](docs) | setup guides and working notes, mostly in Chinese; older notes describe the project at that time |
+
+## Run the checks
+
+The public tests use synthetic inputs. They need no GPU, data or model weights.
+
+```bash
 python -m pip install -r docs/ctrlsee/requirements.txt
 python -m pip install -e .
 python -m unittest discover -s tests -p "test_ctrlsee.py"
-~~~
+```
 
-The complete score audit requires the approved team archive. The original search and rendering studies need their own logs. The public tests use synthetic inputs. Documents dated earlier in the semester describe the experiments as they stood at that time.
+With access to the private team archive, this command recomputes the result tables and figures from the saved scores:
 
-## Site settings for historical jobs
+```bash
+python -m visual_planning.ctrlsee reproduce --bundle UNPACKED_ARCHIVE --out NEW_DIR
+```
 
-Only cluster jobs need these variables. Set VP_SLURM_ACCOUNT to your authorized allocation, VP_PYTORCH_LAUNCHER to the site's PyTorch launcher path and VP_EXPECTED_USER to the intended job owner for the C-JEPA evaluation. The original job owner check remains mandatory. No credentials are required for the CPU tests.
+See the [reproduction guide](docs/ctrlsee/README.md) for its scope and the [source map](docs/ctrlsee/SOURCE-MAP.md) for the origin of each result. The search and two-cube results come from separate team studies, and their raw logs are not in this repository. Data, weights and run outputs are stored outside Git.
 
-The DINOv2 interpolation helper in scripts/cjepa_legacy_position.py is extracted from Transformers v4.40.2 with its source notice intact. See [Apache License 2.0](third_party/transformers/LICENSE).
+Depending on the experiment, cluster scripts read `VP_SLURM_ACCOUNT` (allocation), `VP_PYTORCH_LAUNCHER` (path of the PyTorch launcher) and `VP_EXPECTED_USER` (job owner for the C-JEPA evaluation).
 
-## 从这里开始
+## Limitations
 
-**CV 课程报告** · 见 [Ctrl + See 复算指南](docs/ctrlsee/README.md)。单条命令从归档分数生成 12 张结果表和两张图，另有从原始记录重建输入的说明。
+- Most results describe a choice among fixed candidates. The two targeted fixes have not been tested in closed-loop planning.
+- The models differ in more than one component, so differences between them are not causal evidence about the encoder.
+- The analyses are exploratory, and the fine-tuning test uses one seed.
 
-1. 读 [AGENTS.md](AGENTS.md)：运行规则。
-2. 按 [docs/hpc_setup.md](docs/hpc_setup.md) 在 HPC 上搭好环境，并找到共享场景库。
-3. 队友按 [docs/teammate_guide.md](docs/teammate_guide.md) 先复现 LeWM 结果，再接入自己的模型。
-4. 各实验的 HPC 输出位置和当前限制见 [docs/status.md](docs/status.md)。
+## License notice
 
-## 目录约定
-
-- `src/visual_planning/`：可测试、与单次实验无关的工具。
-- `configs/`：完整实验协议；新实验增加配置，不复制脚本。
-- `scripts/`：薄入口；数据准备、评估与报告各司其职。
-- `tests/`：索引、协议与回放正确性检查。
-- `provenance/`：旧代码来源与官方版本清单。
-- `docs/`：研究决策与当前状态。
-
-数据、权重、环境、官方仓库和运行产物不进 Git。HPC 工作根目录记作 `$VP_ROOT`（例如 `/scratch/<NetID>/visual_planning_2026fa`），其中 `repos/` 保存官方代码，`data/` 保存数据，`runs/` 保存每次运行。此研究仓库部署在该根目录下的 `research/`。从零搭建 HPC 环境见 [docs/hpc_setup.md](docs/hpc_setup.md)。
-
-## 运行约定
-
-需要 Python 3.10+，依赖按 `requirements-cube-cpu.lock.txt` 安装（详见 hpc_setup）。输出目录必须不存在，防止覆盖旧证据。每次运行保存输入哈希标识、参数、环境版本、代码 Git 状态、结果或失败信息。一次运行只支持它实际检查过的结论。
-
-## 比较原则
-
-先验证官方/历史基线，再接入候选方法。模型预测距离、真实终态的 latent 距离与真实任务指标分别记录。同一比较必须共享状态、目标、候选动作和时间跨度。历史 PushT 的七维状态缺少方块速度；统一置零是受控补全，不代表精确恢复原轨迹。不能以排序失败直接认定 encoder 丢失信息。
-
-## 研究记录
-
-- [执行状态与下一步](docs/status.md)
-- [HPC 搭建指南](docs/hpc_setup.md)
-- [队友工作说明](docs/teammate_guide.md)
-- [SWM 标准评测协议](docs/swm_standard_alignment.md)
-
-历史诊断报告集中在 [docs/archive/](docs/archive/)，不作为当前结论入口。数据、权重和运行证据仍在 Git 之外保存。
+`scripts/cjepa_legacy_position.py` contains a helper from Transformers v4.40.2 under the [Apache License 2.0](third_party/transformers/LICENSE).
