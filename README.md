@@ -4,10 +4,10 @@ This branch contains our DINO-WM experiments: a failure diagnosis on three tasks
 
 ## Summary
 
-- **Cube: scoring is a main weakness.** In 10.3% of held-out scenes, a successful action was available, but DINO-WM rejected it even when it scored the real outcomes. The rate is 9.4% for JEPA-WMs, which also uses a frozen DINOv2 encoder, and 2.8% for LeWM, which trains its encoder end to end.
+- **Cube: scoring is a main weakness.** In 10.3% of held-out scenes, a successful candidate was available, but DINO-WM chose a failed one both with its own predictions and with the real outcomes. The rate is 9.4% for JEPA-WMs, which also uses a frozen DINOv2 encoder, and 2.8% for LeWM, which trains its encoder end to end.
 - **PushT: DINO-WM selects well.** It picks a successful action in 15 to 20 percentage points more scenes than LeWM.
 - **TwoRoom: the candidates are the limit.** Almost all failures are scenes in which no candidate succeeds.
-- **Fine-tuning the encoder improved the representation, but not planning.** After one epoch on Cube, success with real outcomes rose by 4.0 points [+2.0, +6.3]. Success with the model's own predictions did not change: +0.3 points [−3.4, +4.0].
+- **Fine-tuning the encoder improved selection with real outcomes on Cube.** After one epoch, success rose by 4.0 points [+2.0, +6.3]. With the model's own predictions, the change was inconclusive: +0.3 points [−3.4, +4.0].
 
 All intervals are 95% bootstrap intervals.
 
@@ -30,6 +30,8 @@ Each scene then falls into one of four groups:
 | Prediction error | P fails, E succeeds |
 | Scoring error | a successful candidate exists, but P and E both fail |
 
+These groups classify single scenes. The `main` branch reports net gaps between success counts instead, so its numbers differ. For example, on the PushT development set E corrects 14 failures of P and spoils 7 successes. That gives 14 prediction errors here and a prediction gap of 7 there.
+
 **Models.** Cube and TwoRoom use the DINO-WM weights released with [Point-LeWM](https://github.com/fafraob/point-lewm), which take no proprioception. PushT uses the official `dino_wm_pusht` weights from [jepa-wms](https://github.com/facebookresearch/jepa-wms). Its score includes the proprioception of the goal state, which is privileged information.
 
 **Statistics.** Intervals use 10,000 bootstrap draws with seed 42. We resample scenes, except on the PushT held-out sets, where we resample the 21 source demonstrations.
@@ -38,7 +40,7 @@ Each scene then falls into one of four groups:
 
 ### Failure diagnosis
 
-Number of held-out scenes in each group. The LeWM and JEPA-WMs rows are the team's shared baselines on the same scenes and candidates.
+Number of held-out scenes in each group. The LeWM and JEPA-WMs rows are the team's shared baselines on the same scenes and candidates. We recomputed the LeWM rows from the shared release.
 
 | Task | Model | Scenes | Success | No candidate | Prediction error | Scoring error |
 |---|---|---:|---:|---:|---:|---:|
@@ -71,7 +73,7 @@ DINO-WM success rate on the held-out sets (%):
 | PushT, noisy | 78.1 [69.5, 85.7] | 81.9 [74.8, 88.6] | 82.9 [75.2, 89.5] | +4.8 [0.0, +10.0] |
 | TwoRoom | 65.7 [60.3, 71.0] | 66.3 [61.0, 71.7] | 67.0 [61.7, 72.3] | +1.3 [+0.3, +2.7] |
 
-DINO-WM minus LeWM, paired by scene (points). Per-scene LeWM selections were not available for Cube.
+DINO-WM minus LeWM, paired by scene (points). The shared release has no per-scene LeWM selections for Cube, so Cube is not included.
 
 | Task | P | E |
 |---|---|---|
@@ -107,9 +109,9 @@ Fine-tuned minus frozen, both at epoch 1:
 | P ranking AUROC | −0.006 [−0.017, +0.006] |
 | E ranking AUROC | +0.016 [+0.008, +0.023] |
 
-**Why did planning not improve?** The predictor became less accurate relative to the new features. We divide its error by the error of a prediction that nothing moves. At step 5, this relative error is 0.58 for the fine-tuned model and 0.32 for the frozen model. At step 25, it is 0.48 and 0.25. The predictor may not have caught up with the changing encoder. We have not tested this explanation.
+**Why did the gain not clearly carry over to prediction?** The predictor became less accurate relative to the new features. We divide its error by the error of a prediction that nothing moves. At step 5, this relative error is 0.58 for the fine-tuned model and 0.32 for the frozen model. At step 25, it is 0.48 and 0.25. The predictor may not have caught up with the changing encoder. We have not tested this explanation.
 
-**Collapse.** We stop when the effective rank or the mean feature standard deviation falls below half of the pretrained value.
+**Collapse.** We compare the features with those of the pretrained encoder. We stop when the effective rank ratio, or the mean of the per-dimension standard deviation ratios, falls below 0.5.
 
 | Fine-tuned encoder | Effective rank ratio | Standard deviation ratio | Collapsed |
 |---|---:|---:|---|
@@ -124,7 +126,7 @@ The validation loss fell to 0.002 in the collapsed epoch, so a low loss alone do
 - Fine-tuning used one seed and one task.
 - The candidates come from a planner guided by LeWM. The results describe selection among fixed candidates, not closed-loop success of DINO-WM.
 - The training episodes of the released Cube and TwoRoom weights are not listed, so overlap with our scenes cannot be excluded.
-- A small closed-loop check reached the goal by step 15 in 0 of 3 PushT scenes and 2 of 3 TwoRoom scenes. It uses 16 fixed candidates and only shows that the interface works.
+- In a small closed-loop check, the agent met the success criterion at step 15 in 0 of 3 PushT scenes and 2 of 3 TwoRoom scenes. The check uses 16 fixed candidates and only shows that the interface works.
 
 **Next step:** keep the fine-tuned encoder fixed and continue to train only the predictor. This tests whether the predictor can use the improved features.
 
@@ -143,7 +145,7 @@ The validation loss fell to 0.002 in the collapsed epoch, so a low loss alone do
 
 ## Reproduce
 
-Use Python 3.10. The diagnosis runs on CPU. Training needs a GPU; the fine-tuned arm used about 71 GB of GPU memory.
+Use Python 3.10. The diagnosis runs on CPU. Training needs a GPU; the fine-tuned arm used roughly 69 GiB of GPU memory.
 
 ```bash
 pip install -r requirements.txt
@@ -153,11 +155,11 @@ git clone https://github.com/fafraob/point-lewm repos/point-lewm
 git -C repos/point-lewm checkout 1b5a90e
 git clone https://github.com/facebookresearch/jepa-wms repos/jepa-wms
 git -C repos/jepa-wms checkout 13cf1d9
-git clone https://github.com/facebookresearch/dinov2 checkpoints/torch_hub/facebookresearch_dinov2_main
-git -C checkpoints/torch_hub/facebookresearch_dinov2_main checkout 7764ea0
+git clone https://github.com/facebookresearch/dinov2 checkpoints/torch_home/hub/facebookresearch_dinov2_main
+git -C checkpoints/torch_home/hub/facebookresearch_dinov2_main checkout 7764ea0
 ```
 
-Put `dinov2_vits14_pretrain.pth` in `checkpoints/torch_hub/checkpoints/`. Put the DINO-WM weights in `checkpoints/`:
+Download the weights. For Cube and TwoRoom, keep the whole `dino-wm/` folder, because the loader also reads its configuration and normalization files.
 
 | Weights | Source | SHA-256 (first 12) |
 |---|---|---|
@@ -165,21 +167,38 @@ Put `dinov2_vits14_pretrain.pth` in `checkpoints/torch_hub/checkpoints/`. Put th
 | TwoRoom | [fafraob/point-cloud-tworoom](https://huggingface.co/fafraob/point-cloud-tworoom), `dino-wm/` | `55f9010d4760` |
 | PushT | [facebook/jepa-wms](https://huggingface.co/facebook/jepa-wms), `dino_wm_pusht.pth.tar` | `8ec9cb05f228` |
 
-The candidate scenes are in the team's private Hugging Face dataset, so the download needs access.
+```text
+checkpoints/
+├── ogb-cube/dino-wm/      hydra.yaml, swm_h5_norm_stats.json, checkpoints/model_latest.pth
+├── tworoom/dino-wm/       same files
+├── jepa-wms/              dino_wm_pusht.pth.tar
+└── torch_home/hub/
+    ├── facebookresearch_dinov2_main/
+    └── checkpoints/       dinov2_vits14_pretrain.pth
+```
+
+The candidate scenes are in the team's private Hugging Face dataset, so the download needs access. Every run needs a new output directory.
 
 ```bash
 python scripts/download_diagnostic_dataset.py --revision 51c1deffebda015a735011e9f76a74c8641ac927 \
   --cohorts cube_heldout_v2 --output data/diagnostics
 
 python scripts/diagnose_dinowm_release.py --source repos/point-lewm --run-dir checkpoints/ogb-cube/dino-wm \
-  --torch-hub-dir checkpoints/torch_hub --cohort data/diagnostics/cube_heldout_v2 --kind cube_v2 \
+  --torch-hub-dir checkpoints/torch_home/hub --cohort data/diagnostics/cube_heldout_v2 --kind cube_v2 \
   --output runs/cube/shard-0
 
 python scripts/summarize_dinowm_release.py --cohort data/diagnostics/cube_heldout_v2 --kind cube_v2 \
   --runs runs/cube/shard-0 --output runs/cube-summary/summary.json --scenes runs/cube-summary/scenes.jsonl
 ```
 
-For PushT and TwoRoom, use `--kind planar`. For PushT, also add `--weights official --source repos/jepa-wms --run-dir checkpoints/jepa-wms --checkpoint dino_wm_pusht.pth.tar`, and pass `--cluster-key episode` (clean) or `--cluster-key original_episode` (noisy) to the summary.
+For the Cube development set, replace `cube_heldout_v2` with `cube_development_v2`. For PushT and TwoRoom, use `--kind planar` and change these arguments:
+
+| Cohorts | Diagnosis | Summary |
+|---|---|---|
+| `tworoom_development`, `tworoom_heldout` | `--run-dir checkpoints/tworoom/dino-wm` | |
+| `pusht_development` | `--weights official --source repos/jepa-wms --run-dir checkpoints/jepa-wms --checkpoint dino_wm_pusht.pth.tar` | |
+| `pusht_clean_val` | same as `pusht_development` | `--cluster-key episode` |
+| `pusht_noisy_val` | same as `pusht_development` | `--cluster-key original_episode` |
 
 Fine-tuning uses `cube_single_expert.h5` from [quentinll/lewm-cube](https://huggingface.co/datasets/quentinll/lewm-cube) at revision `02a19a6`:
 
@@ -190,6 +209,14 @@ scripts/train_cube_encoder.sh runs/frozen false
 scripts/train_cube_encoder.sh runs/finetuned true 1e-7
 ```
 
-Run `probe_dinowm_encoder_drift.py` on each saved epoch and stop if it reports a collapse. To evaluate an epoch, run the diagnosis with `--run-dir runs/finetuned --checkpoint model_1.pth`.
+The training script does not check for collapse. Run this check when each epoch is saved, and stop the training by hand if it reports `"collapse": true`:
+
+```bash
+python scripts/probe_dinowm_encoder_drift.py --source repos/point-lewm --run-dir checkpoints/ogb-cube/dino-wm \
+  --torch-hub-dir checkpoints/torch_home/hub --checkpoint runs/finetuned/checkpoints/model_1.pth \
+  --cohort data/diagnostics/cube_heldout_v2 --output runs/finetuned/drift-1.json
+```
+
+To evaluate an epoch, run the diagnosis with `--run-dir runs/finetuned --checkpoint model_1.pth`.
 
 Large outputs, weights and data are not stored in Git.
