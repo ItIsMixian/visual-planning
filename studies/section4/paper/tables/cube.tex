@@ -1,0 +1,14 @@
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Score & Natural & Augmented & Best rank\\
+\midrule
+Predicted global &3&3&218.65\\
+True global &3&3&139.15\\
+True regional, LeWM &2&3&76.30\\
+True regional, DINOv2 &5&6&103.65\\
+Task geometry &6&20&1.00\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{\textbf{Cube-double.} Counts are terminal successes out of 20. Mean best rank uses augmented pools. All true-image scores require replay.}\label{bill:cube}
+\end{center}

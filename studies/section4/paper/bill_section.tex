@@ -1,0 +1,115 @@
+\providecommand{\billbreak}{}
+\providecommand{\billpage}{}
+\providecolor{billink}{HTML}{16354A}
+\providecolor{billteal}{HTML}{007873}
+\providecolor{billrust}{HTML}{B54B27}
+\providecolor{billgray}{HTML}{DAE4EA}
+\providecommand{\billvisual}{}
+\section{Where does planning fail?}\label{bill:failure}
+A visual planner can miss a goal even when it sees the true endpoint of every proposed action sequence. On Cube-double, replacing the predicted endpoint with the observed one changed the selected sequence in 19 of 20 scenes. Each selector succeeded in three of these augmented pools. We ask two questions. Did the planner have a successful action to choose? When it did, did better visual information help it choose that action? We revisit independent experiments on Cube-double and PushT and introduce a paired rendering test to check whether the decisions survive replay.
+
+\subsection{Separating search from selection}
+Let $A_i$ be the action sequences proposed for scene $i$, and let $y_i(a)$ indicate success after executing sequence $a$ for 25 steps. A scoring rule $s$ selects the first minimum $\hat a_i$ in the stored order. Write $C_i=\max_{a\in A_i}y_i(a)$ for coverage and $S_i=y_i(\hat a_i)$ for selected success. Since $S_i\le C_i$, each failure has a unique assignment.
+\begin{equation}
+1-S_i=\underbrace{1-C_i}_{\text{no successful proposal}}
++\underbrace{C_i-S_i}_{\text{selection error}}.
+\label{bill:split}
+\end{equation}
+This identity applies to a selector restricted to the recorded pool. An optimizer that generates new actions or executes a mean sequence can change the set of attainable outcomes.
+
+\paragraph{A fixed-pool test.}
+We reanalyzed 20 previously selected starting states from an independent OGBench Cube-double experiment~\cite{billpark}. Each state has 300 final-round proposals from the cross-entropy method (CEM). We recomputed the rankings from candidate scores and checked success labels against stored simulator outcomes. Only six pools contained a sequence that met the goal at step 25. A LeWorldModel (LeWM)~\cite{billmaes} planner minimizing squared distance between predicted and goal embeddings succeeded in three of those six. Of its 17 failures, 14 therefore admit no repair by reranking alone.
+
+\paragraph{Why separate these errors?}
+Suppose an evaluator ranked all successful actions ahead of every failure. In a scene with no successful proposal, its first choice would still fail. In a covered scene, the same evaluator would always succeed. This gives a measurable upper bound for any replacement score, even one with access to the simulator.
+
+The relevant denominator depends on the question. Over all starts, the planner succeeds in $3/20$ scenes. Given that a successful action exists, it succeeds in $3/6$. Even a perfect selector could gain at most three more successes. To test whether the image score can recognize a good action when search supplies one, we need more scenes in which the selector has a genuine choice.
+\billbreak
+\subsection{What does a true endpoint buy?}
+Six covered scenes give little power to distinguish scoring rules. To examine selection when good actions are available, we also use the experiment's augmented pools. Each adds 20 constructed sequences, including an expert suffix and perturbations. All 20 pools now contain a successful trajectory. Adding these actions changes both coverage and selection difficulty. We compare scorers \emph{within} each pool design.
+
+\input{tables/cube}
+
+\paragraph{Rank and success can diverge.}
+With the same global score, using the true image improves the mean rank of the best successful candidate from 218.65 to 139.15 among 320 candidates. Rank counts candidates with strictly lower cost, plus one. The improvement still leaves many cheaper failures. At rank one, the true endpoint repairs one failure and breaks one success. Two scenes succeed under both rules and 16 fail under both. This explains how changing almost every choice can leave the success count unchanged.
+
+\paragraph{How much depends on the score?}
+A regional score pools features over object masks. With LeWM features, it repairs two decisions and breaks two relative to predicted global scoring. With DINOv2 features~\cite{billoquab}, it repairs three and breaks none. Three discordant pairs give a two-sided exact McNemar $p=0.25$. Changing both backbone and pooling prevents attribution to object localization alone. A privileged score that sums object-to-target distances selects a success in all 20 augmented pools. It uses simulator coordinates unavailable to the visual scorer. This check establishes that the candidates can be distinguished with task information.
+
+\paragraph{Two evaluation choices matter.}
+If touching the goal at any time counts, natural coverage rises from six to eight and regional LeWM success in augmented pools rises from three to seven. We retain the terminal criterion throughout the primary analysis. Also, two scenes have tied minima under true global scoring. One tie includes both outcomes. Breaking ties uniformly would give 3.67 expected successes instead of the observed three.
+
+
+\billvisual
+\subsection{Does the same state yield the same choice?}\label{bill:render}
+Can we reproduce a failure by restoring its physical state? We changed only the current frame and rescored the same actions.
+
+\paragraph{Paired replay.}
+An early pilot could generate and rescore actions from different process states. We excluded its pools. The corrected run saved frames, states, actions and outcomes together. Generation and rescoring costs matched for all 6,400 candidates. We also checked the image arrays and the hashes of pools, replays and weights.
+
+For each scene, we replayed its action prefix twice per software renderer in MuJoCo 3.9.0. Both renderers matched the archived 37-dimensional state, joint positions, velocities and targets exactly. Within each renderer, repeats gave identical images. We held the $64\times64$ front camera, goal, 320 sequences, order and physical outcomes fixed.
+
+\paragraph{Where the frames differ.}
+With llvmpipe, the mean absolute difference was just 0.35 intensity levels per 8-bit channel. Of all channel values, 21.66\% changed, affecting 40.41\% of pixel locations. Three quarters of changed channels differed by one level. Pixels whose $3\times3$ neighborhood crossed a segmentation boundary occupied 16.31\% of the frame but contributed 40.17\% of absolute error. This pattern implicates rendering. It cannot isolate a particular driver or sampling rule.
+
+\ifdefined\billprivate\else
+Mean absolute error was 0.87 on boundaries and 0.25 elsewhere. A second renderer, Softpipe, increased mean error to 1.18 across the image. Despite the larger perturbation, none of its 11 changes in the selected action altered terminal success. Image error alone was a poor guide to which decisions would change task outcome.
+
+The two software backends also differed in where the errors appeared. Boundary pixels accounted for 77.74\% of absolute error under Softpipe. Neither renderer changed the archived goal image used by the planner. This control matters because changing both images would confound sensitivity to the starting observation with sensitivity to the target.
+\fi
+\ifdefined\billprivate\billbreak\else\billbreak\fi
+\paragraph{High rank correlation can hide a different winner.}
+With llvmpipe, the mean within-scene Spearman correlation was 0.961. The rankings shared 7.05 of their ten best candidates on average. Yet the lowest-cost action changed in 10 of 20 scenes, with no ties at the minimum. Removing all 400 constructed candidates gave the same switch and reversal counts.
+
+\ifdefined\billprivate\else
+\input{figures/flips}
+\fi
+\ifdefined\billprivate\else
+For each scene we compare the winners under both images. To avoid selecting only favorable examples, Figure~\ref{bill:reversals} includes every scene in which either the terminal or the transient outcome changed. Seven additional switches preserved both outcomes.
+\fi
+
+In C, the correlation was 0.989, yet candidate 149 moved from second to first, replacing 135 and rescuing a failure. In A, candidate 13 moved from fourth to first, replacing 164 and losing a success. In B, candidate 54 reached the goal but left it before step 25. Terminal success stayed at three. Transient or terminal success rose from three to four.
+
+\paragraph{A numerical control.}
+The original CPU backend lacked a BF16 mean-squared-error kernel. We kept BF16 inference and computed both final distances in FP32. Rounding squared terms and summing in BF16 reproduced the switch and reversal counts. On the archived frame alone, the original archived scores and our CPU BF16 approximation selected different actions in four scenes, without any change in success. Comparing the two frames on the same CPU path isolates the image intervention from this discrepancy.
+
+\paragraph{Scope.}
+True endpoint scores use stored endpoints and goals. They see no input change here. Thus the terminal comparison remains three versus three even though the identities of failed scenes change. Regenerating the pool could change this result.
+
+\ifdefined\billprivate
+Under Softpipe, mean absolute error rose to 1.18 and mean rank correlation fell to 0.953. Eleven choices changed without a single change in terminal success. The magnitude of pixel error alone cannot tell us which decisions matter.
+\else
+This distinction matters for diagnosis. A replay can preserve the headline result while replacing the precise failure a researcher intended to explain. Recording the actual input image alongside the simulator state lets us separate the two cases.
+\fi
+\billpage
+\subsection{When correcting history helps}\label{bill:hist}
+The Cube experiment asks whether better information can rescue a fixed choice. We next ask whether past prediction errors affect that choice before the final step. On PushT~\cite{billchi}, the agent must push a T-shaped object into a goal pose. A model can predict a plausible final contact from an already inaccurate history. Replacing that history tests a different failure mechanism from changing the terminal score.
+
+\paragraph{Matched history intervention.}
+A separate PushT experiment used 85 source demonstrations with three planning seeds each. For each of the 255 scene--seed pairs, LeWM and DINO-WM~\cite{billzhou} shared a pool of 62 sequences. We compare a reset of all three history slots at model step four with a sham update at the same step. The reset supplies recorded history unavailable to a freely predicting model. Both conditions rank the same actions for terminal success. We checked the selected labels against the physics cache for all 510 model contexts and found no discrepancies.
+
+\input{figures/history}
+
+The DINO-WM reset repaired 32 failures while breaking 10 successes. LeWM had a slightly larger net improvement but substantially more reversals in both directions. Its interval includes zero. Restricting to the 237 pools with a successful candidate, the demonstration-weighted differences were $+10.16$ and $+9.76$ percentage points for DINO-WM and LeWM, respectively. The other 18 pools could not benefit from a different ranking.
+
+\paragraph{Uncertainty.}
+We averaged paired differences within each demonstration, then resampled demonstrations 5,000 times. We drew 5,000 two-sided sign flips at the same level, sorting demonstrations by ID. Holm adjustment covers two planned contrasts within each model, reset versus sham and one-step versus free prediction. The two estimates coincide and provide no independent replication. New windows from the same demonstrations and the default goal overlay limit transfer to different visual settings.
+
+\billbreak
+\subsection{Do the gains survive execution?}
+In a separate 100-scene PushT study with three models including JEPA-WM~\cite{billterver}, we crossed scoring and execution. Each model used 300 final proposals after 15 CEM iterations. Correction replaced only the latest history slot before predicting step five. The planner executed the best sequence or the mean of the best 30 for 25 steps, then replanned without intervention.
+
+Under top-1 execution the correction moved LeWM from 83 to 94 successes, DINO-WM from 87 to 89 and JEPA-WM from 80 to 80. The effect was concentrated in LeWM.
+
+With LeWM and top-1 execution, history correction improved full-task success by 11 percentage points (95\% interval $[5,17]$), with 11 repairs and no losses (three-model Holm $p=0.00293$). Both arms already executed top-1. Under the original score, switching from mean to top-1 raised success from 79 to 83. Under the corrected score, both rules succeeded in 94 scenes. The four-point execution gap disappears after correction.
+
+At step 25, LeWM top-1 repaired 24 failures and lost two successes. Replanning narrowed this 22-point gap to 11 by step 50.
+
+\paragraph{Confirmation.}
+We reanalyzed all 40 scenes in the frozen manifest separately. LeWM top-1 rose from 32 to 37 successes, with five repairs and no losses. The 95\% paired scene bootstrap interval $[2.5,22.5]$ points clears the protocol's positive lower bound. But only five pairs differ. The two-sided exact McNemar test gives $p=0.0625$ (three-model Holm $p=0.1875$). The direction agrees with the main result, but the evidence remains limited.
+
+\paragraph{Returning to search.}
+Among original top-1 failures across both sets, all 370 second-round candidates failed in 16 of 18 DINO-WM cases and 27 of 28 JEPA-WM cases. This limits retrospective repair in those runs. Conditioning on failure precludes estimating coverage across all starts.
+
+\paragraph{What to measure next.}
+Measure coverage before blaming prediction. In covered pools, count both repairs and losses under a fixed scoring or history intervention. Then follow the chosen action through replanning. Cube shows why rank alone can mislead. PushT shows why early success alone can do the same.

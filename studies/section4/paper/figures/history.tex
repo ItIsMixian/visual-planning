@@ -1,0 +1,19 @@
+\begin{center}
+\begin{tikzpicture}[x=.028\linewidth,y=.6cm,font=\small\sffamily]
+\foreach \x in {0,5,10,15,20}{\draw[billgray] (\x,0)--(\x,2.3);\node at (\x,-.4){\x};}
+\draw[billink] (0,0)--(0,2.3);
+\foreach \y/\l/\lo/\mid/\hi/\c in {1.75/DINO-WM/3.92/8.63/13.33/billteal,.57/LeWM/-.39/9.02/18.43/billink}{
+\node[anchor=east] at (-1.5,\y){\l};
+\draw[\c,line width=1.2pt] (\lo,\y)--(\hi,\y);
+\draw[\c] (\lo,\y-.15)--(\lo,\y+.15) (\hi,\y-.15)--(\hi,\y+.15);
+\fill[\c] (\mid,\y) circle (2.7pt);}
+\end{tikzpicture}\par\smallskip
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Model & Sham $\to$ reset & Change (pp) & Holm $p$\\
+\midrule
+DINO-WM &191 $\to$ 213&$+8.63$&0.004\\
+LeWM &166 $\to$ 189&$+9.02$&0.161\\
+\bottomrule\end{tabular*}}
+\captionof{figure}{\textbf{History reset on PushT.} Points and bars show paired changes in percentage points and 95\% bootstrap intervals clustered by demonstration. Counts use 255 scene--seed pairs per model.}\label{bill:forest}
+\end{center}

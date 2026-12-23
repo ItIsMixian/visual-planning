@@ -1,0 +1,28 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[margin=0.78in,top=.82in,bottom=.8in,headheight=14pt,columnsep=.26in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tgtermes,tgheros,amsmath,booktabs,graphicx,microtype,caption,tikz,fancyhdr}
+\usepackage[colorlinks,citecolor=teal,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{billink}{HTML}{16354A}
+\definecolor{billteal}{HTML}{007873}
+\definecolor{billrust}{HTML}{B54B27}
+\definecolor{billgray}{HTML}{DAE4EA}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{billink} NYU COMPUTER VISION \quad / \quad RESEARCH PROJECT}
+\fancyhead[R]{\small\sffamily AGENT TRACK \quad \thepage}
+\fancyfoot[L]{\footnotesize\sffamily\color{billink}\ifdefined\billprivate Internal review only \quad / \quad Restricted simulation images\else Research module \quad / \quad Aggregate results\fi}
+\captionsetup{font=small,labelfont=bf,skip=5pt,hypcap=false}
+\raggedbottom
+\newcommand{\billbreak}{\newpage}
+\newcommand{\billpage}{\clearpage}
+\newcommand{\billvisual}{\clearpage}
+
+\begin{document}
+\twocolumn[{\color{billink}\LARGE\bfseries Diagnosing Planning Failures in Visual World Models\par}
+\vspace{5pt}{\large\itshape Which failures can better visual predictions repair?}\par\vspace{10pt}]
+\input{bill_section}
+\clearpage
+\bibliographystyle{unsrt}
+\bibliography{bill}
+\end{document}
+

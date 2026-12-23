@@ -1,0 +1,9 @@
+# Reproduction levels
+
+From the extracted directory run python repro/summary_check.py with Python 3.9+ to check the published counts, exact paired tests and Holm families. It enumerates the paired percentile bootstrap distribution from wins, losses and ties. Compare with expected.txt. This independent arithmetic check has no private inputs. It cannot verify provenance or model outputs.
+
+For a complete TeX rebuild run python repro/build.py. TeX Live 2025 with pdfLaTeX, BibTeX, TikZ, TeX Gyre, pdfpages and the packages in wrapper.tex was used. It redraws figures from fixed summaries. It does not perform inference.
+
+With NumPy and SciPy installed, run python repro/test_check.py. Local tests used Python 3.13, NumPy 2.5.5 and SciPy 1.18.1. With authorized read access, run python repro/check.py --worktrees ROOT --render PAIRS on the archive host. ROOT contains wm_history_drift_causal_v1 and wm_decision_failure_c_v1. PAIRS holds the two sets of 20 paired NPZ files. The archive reader uses original relative paths, validates the frozen manifest digest, reads scene results and score records, compares replay labels and summarizes paired CPU scores. Execution order is original top-1, original mean, corrected top-1, corrected mean. Cube order is coverage, predicted global, true global, regional LeWM, regional DINOv2, geometry. Differences are proportions. Seed and draw counts are explicit in check.py.
+
+Historical entry points include run_confirmation_integrated.py, analyze_2x2.py and aggregate_confirmation.py. The private pipeline performed CPU rescoring and prefix rendering. The reader does not rerun these stages, train, restore weights, reproduce boundary masks or regenerate pools. Obtain controlled access from the study owner for receipt-level review. No access credentials, weights, raw records or original research repository are distributed.

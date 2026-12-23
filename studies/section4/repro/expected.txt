@@ -1,0 +1,10 @@
+Cube natural: uncovered, missed, selected 14 3 3
+Cube augmented global vs regional DINOv2, exact p 0.25
+History DINO-WM net pp 8.63
+History LeWM net pp 9.02
+100 LeWM net pp 11.0 percentiles (5.0, 17.0) exact 0.0009765625 Holm 0.0029296875
+100 DINO-WM net pp 2.0 percentiles (-2.0, 6.0) exact 0.625 Holm 1.0
+100 JEPA-WM net pp 0.0 percentiles (-3.0, 3.0) exact 1.0 Holm 1.0
+40 LeWM net pp 12.5 percentiles (2.5, 22.5) exact 0.0625 Holm 0.1875
+40 JEPA-WM net pp 5.0 percentiles (0.0, 12.5) exact 0.5 Holm 1.0
+40 DINO-WM net pp 0.0 percentiles (-7.5, 7.5) exact 1.0 Holm 1.0

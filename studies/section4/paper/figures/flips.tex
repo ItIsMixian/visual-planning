@@ -1,0 +1,12 @@
+\begin{center}
+\begin{tikzpicture}[x=.01\linewidth,y=.51cm,font=\small\sffamily]
+\foreach \x/\l in {30/Archive,56/Replay,85/Rank $\rho$}{\node at (\x,3.6){\l};}
+\foreach \y/\a/\b/\r/\c/\d in {2.5/164/13/0.923/billteal/billrust,1.25/220/54/0.975/billrust/billrust,0/135/149/0.989/billrust/billteal}{
+\draw[->,gray,thick] (36,\y)--(49,\y);
+\node[fill=\c,text=white,minimum width=23pt] at (30,\y){\a};
+\node[fill=\d,text=white,minimum width=23pt] at (56,\y){\b};
+\node at (85,\y){\r};}
+\foreach \y/\l in {2.5/A,1.25/B,0/C}{\node at (7,\y){\bfseries \l};}
+\end{tikzpicture}
+\captionof{figure}{\textbf{Three decisions with a change in outcome.} Numbers identify candidates before and after llvmpipe rendering. Teal denotes terminal success and orange denotes failure. In B, candidate 54 reaches the goal but leaves it before step 25.}\label{bill:reversals}
+\end{center}

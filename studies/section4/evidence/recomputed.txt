@@ -1,0 +1,22 @@
+Execution 100 native_lewm [83, 79, 94, 94] 11 0 [0.05, 0.17] 0.0009765625
+Execution 100 dino_wm [87, 90, 89, 88] 3 1 [-0.02, 0.06] 0.625
+Execution 100 jepa_wm [80, 79, 80, 79] 1 1 [-0.03, 0.03] 1.0
+Holm {'native_lewm': 0.0029296875, 'dino_wm': 1.0, 'jepa_wm': 1.0}
+Execution 40 native_lewm [32, 33, 37, 37] 5 0 [0.025, 0.225] 0.0625
+Execution 40 dino_wm [35, 35, 35, 36] 1 1 [-0.075, 0.075] 1.0
+Execution 40 jepa_wm [32, 33, 34, 34] 2 0 [0.0, 0.125] 0.5
+Holm {'native_lewm': 0.1875, 'jepa_wm': 1.0, 'dino_wm': 1.0}
+agent_b/confirm_native_v5 RESET_4 166 189 53 30 [-0.003921568627450977, 0.18431372549019606] 0.08038392321535692
+agent_b/confirm_native_v5 ONE_STEP 166 189 53 30 [-0.003921568627450977, 0.18431372549019606] 0.08038392321535692
+Holm {'RESET_4': 0.16076784643071385, 'ONE_STEP': 0.16076784643071385}
+agent_c/confirm_dino_v2 RESET_4 191 213 32 10 [0.0392156862745098, 0.13333333333333333] 0.001999600079984003
+agent_c/confirm_dino_v2 ONE_STEP 191 213 32 10 [0.0392156862745098, 0.13333333333333333] 0.001999600079984003
+Holm {'RESET_4': 0.003999200159968006, 'ONE_STEP': 0.003999200159968006}
+Cube fixed25_success mixed coverage then E1 E2 E3 E4 E6 [20, 3, 3, 3, 6, 20]
+best ranks [218.65, 139.15, 76.3, 103.65, 1.0]
+Cube fixed25_success natural coverage then E1 E2 E3 E4 E6 [6, 3, 3, 2, 5, 6]
+Cube ever_success mixed coverage then E1 E2 E3 E4 E6 [20, 3, 3, 7, 7, 20]
+best ranks [194.7, 116.4, 62.1, 89.75, 1.0]
+Cube ever_success natural coverage then E1 E2 E3 E4 E6 [8, 3, 3, 6, 6, 8]
+pair switches 10.0 rho,top10 [0.96115033 7.05      ] terminal,ever [3. 3. 3. 4.]
+softpair switches 11.0 rho,top10 [0.95348263 6.6       ] terminal,ever [3. 3. 3. 3.]

@@ -1,0 +1,13 @@
+cohort,metric,contrast,n,fix,break,both_success,both_fail,same_selected_index,delta_pp
+C1_confirm,ever,E2-E1,20,1,1,2,16,1,0
+C1_confirm,ever,E3-E1,20,4,0,3,13,1,20
+C1_confirm,ever,E4-E1,20,4,0,3,13,0,20
+C1_confirm,ever,E5pred-E1,20,2,2,1,15,0,0
+C1_confirm,ever,E6-E1,20,17,0,3,0,0,85
+C1_confirm,fixed25,E2-E1,20,1,1,2,16,1,0
+C1_confirm,fixed25,E3-E1,20,2,2,1,15,1,0
+C1_confirm,fixed25,E4-E1,20,3,0,3,14,0,15
+C1_confirm,fixed25,E5pred-E1,20,2,2,1,15,0,0
+C1_confirm,fixed25,E6-E1,20,17,0,3,0,0,85
+HIST_DINO,scene_seed,RESET4-SHAM4,255,32,10,181,32,,8.62745
+HIST_Native,scene_seed,RESET4-SHAM4,255,53,30,136,36,,9.01961
